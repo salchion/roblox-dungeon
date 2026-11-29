@@ -407,7 +407,7 @@ local function buildInventoryTab(state)
 			rounded(badge, 13)
 			create("UIStroke", { Color = color, Thickness = 1.5, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, badge)
 			create("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }, badge)
-			if tipItem then
+			if false and tipItem then -- (11-30: 장착 버튼은 [⚡ 자동 장착] 하나만. 이 줄은 안내만)
 				local go = makeButton({ Size = UDim2.new(0, 60, 0, 26), LayoutOrder = 2, Text = "Equip it", TextSize = 13, Font = Enum.Font.GothamBlack, BackgroundColor3 = GREEN }, holder, function()
 					Remotes.Inventory:FireServer("Equip", tipItem.Id)
 				end)
@@ -433,7 +433,7 @@ local function buildInventoryTab(state)
 		end
 		do -- [⚡ 최강 장착] 하나: 실제 ⚡ 전투력이 가장 높은 조합 (세트 효과 단계 포함). 끼면 ⚡ 가 오르는 장비가 가방에 있으면("!") 초록으로 빛난다
 			local better = state.Better == true
-			local b = makeButton({ Size = UDim2.new(0, 110, 0, 34), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -98, 0.5, 0), Text = "⚡ Best gear", TextSize = 13, Font = Enum.Font.GothamBlack,
+			local b = makeButton({ Size = UDim2.new(0, 110, 0, 34), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -98, 0.5, 0), Text = "⚡ Auto-equip", TextSize = 13, Font = Enum.Font.GothamBlack,
 				BackgroundColor3 = better and GREEN or Color3.fromRGB(56, 110, 220) }, guide, function()
 				Remotes.Inventory:FireServer("AutoEquip")
 			end)
@@ -633,7 +633,7 @@ local function buildInventoryTab(state)
 			local setButton = makeButton({ Size = UDim2.new(1, 0, 0, 18), Text = "", BackgroundTransparency = 1, AutoButtonColor = false, LayoutOrder = 1 }, card, function()
 				setFilter(nil, key) -- 세트 이름을 누르면 가방이 이 세트만
 			end)
-			do -- [끼기]: 이 세트로 맞추기 (예전 "장착 방식 > 세트 장비" 를 여기로 옮겼다)
+			if false then -- [끼기] (11-30: 장착 버튼은 위 [⚡ 자동 장착] 하나만. 세트로 맞추기는 Y 창에서 보석 → 칸이 그 세트 장비를 끼워 준다)
 				local wear = makeButton({ Size = UDim2.new(0, 40, 0, 18), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, def.Zone and -28 or 0, 0, 0), Text = "Equip", TextSize = 11, BackgroundColor3 = Color3.fromRGB(56, 110, 220), ZIndex = 4 }, setButton, function()
 					Remotes.Inventory:FireServer("EquipSet", key)
 				end)

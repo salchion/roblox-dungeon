@@ -51,6 +51,7 @@ task.spawn(function()
 		task.wait(0.5)
 		local character = player.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if player:GetAttribute("IntroPlaying") then stillSince = nil end -- (인트로 동안 서 있던 시간은 "가만히" 로 세지 않는다: 첫 기록에 27초로 잘못 찍혔다)
 		if humanoid and not player:GetAttribute("IntroPlaying") then
 			local moving = humanoid.MoveDirection.Magnitude > 0.1
 			local busy = player:GetAttribute("ModalOpen") == true

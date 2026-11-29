@@ -3194,6 +3194,13 @@ local function surviveLoop(run)
 				if (member:GetAttribute(attr) or 0) < 3 then table.insert(picks, attr) end
 			end
 		end
+		if member:GetAttribute("TutorialActive") == true then -- (11-30) 첫 튜토리얼 던전: 낮은 스펙에서도 눈에 띄게 바뀌는 효과만 (충격파 · 칼날 · 번개 · 노바 · 유성). 치명 / 점화 / 처형은 체감이 약했다
+			local visible = {}
+			for _, attr in ipairs(picks) do
+				if attr == "AugPulse" or attr == "AugOrbit" or attr == "AugStorm" or attr == "AugNova" or attr == "AugMeteor" then table.insert(visible, attr) end
+			end
+			if #visible > 0 then picks = visible end
+		end
 		if #picks > 0 then
 			local pick = picks[math.random(#picks)]
 			run.RunAug[member] = run.RunAug[member] or {}
