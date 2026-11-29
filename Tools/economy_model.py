@@ -15,6 +15,10 @@ Config 와 맞춘 것
   Config.Dummy.ManualFraction = 0 (직접 쏘는 골드는 없앴다: 방치 수입만 있다)
   Config.Field : 몬스터 레벨 = 1 + 3 x (구역-1), ZoneDanger.Reward, FieldGoldMult / 던전 = 필드 x 0.6, 깊이마다 x1.15
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from config_read import read_list, read_map
+
 LS = 326 / 1055                 # Config.Weapon.LevelScale
 WEAPON_COUNT = 50               # Config.Weapon.WeaponCount
 INCOME_BASE, EARLY, LATE, LATE_LEVEL = 1500, 0.2, 1.2, 600
@@ -22,7 +26,7 @@ IDLE_FRACTION, OFFLINE_EFF = 0.22, 0.6
 KILLS_PER_MIN = [120, 100, 70, 27, 27, 27, 27, 27]   # Config.Idle.KillsPerMin (구역 1~8, 필드 수입 기준 · 5~8구역은 잠정)
 ERAS_PER_LEVEL = 1.4
 
-ZONE_REWARD = [1, 1.5, 2.2, 7.2, 9.2, 14.3, 21.6, 33.8]   # Config.Field.ZoneDanger.Reward
+ZONE_REWARD = read_list("Reward", "ZoneDanger")   # Config.Field.ZoneDanger.Reward (Config 에서 읽음)
 FIELD_GOLD_MULT = 2.6                                     # Config.Economy.FieldGoldMult
 DUNGEON_GOLD_MULT = 0.6                                   # Config.Economy.DungeonGoldMult
 DUNGEON_DEPTH_GOLD = 1.15                                 # Config.Dungeon.Depth.GoldGrowth
