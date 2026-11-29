@@ -20,6 +20,8 @@
 import math
 import sys
 
+from config_read import read_list, read_map   # Shared/Config*.lua 의 숫자 표를 직접 읽는다 (같은 폴더)
+
 # =====================================================================
 # CONFIG — Shared/Config.lua · Server 코드에서 옮긴 값
 # =====================================================================
@@ -71,8 +73,8 @@ ZONE_COUNT = 8
 #   Config.Field.RecommendAugLv = 그 구역 관문에 도달할 때 보통 켜 둔 공격 효과 단계 합 (임시 가정)
 POWER_AUG_ATTACK = 0.12     # Config.PowerAug.Attack
 POWER_AUG_DEFENSE = 0.05    # Config.PowerAug.Defense
-RECOMMEND_POWER_BASE = [350, 750, 1700, 5500, 12000, 33000, 84000, 310000]  # Config.Field.RecommendPowerBase
-RECOMMEND_AUG_LV = [0, 1, 3, 5, 7, 9, 11, 12]                              # Config.Field.RecommendAugLv (임시 가정)
+RECOMMEND_POWER_BASE = read_list("RecommendPower")                # ConfigField.RecommendPower (= Config.Field.RecommendPowerBase)
+RECOMMEND_AUG_LV = read_list("RecommendAugLv")                    # Config.Field.RecommendAugLv
 
 
 def _recommend_power(aug_atk):
@@ -91,12 +93,12 @@ AUG_HOME_ZONE = {9: 3, 10: 4, 11: 5, 12: 6, 13: 7, 14: 8}   # Config.Sets.AugHom
 AUG_SLOT_ZONES = (0, 2, 4)                        # Config.Sets.AugSlotZones
 AUG_MAX_LEVEL = 6                                 # Config.Inventory.AugMaxLevel (골드 3 + 세트 부위 3)
 AUG_COST_MULT = (1, 2.5, 6)                       # Config.Sets.AugCostMult
-ZONE_HEALTH = [1, 1.5, 2.4, 13, 24, 57, 120, 195]                            # Config.Field.ZoneDanger.Health
-ZONE_DAMAGE = [1, 1.5, 2.5, 5.6, 7.1, 11, 12.1, 15.5]                        # Config.Field.ZoneDanger.Damage
-ZONE_REWARD = [1, 1.5, 2.2, 7.2, 9.2, 14.3, 21.6, 33.8]                      # Config.Field.ZoneDanger.Reward
-EARLY_MOB_HEALTH = {1: 0.45, 2: 0.8}                                         # Config.Field.EarlyMobHealth
+ZONE_HEALTH = read_list("Health", "ZoneDanger")                                # Config.Field.ZoneDanger.Health
+ZONE_DAMAGE = read_list("Damage", "ZoneDanger")                                # Config.Field.ZoneDanger.Damage
+ZONE_REWARD = read_list("Reward", "ZoneDanger")                                # Config.Field.ZoneDanger.Reward
+EARLY_MOB_HEALTH = {i + 1: v for i, v in enumerate(read_list("EarlyMobHealth")) if v != 1}  # Config.Field.EarlyMobHealth
 GATE_KILLS = [40, 55, 70, 85, 100, 120, 140]                                 # Config.Field.Gate.KillsNeeded
-LORD_HEALTH = {4: 10}                                                        # Config.Field.ZoneDanger.LordHealth
+LORD_HEALTH = read_map("LordHealth", "ZoneDanger")                              # Config.Field.ZoneDanger.LordHealth
 ZONE_POOLS = [                                                               # Config.Field.ZonePools
     {"Slime": 5, "Bat": 2, "Spider": 1},
     {"Slime": 3, "Spitter": 3, "Bat": 2, "Spider": 2, "Wisp": 1},
@@ -117,7 +119,7 @@ HORDE_HEALTH, HORDE_REWARD = 0.7, 0.72      # Config.Horde.Health / Reward
 FIELD_GOLD_MULT = 2.6                       # Config.Economy.FieldGoldMult
 MOB_DAMAGE_MULT = 1.2                       # Config.Field.MobDamageMult
 XP_PER_MOB_LEVEL = 4                        # Config.Xp.FieldPerMonsterLevel
-XP_ZONE_MULT = [1, 1.5, 2.2, 5.4, 8, 12, 18, 26]   # Config.Xp.ZoneMult
+XP_ZONE_MULT = read_list("ZoneMult")                # Config.Xp.ZoneMult
 KILLS_PER_MIN_REF = 100                     # Config.Idle.KillsPerMin (수입 공식의 전제)
 
 GEAR_MAX_LEVEL = 30                         # Config.Gear.MaxLevel
