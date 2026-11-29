@@ -442,6 +442,23 @@ Remotes.Dungeon.OnClientEvent:Connect(function(action, data)
 	panel.Visible = true
 end)
 
+-- (11-29 종태 님) 소탕한 뒤 던전 창이 꺼져 버려 불편했다: 상자 연출(ChestGui)이 끝나면 같은 던전 창을 다시 열어 바로 또 소탕 / 입장할 수 있게
+local sweepReopen = 0
+Remotes.Dungeon.OnClientEvent:Connect(function(action, data)
+	if action ~= "Result" or typeof(data) ~= "table" or data.Sweep ~= true or not typeKey then return end
+	sweepReopen += 1
+	local token = sweepReopen
+	task.spawn(function()
+		task.wait(0.5) -- (상자 연출이 켜질 틈)
+		local chestGui = player.PlayerGui:FindFirstChild("ChestGui")
+		local waited = 0
+		while chestGui and chestGui.Enabled and waited < 60 do waited += task.wait(0.2) end
+		if token ~= sweepReopen or panel.Visible or player:GetAttribute("Zone") ~= "Lobby" then return end
+		refresh()
+		panel.Visible = true
+	end)
+end)
+
 player:GetAttributeChangedSignal("DepthBest_All"):Connect(function()
 	if panel.Visible then refresh() end
 end)
