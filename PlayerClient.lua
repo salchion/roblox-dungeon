@@ -2004,17 +2004,38 @@ local shake = 0
 local crosshairKick = 0
 
 local AimShare = require(script.Parent:WaitForChild("AimShare"))
+local AIM_FACE_HOLD = 0.45 -- 마지막 사격 뒤 이만큼은 조준 방향을 본다
+local aimFacing = { Until = 0, Dir = nil, Humanoid = nil }
+RunService.Heartbeat:Connect(function()
+	if not aimFacing.Humanoid then return end
+	local humanoid = aimFacing.Humanoid
+	local root = humanoid.Parent and humanoid.Parent:FindFirstChild("HumanoidRootPart")
+	if os.clock() > aimFacing.Until or not root or humanoid.Health <= 0 then -- 쏘기를 멈췄다: 다시 이동 방향으로
+		if humanoid.Parent then humanoid.AutoRotate = true end
+		aimFacing.Humanoid = nil
+		return
+	end
+	if aimFacing.Dir and not sliding then -- (쏘는 사이사이에도 조준 방향 유지: 걷는 방향으로 돌지 않게)
+		root.CFrame = CFrame.lookAt(root.Position, root.Position + aimFacing.Dir)
+	end
+end)
 local function fireAt(worldPoint, manual)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root then return end
 
-	-- 서 있을 때만 조준점 쪽을 본다. 걸어다니면서 돌리면 Humanoid.AutoRotate 가 다음 물리 스텝에 이동 방향으로
-	-- 되돌려서, 자동 공격을 켜고 이동할 때 몸이 매 발사마다 홱홱 떨린다 (탄은 서버가 좌표로 쏘므로 명중 판정과 무관)
+	-- (11-30 종태 님) 쏠 때는 움직이는 중에도 몸이 조준점 쪽을 본다 = 카이팅 (뒤로 걸으며 쏘기). 쏘는 동안만 AutoRotate 를 끄고,
+	--   마지막 사격 AIM_FACE_HOLD 초 뒤에 이동 방향으로 돌아간다 (예전: 서 있을 때만 돌려서 이동 사격이 어색했다. 그 전의 떨림은 AutoRotate 가 매 프레임 되돌려서였다)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if not sliding and (not humanoid or humanoid.MoveDirection.Magnitude < 0.05) then
+	if not sliding then
 		local flat = Vector3.new(worldPoint.X - root.Position.X, 0, worldPoint.Z - root.Position.Z)
 		if flat.Magnitude > 1 then
+			if humanoid and humanoid.AutoRotate then
+				humanoid.AutoRotate = false
+				aimFacing.Humanoid = humanoid
+			end
+			aimFacing.Until = os.clock() + AIM_FACE_HOLD
+			aimFacing.Dir = flat.Unit
 			root.CFrame = CFrame.lookAt(root.Position, root.Position + flat)
 		end
 	end
