@@ -44,6 +44,8 @@ task.spawn(function()
 	end
 end)
 
+local okAim, aim = pcall(function() return require(script.Parent:WaitForChild("AimShare", 10)) end)
+if not okAim then aim = nil end
 -- 움직임 / 가만히 서 있기 (창이 열려 있거나 인트로 중이면 세지 않는다)
 task.spawn(function()
 	local moved, stillSince = false, nil
@@ -55,6 +57,7 @@ task.spawn(function()
 		if humanoid and not player:GetAttribute("IntroPlaying") then
 			local moving = humanoid.MoveDirection.Magnitude > 0.1
 			local busy = player:GetAttribute("ModalOpen") == true
+			if aim and aim.At and os.clock() - aim.At < 1.5 then busy = true end -- (제자리에서 쏘는 중 = 헤매는 게 아니다: 자동 공격으로 서서 싸운 시간이 "가만히 63초" 로 찍혔다)
 			if moving then
 				if not moved then moved = true stamp("처음 움직임") end
 				if stillSince then
