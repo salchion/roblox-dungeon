@@ -72,6 +72,10 @@ local function run(player, state)
 	if state.Running or state.Done then return end
 	state.Running = true
 	player:SetAttribute("GuideActive", true)
+	if state.Step == 1 then -- (재접속 / 이미 찍은 상태: 첫 카드부터 실제로 찍힌 포인트를 보여 준다. 이미 2점이면 1단계를 스쳐 지나가지 않는다)
+		state.Progress = math.min(STAT_GOAL, statPoints(player))
+		if state.Progress >= STAT_GOAL then state.Step = 2 end
+	end
 	enterStep(player, state, math.clamp(state.Step, 1, #STEPS))
 	task.delay(5, function() -- (화면 스크립트가 늦게 시작해 첫 신호를 놓쳤을 때를 위해 한 번 더)
 		if states[player] == state and state.Running then send(player, state) end
