@@ -1092,6 +1092,7 @@ return {
 		["collect Guard Stones"] = "junte Pedras guardiãs",
 		["wear 2 set pieces"] = "equipe 2 peças do set",
 		["Auto-equip"] = "Equipar auto",
+		["Insect... You dare raise a weapon against me?"] = "Inseto… Você ousa erguer uma arma contra mim?",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Missões Diárias\nLimpe {number1} masmorras ✅ toque para reivindicar!\nTenha sucesso em atualizar {number2} vezes ✅ toque para reivindicar!\nGaste {number3} pontos de estatística (tecla T / botão de estatísticas) ✅ toque para reivindicar!\nAbra a janela de animais de estimação (tecla P / Crescimento > Animal de estimação) ✅ toque para reivindicar!" },
@@ -1169,6 +1170,5 @@ return {
 		{ "Cleared up to depth {number1}  ·  Pick any depth to match your power  (next: {number2})", "Profundidade {number1} concluída  ·  Escolha qualquer profundidade conforme seu poder  (próxima: {number2})" },
 		{ "Lucky One   Title 『Lucky One』\nObtain Legendary gear\n{number1} / {number2}   Reward: 🎫 {number3}", "Título \"A Sortudo\"\nObtenha equipamento lendário\n{number1} / {number2} Recompensa: 🎫 {number3}" },
 		{ "on crit, {number1} missiles into the enemy you hit (25% of the crit hit each)", "em crítico, {number1} mísseis no inimigo atingido (25% do golpe crítico cada)" },
-		{ "Boss Hunter   Title 『Boss Hunter』\nDefeat {number1} boss(es)\n{number2} / {number3}   Reward: 🎫 {number4}", "Título do Caçador de Chefes 『Caçador de Chefes』\nDerrote {number1} chefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 	},
 }

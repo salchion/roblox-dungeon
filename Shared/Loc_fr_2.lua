@@ -1124,6 +1124,7 @@ return {
 		["collect Guard Stones"] = "récolte des Pierres de garde",
 		["wear 2 set pieces"] = "porte 2 pièces du set",
 		["Auto-equip"] = "Équiper auto",
+		["Insect... You dare raise a weapon against me?"] = "Insecte… Tu oses lever une arme contre moi ?",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Quêtes quotidiennes\nTerminez {number1} donjon(s) ✅ appuyez pour réclamer !\nRéussissez {number2} améliorations ✅, appuyez pour réclamer !\nUtilisez {number3} points de statistiques (touche T / bouton Statistiques) ✅ cliquez pour réclamer !\nOuvrez la fenêtre des animaux de compagnie (touche P / Croissance > Animaux de compagnie) ✅ appuyez pour réclamer !" },
@@ -1175,6 +1176,5 @@ return {
 		{ "Unbreakable   Title 『Unbreakable』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre incassable 『Incassable』\nSurvivre pendant {number1} secondes dans le rush du boss\n{number2} / {number3} Récompense : 🎫 {number4}" },
 		{ "Reduces training / breakthrough wait time by {number1} min (the skip bar fills instantly)", "Réduit le temps d'attente d'entraînement/de percée de {number1} minutes (la barre de saut se remplit instantanément)" },
 		{ "🌟 A golden FEVER portal opened where the Colossus fell! Step in within {number1} seconds!", "🌟 Un portail FIÈVRE doré s'est ouvert là où le Colosse est tombé ! Entrez dans les {number1} secondes !" },
-		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre du survivant : « Survivant »\nSurvivre pendant {number1} secondes dans le rush du boss\n{number2} / {number3} Récompense : 🎫 {number4}" },
 	},
 }

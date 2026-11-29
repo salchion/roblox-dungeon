@@ -892,7 +892,7 @@ local function doomWaveInner(player, zone, center, real)
 		if not data.Scratched and (data.DoomHits or 0) >= 6 and alive() then -- 내 공격이 닿았다: 군주가 잠깐 반응한다
 			data.Scratched = true
 			Effects.Burst(body.Position + Vector3.new(0, 6, -8), rgb(255, 235, 170), 60)
-			Remotes.Tutorial:FireClient(player, "Prompt", { Key = "👁", Title = "The Final Lord", Text = "...How dare you.", Duration = 2.5, Top = true })
+			Remotes.Tutorial:FireClient(player, "Prompt", { Key = "👁", Title = "The Final Lord", Text = "Insect... You dare raise a weapon against me?", Duration = 3.5, Top = true })
 			player:SetAttribute("ShakeStrength", 0.5)
 			player:SetAttribute("ShakeTick", (player:GetAttribute("ShakeTick") or 0) + 1)
 		end

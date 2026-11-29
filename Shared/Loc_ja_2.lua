@@ -1249,6 +1249,7 @@ return {
 		["collect Guard Stones"] = "守護石を集める",
 		["wear 2 set pieces"] = "セット2部位を装備",
 		["Auto-equip"] = "自動装備",
+		["Insect... You dare raise a weapon against me?"] = "虫けらめ…この我に刃を向けるか？",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 デイリークエスト\n{number1}のダンジョンをクリア ✅ タップして獲得しよう！\n{number2}回のアップグレードに成功 ✅ タップして受け取る！\n{number3}ステータスポイント（Tキー/ステータスボタン）を消費 ✅ タップして獲得！\nペットウィンドウを開く（Pキー/成長>ペット）✅タップして受け取る！" },

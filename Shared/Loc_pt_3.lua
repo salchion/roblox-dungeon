@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Boss Hunter   Title 『Boss Hunter』\nDefeat {number1} boss(es)\n{number2} / {number3}   Reward: 🎫 {number4}", "Título do Caçador de Chefes 『Caçador de Chefes』\nDerrote {number1} chefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "🏆 Colossus defeated! Everyone worked together ({number1} player(s) rewarded)", "🏆 Colosso derrotado! Todos colaboraram ({number1} jogador(es) recompensado(s))" },
 		{ "on crit, {number1} missiles into the enemy you hit (50% of your attack each)", "Em crítico: {number1} mísseis no inimigo atingido (50% do seu ataque cada)" },
 		{ "Gear found {number1} / {number2}  ·  Higher-rarity gear you have held shows its name", "Equipamentos encontrados {number1} / {number2}  ·  Equipamentos de maior raridade que você já teve mostram o nome" },

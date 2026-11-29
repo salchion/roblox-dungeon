@@ -1003,6 +1003,7 @@ return {
 		["collect Guard Stones"] = "收集守护石",
 		["wear 2 set pieces"] = "穿戴2件套装",
 		["Auto-equip"] = "自动装备",
+		["Insect... You dare raise a weapon against me?"] = "虫子……竟敢对我举起武器？",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 每日任务\n通关{number1}个地下城 ✅ 点击领取！\n成功升级{number2}次 ✅ 点击领取！\n花费{number3}属性点（T键/属性按钮）✅点击领取！\n打开宠物窗口（按P键/成长>宠物）✅点击领取！" },
@@ -1185,6 +1186,5 @@ return {
 		{ "Monster HP x{number1} · ATK x{number2}   |   Reward x{number3}   (Lv.{number4}~)", "怪物生命值 x{number1} · 攻击力 x{number2}   |   奖励 x{number3}   (等级 {number4}~)" },
 		{ "🥇 {player1}\n⚡ {number1} Lv.{number2}\nSpell Tome · Mythic Era +{number3}", "🥇 {player1}\n⚡ {number1} 等级{number2}\n法术书 · 神话时代 +{number3}" },
 		{ "Succeed at upgrading {number2} times  ✅ tap to claim!", "成功升级{number2}次 ✅ 点击领取！" },
-		{ "every {number1} shots a blade bounces across {number2} enemies", "每 {number1} 发,飞刀会在 {number2} 个敌人之间弹跳" },
 	},
 }

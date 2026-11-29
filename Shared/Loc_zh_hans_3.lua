@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "every {number1} shots a blade bounces across {number2} enemies", "每 {number1} 发,飞刀会在 {number2} 个敌人之间弹跳" },
 		{ "💰 Golden Goblin defeated! +{number1} G, 3 loot drops!", "💰 黄金哥布林已击败!+{number1} 金币,掉落 3 件战利品!" },
 		{ "+1 set-effect option: Legendary {number1}% / Mythic {number2}%", "套装效果+1选项: 传说{number1}% / 神话{number2}%" },
 		{ "🌟 Set-effect gear equipped: {number1} slot(s) swapped", "🌟 已按套装效果换装：更换 {number1} 个部位" },

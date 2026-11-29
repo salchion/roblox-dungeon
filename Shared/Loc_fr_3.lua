@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre du survivant : « Survivant »\nSurvivre pendant {number1} secondes dans le rush du boss\n{number2} / {number3} Récompense : 🎫 {number4}" },
 		{ "First Dungeon   Title 『Dungeon Newbie』\nClear {number1} dungeon(s)\n{number2} / {number3}   Reward: {number4} G + 🎫 {number5}", "Premier donjon - Titre \"Débutant du donjon\"\nTerminer {number1} donjon(s)\n{number2} / {number3} Récompense : {number4} G + 🎫 {number5}" },
 		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Chasseur doré - Titre \"Chasseur chanceux\"\nÉliminer {number1} gobelins dorés\n{number2} / {number3} Récompense : {number4} G" },
 		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 Il vous reste {number1} or ! Améliorez votre arme à l'enclume de la ville pour devenir bien plus fort" },
