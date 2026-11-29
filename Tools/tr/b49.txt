@@ -1,0 +1,22 @@
+3265¦✨ ゴールデンアワー！{number1}秒 · 装備ドロップのレア度アップ¦✨ Goldene Stunde! {number1}s · bessere Beute-Rarität¦✨ Heure dorée ! {number1}s · rareté des butins en hausse¦✨ ¡Hora dorada! {number1}s · mayor rareza de botín¦✨ Hora Dourada! {number1}s · raridade de itens maior¦✨ 黄金时刻！{number1}秒 · 装备掉落稀有度提升¦✨ 황금 시간! {number1}초 · 장비 드롭 등급 확률 상승
+3266¦📖 ゾーン{number1}の図鑑コンプリート！このゾーンのモンスターへのダメージ +{number2}%¦📖 Zone-{number1}-Kodex komplett! +{number2}% Schaden gegen Monster dieser Zone¦📖 Codex de la zone {number1} terminé ! +{number2}% de dégâts aux monstres de cette zone¦📖 ¡Códice de la zona {number1} completo! +{number2}% de daño a los monstruos de esta zona¦📖 Códice da zona {number1} completo! +{number2}% de dano aos monstros desta zona¦📖 区域{number1}图鉴完成！对该区域怪物伤害 +{number2}%¦📖 {number1}구역 도감 완성! 이 구역 몬스터에게 주는 피해 +{number2}%
+3267¦<font size='11' color='#ffb0a0'>☠ {text1} · {number2} ダメージ</font>¦<font size='11' color='#ffb0a0'>☠ {text1} · {number2} Schaden</font>¦<font size='11' color='#ffb0a0'>☠ {text1} · {number2} dégâts</font>¦<font size='11' color='#ffb0a0'>☠ {text1} · {number2} de daño</font>¦<font size='11' color='#ffb0a0'>☠ {text1} · {number2} de dano</font>¦<font size='11' color='#ffb0a0'>☠ {text1} · {number2} 伤害</font>¦<font size='11' color='#ffb0a0'>☠ {text1} · {number2} 피해</font>
+3268¦📖 完成 · ダメージ +{number1}%¦📖 Komplett · Schaden +{number1}%¦📖 Terminé · dégâts +{number1}%¦📖 Completo · daño +{number1}%¦📖 Completo · dano +{number1}%¦📖 完成 · 伤害 +{number1}%¦📖 완성 · 피해 +{number1}%
+3269¦出会ったモンスター {number1} / {number2}（ゾーンロード含む）· コンプリートゾーン {number3} / {number4}¦Getroffene Monster {number1} / {number2} (inkl. Zonenlords) · Zonen komplett {number3} / {number4}¦Monstres rencontrés {number1} / {number2} (seigneurs inclus) · zones terminées {number3} / {number4}¦Monstruos encontrados {number1} / {number2} (incl. señores) · zonas completas {number3} / {number4}¦Monstros encontrados {number1} / {number2} (incl. lordes) · zonas completas {number3} / {number4}¦已遇怪物 {number1} / {number2}（含区域领主）· 已完成区域 {number3} / {number4}¦만난 몬스터 {number1} / {number2} (구역 군주 포함) · 완성한 구역 {number3} / {number4}
+3270¦ロードの叩きつけ¦Lord-Hieb¦Frappe du seigneur¦Golpe del señor¦Golpe do lorde¦领主重砸¦군주 내려찍기
+3271¦ロードの突進¦Lord-Ansturm¦Charge du seigneur¦Embestida del señor¦Investida do lorde¦领主冲锋¦군주 돌진
+3272¦爆撃¦Bombenangriff¦Bombardement¦Bombardeo¦Bombardeio¦轰炸¦폭격
+3273¦モンスターの射撃¦Monsterschuss¦Tir de monstre¦Disparo de monstruo¦Tiro de monstro¦怪物射击¦몬스터 사격
+3274¦ロードの爆発¦Lord-Explosion¦Explosion du seigneur¦Explosión del señor¦Explosão do lorde¦领主爆炸¦군주 폭발
+3275¦ロードの光線¦Lord-Strahl¦Rayon du seigneur¦Rayo del señor¦Raio do lorde¦领主光束¦군주 광선
+3276¦毒の沼¦Giftbecken¦Flaque de poison¦Charco de veneno¦Poça de veneno¦毒池¦독 웅덩이
+3277¦ロードの攻撃¦Lord-Angriff¦Attaque du seigneur¦Ataque del señor¦Ataque do lorde¦领主攻击¦군주 공격
+3278¦ダンジョンの敵¦Dungeon-Gegner¦Ennemi de donjon¦Enemigo de mazmorra¦Inimigo da masmorra¦地牢敌人¦던전 적
+3279¦ダンジョンボス¦Dungeon-Boss¦Boss de donjon¦Jefe de mazmorra¦Chefe da masmorra¦地牢首领¦던전 보스
+3280¦リングの罠¦Ring-Falle¦Danger annulaire¦Peligro de anillo¦Perigo de anel¦环形陷阱¦고리 장판
+3281¦状態異常¦Statuseffekt¦Effet de statut¦Efecto de estado¦Efeito de status¦状态效果¦상태 이상
+3282¦強打¦Schwerer Schlag¦Frappe lourde¦Golpe fuerte¦Golpe forte¦重击¦강타
+3283¦爆発¦Explosion¦Explosion¦Explosión¦Explosão¦爆炸¦폭발
+3284¦空襲¦Luftschlag¦Frappe aérienne¦Ataque aéreo¦Ataque aéreo¦空袭¦공습
+3285¦最後の君主¦Letzter Lord¦Seigneur final¦Señor final¦Lorde final¦最终领主¦최후의 군주
+396¦攻撃¦Angriff¦Attaque¦Ataque¦Ataque¦攻击¦공격

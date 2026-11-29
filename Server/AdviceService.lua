@@ -10,6 +10,7 @@ local Remotes = require(ReplicatedStorage:WaitForChild("Remotes"))
 local Inventory = require(script.Parent:WaitForChild("InventoryService"))
 local Growth = require(script.Parent:WaitForChild("GrowthService"))
 local Meta = require(script.Parent:WaitForChild("MetaService"))
+local Guard = require(script.Parent:WaitForChild("DamageGuard"))
 
 local Advice = {}
 
@@ -28,6 +29,16 @@ local tipIndex = setmetatable({}, { __mode = "k" })
 -- 쓰러졌을 때 "지금 바로 할 수 있는 강해지는 방법" 요약 카드 (모바일 게임의 패배 화면처럼). 가능한 것만, 할 수 있는 순서대로 최대 4개
 local lastGuide = setmetatable({}, { __mode = "k" })
 local function comma(n) local s = tostring(math.floor(n or 0)) local r repeat s, r = string.gsub(s, "^(-?%d+)(%d%d%d)", "%1,%2") until r == 0 return s end
+-- 죽음 한 줄 (11-30): 마지막 10초 안에 가장 크게 맞은 한 건 = 누가 / 얼마. 없으면 nil
+local function deathKiller(player)
+	local now = os.clock()
+	local best
+	for _, entry in ipairs(Guard.RecentOf(player)) do
+		if now - (entry.At or 0) <= 10 and (not best or entry.Amount > best.Amount) then best = entry end
+	end
+	if not best then return nil end
+	return { Label = best.Label or best.Source or "?", Amount = best.Amount }
+end
 local function deathSources(player)
 	local list = {}
 	local gold = player:GetAttribute("Gold") or 0
@@ -151,7 +162,7 @@ function Advice.AfterDefeat(player)
 	lastGuide[player] = os.clock()
 	local zone = math.min(#Config.Field.RecommendPower, (player:GetAttribute("ClearedZone") or 0) + 1)
 	Remotes.Tutorial:FireClient(player, "Growth", {
-		Death = true, Power = player:GetAttribute("Power") or 0, Zone = zone, Need = Config.Field.RecommendPower[zone], Sources = sources,
+		Death = true, Power = player:GetAttribute("Power") or 0, Zone = zone, Need = Config.Field.RecommendPower[zone], Sources = sources, Killer = deathKiller(player),
 	})
 end
 

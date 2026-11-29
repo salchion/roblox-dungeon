@@ -239,7 +239,7 @@ local function syncSkillAttributes(player, state)
 end
 
 function Meta.Load(player, saved)
-	local state = { Sweep = { Depth = 0, Gold = 0 }, Pace = { Depth = 0, Secs = 0, Power = 0 }, Skills = {}, Branch = {}, Pet = { Unlocked = false, Level = 1, Look = "Orb", Color = 1 }, Tower = 0, Codex = { Kills = {}, Boss = {}, Sets = {}, Items = {} }, Depth = { All = 0 }, Rift = { BestScore = 0, BestBoss = 0, BestTime = 0, Week = 0, WeekBest = 0, Day = 0, Used = 0, Hints = {}, LvStats = {}, Paragon = { Xp = 0, Earned = 0, Stats = {} } } }
+	local state = { Sweep = { Depth = 0, Gold = 0 }, Pace = { Depth = 0, Secs = 0, Power = 0 }, Skills = {}, Branch = {}, Pet = { Unlocked = false, Level = 1, Look = "Orb", Color = 1 }, Tower = 0, Codex = { Kills = {}, Boss = {}, Sets = {}, Items = {}, ZoneKills = {}, Done = {} }, Depth = { All = 0 }, Rift = { BestScore = 0, BestBoss = 0, BestTime = 0, Week = 0, WeekBest = 0, Day = 0, Used = 0, Hints = {}, LvStats = {}, Paragon = { Xp = 0, Earned = 0, Stats = {} } } }
 	for _, key in ipairs(Config.Skills.UpgradeOrder) do
 		local level = typeof(saved) == "table" and typeof(saved.Skills) == "table" and tonumber(saved.Skills[key]) or 1
 		state.Skills[key] = math.clamp(math.floor(level), 1, Config.SkillUpgrade.MaxLevel)
@@ -271,11 +271,16 @@ function Meta.Load(player, saved)
 			end
 		end
 		if typeof(saved.Codex) == "table" then
-			for _, group in ipairs({ "Kills", "Boss", "Sets", "Items" }) do
+			for _, group in ipairs({ "Kills", "Boss", "Sets", "Items", "ZoneKills" }) do
 				if typeof(saved.Codex[group]) == "table" then
 					for key, count in pairs(saved.Codex[group]) do
 						if typeof(key) == "string" and #key <= 16 and tonumber(count) then state.Codex[group][key] = math.max(0, math.floor(tonumber(count))) end
 					end
+				end
+			end
+			if typeof(saved.Codex.Done) == "table" then -- 도감 완성한 구역 (11-30): 키 = 구역 번호 문자열
+				for zone = 1, Config.Field.ZoneCount do
+					if saved.Codex.Done[tostring(zone)] == true then state.Codex.Done[tostring(zone)] = true end
 				end
 			end
 		end
@@ -323,6 +328,10 @@ function Meta.Load(player, saved)
 	player:SetAttribute("RiftBest", state.Rift.BestScore)
 	player:SetAttribute("RiftBossBest", state.Rift.BestBoss)
 	player:SetAttribute("RiftTimeBest", state.Rift.BestTime)
+	-- 도감 완성 구역 Attribute (11-30): Attribute 는 저장되지 않아서, 접속할 때마다 저장된 Done 에서 다시 세팅한다
+	for zone = 1, Config.Field.ZoneCount do
+		if state.Codex.Done[tostring(zone)] then player:SetAttribute("CodexZone" .. zone, 1) end
+	end
 	Meta.RefreshPetModel(player)
 	Meta.Push(player)
 end
@@ -357,14 +366,37 @@ function Meta.Forget(player)
 	states[player] = nil
 end
 
--- 도감: 몬스터 처치 수 / 구역 군주 처치 수 / 세트 장비 획득 수 (키는 문자열: "Slime", "1", "Zone3")
-function Meta.CodexKill(player, typeKey, bossZone)
+-- 도감: 몬스터 처치 수 / 구역별 몬스터 처치 수 / 구역 군주 처치 수 / 세트 장비 획득 수 (키는 문자열: "Slime", "3:Turret", "1", "Zone3")
+--   zone 을 주면 구역별 칸(ZoneKills)도 같이 올린다 (11-30: 같은 Slime 도 1구역과 4구역을 따로 센다 — 구역 도감 완성 조건)
+local function zoneCodexDone(state, zone)
+	local pool = Config.Field.ZonePools and Config.Field.ZonePools[zone]
+	if not pool then return false end
+	local any = false
+	for key in pairs(pool) do
+		any = true
+		if (state.Codex.ZoneKills[zone .. ":" .. key] or 0) <= 0 then return false end
+	end
+	return any and (state.Codex.Boss[tostring(zone)] or 0) > 0
+end
+
+function Meta.CodexKill(player, typeKey, bossZone, zone)
 	local state = states[player]
 	if not state then return end
 	local group, key = "Kills", typeKey
 	if bossZone then group, key = "Boss", tostring(bossZone) end
 	if typeof(key) ~= "string" then return end
 	state.Codex[group][key] = (state.Codex[group][key] or 0) + 1
+	if zone and group == "Kills" and (player:GetAttribute("Zone") == "Field" or bossZone) then
+		local zoneKey = tostring(zone) .. ":" .. key
+		if #zoneKey <= 16 then state.Codex.ZoneKills[zoneKey] = (state.Codex.ZoneKills[zoneKey] or 0) + 1 end
+	end
+	-- 도감 완성 (11-30): 그 구역 몬스터 전부 + 그 구역 군주 -> 그 구역 몬스터 피해 +10% (자동 지급, 받기 버튼 없음)
+	local checkZone = zone or bossZone
+	if checkZone and state.Codex.Done[tostring(checkZone)] ~= true and zoneCodexDone(state, checkZone) then
+		state.Codex.Done[tostring(checkZone)] = true
+		player:SetAttribute("CodexZone" .. checkZone, 1)
+		notify(player, string.format("📖 Zone %d codex complete! Damage +%d%% to this zone's monsters", checkZone, math.floor((Config.Codex.ZoneBonus or 0) * 100 + 0.5)))
+	end
 end
 
 -- 도감(아이템): 얻어 본 장비 등급 / 유니크 효과. 키: "부위등급" (예: "Armor3") / "U_유니크키" (예: "U_Split") -> 얻은 횟수

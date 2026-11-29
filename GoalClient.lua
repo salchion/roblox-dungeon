@@ -375,6 +375,10 @@ Remotes.Tutorial.OnClientEvent:Connect(function(action, data)
 	for _, b in ipairs(wallButtons) do b:Destroy() end -- (성장 카드는 버튼 없이 글자만)
 	wallButtons = {}
 	local lines = { data.Death and "<font size='17' color='#ff9a8a'><b>💀 You fell! Get stronger and try again</b></font>" or "<font size='17' color='#ffd966'><b>💪 How to Get Stronger</b></font>" }
+	-- 죽음 한 줄 (11-30): 누가 / 얼마 — "왜 죽었는지"를 바로 알게 한다 (조언 목록보다 한 줄 먼저)
+	if data.Death and typeof(data.Killer) == "table" and data.Killer.Label then
+		table.insert(lines, string.format("<font size='11' color='#ffb0a0'>☠ %s · %d damage</font>", data.Killer.Label, math.floor(tonumber(data.Killer.Amount) or 0)))
+	end
 	-- (11-19 2축) 권장 전투력 대신 군주 예상 처치 시간 / 한 방 % (60초 이하 + 35% 이하면 준비됨)
 	local sec, pct = Signal.Pair(data.Zone, "Lord", player)
 	local pair = sec and string.format("  <font size='10' color='#c9c0e0'>⏱ ~%ds · 💥 %d%% HP</font>", sec, pct) or ""

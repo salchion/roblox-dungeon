@@ -321,6 +321,25 @@ do
 		end
 		flashStart = now
 	end)
+	-- 피격 방향 (11-30): 맞은 쪽 가장자리만 짧게 붉어진다. 각도는 캐릭터가 아니라 **카메라 기준**으로 계산한다
+	--   (카메라를 돌렸을 때 "내 앞"이 화면 위라야 맞다). 서버가 공격 위치를 0.2초 묶어 보낸다
+	Remotes.Hurt.OnClientEvent:Connect(function(payload)
+		if typeof(payload) ~= "table" or typeof(payload.Position) ~= "Vector3" then return end
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		local cam = workspace.CurrentCamera
+		if not root or not cam then return end
+		local dir = (payload.Position - root.Position) * Vector3.new(1, 0, 1)
+		if dir.Magnitude < 0.5 then return end
+		local space = cam.CFrame:VectorToObjectSpace(dir.Unit) -- 카메라 앞 = -Z, 화면 위 = +Y
+		local side
+		if math.abs(space.X) >= math.abs(space.Z) then
+			side = space.X > 0 and "Right" or "Left"
+		else
+			side = space.Z < 0 and "Top" or "Bottom"
+		end
+		flashColor, flashPulses, flashOnly, flashUntil = Color3.fromRGB(230, 60, 55), 1, side, os.clock() + 0.4
+		flashStart = os.clock()
+	end)
 end
 
 -- 내 체력바: 캐릭터 발밑에만 표시 (위에 상태이상 칩 + 불꽃 입자도 붙는다)

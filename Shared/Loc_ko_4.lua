@@ -4,6 +4,15 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "📍 {text1}   <font color='#8fd8ff'>🎟 Free {number2}/{number3}</font>", "📍 {text1}   <font color='#8fd8ff'>🎟 무료 {number2}/{number3}</font>" },
+		{ "🎒 Bag full: {text1} was dismantled. Essence +{number2}, {number3} G", "🎒 가방이 가득 차서 {text1} 분해됨. 정수 +{number2}, {number3} G" },
+		{ "   <font color='#9ad7ff'>Title 『{text1}』</font>", "   <font color='#9ad7ff'>칭호 『{text1}』</font>" },
+		{ "🛡 Your <b>{text1}</b> slot is empty — equip one", "🛡 <b>{text1}</b> 칸이 비어 있어요 — 하나 끼세요" },
+		{ "🧩 Zone set gear: <b>{number1}%</b> per piece ({text2})", "🧩 구역 세트 장비: 부위당 <b>{number1}%</b> ({text2})" },
+		{ "🎮 Welcome to the world of adventure, {text1}!", "🎮 모험의 세계에 온 걸 환영해요, {text1}님!" },
+		{ "  {text1}: {number2} kills · avg {number3}s · HP {number4} · actual DPS {number5}", "  {text1}: 처치 {number2} · 평균 {number3}초 · 체력 {number4} · 실제 DPS {number5}" },
+		{ "👑 Zone {number1} · The Lord of {text2} has reappeared!", "👑 {number1}구역 · {text2}의 군주가 다시 나타났어요!" },
+		{ "Full in <font color='#8fffb0'>{text1}</font>", "<font color='#8fffb0'>{text1}</font> 후 가득 참" },
 		{ "{text1}  <font color='#ffd966'>Lv.{number2} / {number3}</font>", "{text1}  <font color='#ffd966'>Lv.{number2} / {number3}</font>" },
 		{ "▶ {number1} more to the next era — new shots: {text2}", "▶ 다음 시대까지 {number1} 남음 — 새 탄환: {text2}" },
 		{ "set effect (unlocked by this Lord): {text1}", "세트 효과 (이 군주를 잡으면 열림): {text1}" },

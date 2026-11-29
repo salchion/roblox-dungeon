@@ -32,11 +32,12 @@
 --   Intro        C->S  ("Stream")  S->C ("Ready")                 오프닝 연출: 필드 전체를 미리 불러와 달라는 요청 / 다 불러왔다는 알림
 --   Meter        C->S  ("Reset")                              대미지 미터기 처음부터 다시 세기
 --   Banner       S->C  ("Zone", { Zone, Name, Stars, HealthMult, DamageMult, RewardMult })   구역에 들어설 때 뜨는 큰 경고 배너
+--   Hurt         S->C  ({ Label, Position, Amount, HpLeft })   피격 방향 (11-30): 맞은 쪽 화면 가장자리가 짧게 붉어진다. 0.2초 묶어서 보낸다
 
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local NAMES = { "Attack", "Enhance", "OpenEnhance", "Party", "Dungeon", "Notify", "Gear", "OpenGear", "Quest", "Rank", "Weapon", "Inventory", "Loot", "Warp", "Shop", "Growth", "Rift", "Skill", "Hit", "Meta", "Tutorial", "Banner", "LevelStat", "Fx", "Aug", "Admin", "BossStage", "Meter", "Intro" }
+local NAMES = { "Attack", "Enhance", "OpenEnhance", "Party", "Dungeon", "Notify", "Gear", "OpenGear", "Quest", "Rank", "Weapon", "Inventory", "Loot", "Warp", "Shop", "Growth", "Rift", "Skill", "Hit", "Meta", "Tutorial", "Banner", "LevelStat", "Fx", "Aug", "Admin", "BossStage", "Meter", "Intro", "Hurt" }
 
 local folder
 if RunService:IsServer() then
@@ -44,12 +45,16 @@ if RunService:IsServer() then
 	if not folder then
 		folder = Instance.new("Folder")
 		folder.Name = "RemoteEvents"
-		for _, name in ipairs(NAMES) do
+		folder.Parent = ReplicatedStorage
+	end
+	-- (11-30) 원격을 하나 추가할 때(Names 에 "Hurt") 이미 있는 폴더에는 그 칸이 없다 -> 없으면 만든다
+	--   (예전에는 폴더가 있을 때만 통째로 만들기를 건너뛰어서, 새 원격이 없으면 WaitForChild 가 영원히 기다렸다)
+	for _, name in ipairs(NAMES) do
+		if not folder:FindFirstChild(name) then
 			local remote = Instance.new("RemoteEvent")
 			remote.Name = name
 			remote.Parent = folder
 		end
-		folder.Parent = ReplicatedStorage
 	end
 else
 	folder = ReplicatedStorage:WaitForChild("RemoteEvents")

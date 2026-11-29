@@ -34,7 +34,7 @@ local function disc(part, data, spot, radius, delay, damage, color)
 		ctx.Effects.Burst(floorPos + Vector3.new(0, 1.8, 0), tint, 40)
 		ctx.Effects.Ring(floorPos, radius, tint)
 		for _, entry in ipairs(ctx.PlayersNear(spot, radius)) do
-			ctx.Guard.Take(entry.Humanoid, damage)
+			ctx.Guard.Take(entry.Humanoid, damage, nil, { Label = "Lord blast", From = spot })
 			hitFeedback(entry, damage)
 		end
 	end)
@@ -70,7 +70,7 @@ local function strip(part, data, origin, dir, length, width, delay, damage, colo
 			local along = rel.X * dir.X + rel.Z * dir.Z
 			local side = math.abs(rel.X * dir.Z - rel.Z * dir.X)
 			if along >= 0 and along <= length and side <= width / 2 + 1 then
-				ctx.Guard.Take(entry.Humanoid, damage)
+				ctx.Guard.Take(entry.Humanoid, damage, nil, { Label = "Lord beam", From = origin })
 				hitFeedback(entry, damage)
 			end
 		end
@@ -146,7 +146,7 @@ P[4] = { Name = "poison", Fn = function(part, data)
 				local started = os.clock()
 				while os.clock() - started < 6 and alive(part, data) do
 					for _, entry in ipairs(ctx.PlayersNear(spot, 9)) do
-						ctx.Guard.Take(entry.Humanoid, math.max(1, math.floor(data.Stats.ShotDamage * 0.3)))
+						ctx.Guard.Take(entry.Humanoid, math.max(1, math.floor(data.Stats.ShotDamage * 0.3)), nil, { Label = "Poison pool", From = spot })
 					end
 					task.wait(0.5)
 				end
@@ -250,7 +250,7 @@ P[8] = { Name = "beam", Fn = function(part, data)
 						local side = math.abs(rel.X * dir.Z - rel.Z * dir.X)
 						if along >= 0 and along <= length and side <= 3.2 and os.clock() - (lastHit[entry.Humanoid] or 0) > 0.5 then
 							lastHit[entry.Humanoid] = os.clock()
-							ctx.Guard.Take(entry.Humanoid, math.floor(data.Stats.ShotDamage * 0.9))
+							ctx.Guard.Take(entry.Humanoid, math.floor(data.Stats.ShotDamage * 0.9), nil, { Label = "Lord charge", From = origin })
 						end
 					end
 				end
@@ -300,7 +300,7 @@ COLOSSUS.quake = function(part, data, damage)
 				if (Vector3.new(entry.Root.Position.X, 0, entry.Root.Position.Z) - Vector3.new(spot.X, 0, spot.Z)).Magnitude <= 7.5 then safe = true break end
 			end
 			if not safe then
-				ctx.Guard.Take(entry.Humanoid, damage * 1.6)
+				ctx.Guard.Take(entry.Humanoid, damage * 1.6, nil, { Label = "Lord blast", From = center })
 				hitFeedback(entry, damage)
 			end
 		end

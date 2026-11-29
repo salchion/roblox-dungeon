@@ -710,7 +710,7 @@ local function rewardEvent(data, part)
 	end
 end
 
--- 황금 고블린: 잡으면 골드 대박 + 전리품 3개
+-- 황금 고블린: 잡으면 골드 대박 + 전리품 3개, 그리고 60초 황금 시간 (11-30, 다게임 참고)
 local function rewardGoblin(player, data, part)
 	local gold = data.Stats.Gold
 	player:SetAttribute("Gold", (player:GetAttribute("Gold") or 0) + math.floor(gold * Config.GoldBonus(player) + 0.5))
@@ -724,6 +724,21 @@ local function rewardGoblin(player, data, part)
 	Quest.Add(player, "Kills", 1)
 	Quest.Add(player, "GoblinKills", 1)
 	notify(player, string.format("💰 Golden Goblin defeated! +%d G, 3 loot drops!", gold))
+	-- 황금 시간: 고블린을 때린 사람 모두(군주 보상과 같은 기준) + 처치자에게 준다. 새 타이머 / 공지는 없다
+	local GH = Config.Events.GoldenHour
+	if GH then
+		local untilTime = workspace:GetServerTimeNow() + GH.Seconds
+		local given = { [player] = true }
+		for member, damage in pairs(data.Contrib or {}) do
+			if typeof(member) == "Instance" and member.Parent and (member == player or damage >= data.MaxHealth * Config.Events.ContribMin) then given[member] = true end
+		end
+		for member in pairs(given) do
+			if member.Parent then
+				member:SetAttribute("GoldHourUntil", untilTime)
+				notify(member, string.format("✨ Golden Hour! %ds · gear drop rarity up", GH.Seconds))
+			end
+		end
+	end
 end
 
 -- 구역 관문: 지금 막 열어야 하는 구역(ClearedZone+1)에서 몬스터를 처치하면 진행도가 오르고, 다 채우면 다음 구역이 열린다
@@ -803,7 +818,7 @@ local function reward(player, data, part)
 	do -- 도감 기록
 		local okM, MetaS = pcall(function() return require(script.Parent:WaitForChild("MetaService")) end)
 		if okM and MetaS.CodexKill then
-			if data.Kind == "Boss" then MetaS.CodexKill(player, nil, data.Zone) elseif data.TypeKey then MetaS.CodexKill(player, data.TypeKey) end
+			if data.Kind == "Boss" then MetaS.CodexKill(player, nil, data.Zone) elseif data.TypeKey then MetaS.CodexKill(player, data.TypeKey, nil, data.Zone) end
 		end
 	end
 	if data.Kind == "Elite" then
@@ -1712,7 +1727,7 @@ local function bossSlam(part, data)
 			if monsters[part] ~= data then return end
 			Effects.Burst(Vector3.new(spot.X, floorAt(spot.X) + 2, spot.Z), Color3.fromRGB(255, 140, 70), 60)
 			for _, entry in ipairs(playersNear(spot, radius)) do
-				Guard.Take(entry.Humanoid, math.floor(data.Stats.ShotDamage * 1.4))
+				Guard.Take(entry.Humanoid, math.floor(data.Stats.ShotDamage * 1.4), nil, { Label = "Lord slam", From = spot })
 				local owner = entry.Humanoid.Parent and Players:GetPlayerFromCharacter(entry.Humanoid.Parent)
 				if owner then Status.Apply(owner, "Slow") end -- 군주 내려찍기: 잠시 느려진다 (강공격에 맞은 대가)
 			end
@@ -1754,7 +1769,7 @@ local function bossCharge(part, data)
 			for _, entry in ipairs(playersNear(part.Position, radius + 4)) do
 				if not hitOnce[entry.Humanoid] then
 					hitOnce[entry.Humanoid] = true
-					Guard.Take(entry.Humanoid, math.floor(data.Stats.ShotDamage * 1.6))
+					Guard.Take(entry.Humanoid, math.floor(data.Stats.ShotDamage * 1.6), nil, { Label = "Lord charge", From = part.Position })
 					Effects.Burst(entry.Root.Position, Color3.fromRGB(255, 200, 90), 30)
 				end
 			end
@@ -1979,7 +1994,7 @@ local function stepMonsters(dt)
 					local otherRoot, humanoid = getAliveParts(other)
 					if otherRoot and other:GetAttribute("Zone") == "Field" and not isSafe(otherRoot.Position)
 						and (Vector3.new(otherRoot.Position.X, 0, otherRoot.Position.Z) - Vector3.new(at.X, 0, at.Z)).Magnitude < 8 then
-						Guard.Take(humanoid, math.max(3, math.floor(data.Stats.ShotDamage * 0.8)))
+						Guard.Take(humanoid, math.max(3, math.floor(data.Stats.ShotDamage * 0.8)), nil, { Label = "Bombing run", From = at })
 					end
 				end
 			end
@@ -2269,7 +2284,7 @@ local function stepProjectiles(dt)
 				if humanoid.Health > 0 then
 					local gap = (root.Position - projectile.Part.Position).Magnitude
 					if gap < projectile.Radius + 2 then
-						Guard.Take(humanoid, player:GetAttribute("TutorialDoom") and math.max(1, math.floor(projectile.Damage * 0.5)) or projectile.Damage) -- 튜토리얼 중에는 맞는 피해가 절반
+						Guard.Take(humanoid, player:GetAttribute("TutorialDoom") and math.max(1, math.floor(projectile.Damage * 0.5)) or projectile.Damage, nil, { Label = projectile.Label or "Monster shot", From = projectile.Part.Position }) -- 튜토리얼 중에는 맞는 피해가 절반
 						hit = true
 						break
 					elseif gap < projectile.Radius + 14 and isDashing(root, player) then -- 닿지는 않았지만 아슬아슬하게 스치며 대시

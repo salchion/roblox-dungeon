@@ -1648,6 +1648,10 @@ function Config.Sets.DungeonZones(depth, clearedZone)
 end
 -- 도감: 몬스터 / 구역 군주 / 세트 장비 설명 (몬스터 이름은 MonsterTypes.Defs 와 같다)
 Config.Codex = require(game:GetService("ReplicatedStorage"):WaitForChild("ConfigCodex")) -- (표는 Shared/ConfigCodex.lua: Config.lua 크기 한도 200,000자)
+-- 도감 완성 보상 (11-30, Pet Sim 99 Index / Fisch Bestiary 참고): 그 구역에 나오는 몬스터를 전부 한 번씩 + 그 구역 군주를 잡으면
+--   "그 구역 몬스터에게 주는 피해 +10%" (구역 밖은 0). 벽은 다음 구역이라 이 보너스로는 벽을 넘지 못하고, 이미 깬 구역을 다시 파밍할 때만 빨라진다.
+--   재화(티켓 / 열쇠)로 주지 않는다: 그쪽이 전투력 상승 경로라 벽 우회가 더 크다 (11-30 클로드 합의).
+Config.Codex.ZoneBonus = 0.10
 
 Config.Sets.ZoneKeys = {}
 do
@@ -1943,6 +1947,10 @@ Config.Events = {
 	TicketsByZone = { 1, 2, 2, 3, 3, 4, 4, 5 },   -- 처치 티켓 (구역별, 빨리 잡으면 +1)
 	DropsByZone = { 2, 2, 2, 2, 3, 3, 4, 4 },     -- 처치 장비 개수 (구역별)
 	ContribMin = 0.03,    -- 보스 체력의 3% 이상 피해를 준 사람이 보상 대상
+	-- 황금 시간 (11-30, 다게임 참고: Sol's RNG 바이옴 / Grow a Garden 날씨 변이): 황금 고블린을 잡으면 그 자리에서 60초 동안
+	--   필드 장비 드랍 등급 확률이 오른다. 새 타이머·새 공지를 만들지 않고 고블린 이벤트에 붙였다 (알림이 이미 많은 필드).
+	--   골드 / 경험치는 올리지 않는다 (떡벽은 확률이 아니라 성장 속도로만 뚫린다). 유료 행운 부스터와는 곱하지 않고 큰 쪽만 쓴다.
+	GoldenHour = { Seconds = 60, Luck = 0.5 },
 	Name = "Colossus",   -- 구역마다 몇 분에 한 번 나타나는 필드 월드 보스 (돌 거인): 모두 같이 잡으면 장비 + 세트 조각 + 티켓
 }
 

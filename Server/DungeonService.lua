@@ -1052,6 +1052,10 @@ local augOnHit, augOnKill -- 어그먼트 효과 (아래 Dungeon.ComputeDamage �
 function Dungeon.MarkMult(player, data)
 	if not data then return 1 end
 	local mult = (data.MarkedBy == player and os.clock() < (data.MarkedUntil or 0)) and Config.Pet.MarkBonus or 1
+	-- 도감 완성 보너스 (11-30): 필드에서만 · 그 구역의 일반 몬스터 / 군주에게만 · 완성한 그 구역에서만 (엘리트 · 이벤트 · 다른 구역 · 던전은 제외)
+	if data.Zone and (data.Kind == "Normal" or data.Kind == "Boss") and player:GetAttribute("Zone") == "Field" and player:GetAttribute("CodexZone" .. data.Zone) == 1 then
+		mult *= 1 + (Config.Codex.ZoneBonus or 0)
+	end
 	local bossDmg = (player:GetAttribute("GearBossDmg") or 0) + (player:GetAttribute("ParBoss") or 0)
 	if bossDmg > 0 and (data.IsBoss or data.BossLike or data.Kind == "Boss" or data.Elite) then mult *= 1 + bossDmg end
 	local finisher = Config.PassiveValue(player, "Finisher") -- 특성 "마무리": 체력 30%(+"이른 마무리") 아래 적에게 더 아프게

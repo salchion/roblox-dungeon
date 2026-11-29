@@ -9,6 +9,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
+local Remotes = require(ReplicatedStorage:WaitForChild("Remotes"))
 
 local Guard = {}
 
@@ -30,16 +31,40 @@ function Guard.TakenMult(player)
 	return mult
 end
 
-function Guard.Note(humanoid, source, amount)
+function Guard.Note(humanoid, source, amount, label)
 	local player = humanoid and humanoid.Parent and Players:GetPlayerFromCharacter(humanoid.Parent)
 	if not player or not amount or amount <= 0 then return end
 	local list = recent[player] or {}
 	recent[player] = list
 	local left = humanoid.MaxHealth > 0 and math.max(0, humanoid.Health - amount) / humanoid.MaxHealth or 0
-	table.insert(list, { Source = source or "?", Amount = math.floor(amount + 0.5), Left = math.floor(left * 100 + 0.5), At = os.clock() })
+	table.insert(list, { Source = source or "?", Label = label, Amount = math.floor(amount + 0.5), Left = math.floor(left * 100 + 0.5), At = os.clock() })
 	while #list > 5 do table.remove(list, 1) end
 end
 function Guard.RecentOf(player) return recent[player] or {} end
+
+-- 피격 방향 (11-30): 맞은 자리를 0.2초 묶어 한 번만 클라이언트로 보낸다 (장판 · 연사에서 원격 폭주 방지).
+--   같은 0.2초에 라벨이 여러 개면 피해가 큰 쪽 라벨을 쓴다. 0 피해는 보내지 않는다.
+local hurtBuf = setmetatable({}, { __mode = "k" })
+local function pushHurt(player, label, from, amount)
+	if not label or not from or not amount or amount <= 0 then return end
+	if typeof(from) == "Instance" and from:IsA("BasePart") then from = from.Position end
+	if typeof(from) ~= "Vector3" then return end
+	local buf = hurtBuf[player]
+	if buf then
+		buf.Amount += amount
+		if amount > buf.Max then buf.Max = amount buf.Label = label buf.From = from end
+		return
+	end
+	buf = { Amount = amount, Max = amount, Label = label, From = from }
+	hurtBuf[player] = buf
+	task.delay(0.2, function()
+		hurtBuf[player] = nil
+		if not player.Parent then return end
+		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		local hpLeft = (humanoid and humanoid.MaxHealth > 0) and math.clamp(humanoid.Health / humanoid.MaxHealth, 0, 1) or 0
+		Remotes.Hurt:FireClient(player, { Label = buf.Label, Position = buf.From, Amount = math.floor(buf.Amount + 0.5), HpLeft = hpLeft })
+	end)
+end
 local function callerOf() -- Take 를 부른 곳 ("FieldBossPatterns:812"). DamageGuard 안에서 한 번 더 감싸 부르면 그 바깥 칸의 이름을 쓴다
 	for level = 3, 5 do
 		local src, line = debug.info(level, "sl")
@@ -50,7 +75,19 @@ local function callerOf() -- Take 를 부른 곳 ("FieldBossPatterns:812"). Dama
 	return "?"
 end
 
-function Guard.Take(humanoid, amount, pierce)
+-- 죽음 한 줄 / 피격 라벨 (11-30): 공격 지점에서 라벨을 안 넘긴 곳은 스크립트 이름으로 읽을 수 있는 말을 붙인다
+local SOURCE_LABELS = {
+	MonsterTypes = "Monster shot", FieldService = "Monster shot", FieldBossPatterns = "Lord attack",
+	DungeonService = "Dungeon foe", DungeonBossUnique = "Dungeon boss", DungeonRushGimmicks = "Ring hazard",
+	StatusService = "Status effect", ThreatService = "Heavy strike", Effects = "Explosion", FieldEvents = "Airstrike",
+	DoomScene = "Final Lord",
+}
+local function labelOf(source)
+	local name = string.match(tostring(source or ""), "^([^:]+)")
+	return SOURCE_LABELS[name] or "Attack"
+end
+
+function Guard.Take(humanoid, amount, pierce, info)
 	if not humanoid or humanoid.Health <= 0 then return end
 	local player = humanoid.Parent and Players:GetPlayerFromCharacter(humanoid.Parent)
 	local okFx, AugFx = pcall(function() return require(script.Parent:WaitForChild("AugFx")) end) -- 👑 / 🔨 칸 +10 방어 동작
@@ -91,7 +128,10 @@ function Guard.Take(humanoid, amount, pierce)
 		if ratio < 0.25 then keep *= 1 - hi * mul("AugGrit") elseif ratio < 0.5 then keep *= 1 - lo * mul("AugGrit") end
 		amount *= math.max(1 - Config.AugSlots.DefenseCap, keep) -- (세트 방어 효과 감소 총합 상한 55%)
 		player:SetAttribute("LastHurtAt", workspace:GetServerTimeNow()) -- (💚 재생은 맞은 뒤 2초 쉰다)
-		Guard.Note(humanoid, callerOf(), amount)
+		local caller = callerOf()
+		local label = (info and info.Label) or labelOf(caller)
+		Guard.Note(humanoid, caller, amount, label)
+		if info then pushHurt(player, label, info.From, amount) end
 		local buffer = math.min(0.9, G.Buffer(lv("AugBuffer")) * mul("AugBuffer")) -- ⏳ 완충: 일부를 3초(0.5초 x 6번)에 나눠 받는다
 		if buffer > 0 and amount > 0 then
 			local later = amount * buffer * (AugFx and AugFx.BufferKeep(player) or 1) -- (+10: 30% 소멸)

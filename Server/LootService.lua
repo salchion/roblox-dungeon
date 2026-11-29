@@ -26,10 +26,15 @@ local nextDropId = 0
 local function luckOf(player)
 	local luck = (player:GetAttribute("GearLuck") or 0) + Config.PassiveValue(player, "Fortune") -- (패시브 "보물 감각")
 	if (player:GetAttribute("StarUntil") or 0) > workspace:GetServerTimeNow() then luck += 1.5 end -- 유니크 "Lucky Star" (UniqueService.STAR_LUCK)
+	local boost = 0
 	if (player:GetAttribute("LuckBoostUntil") or 0) > os.time() then
-		luck += Config.Shop.LuckBoostBonus
+		boost = Config.Shop.LuckBoostBonus
 	end
-	return luck
+	local GH = Config.Events.GoldenHour
+	if GH and (player:GetAttribute("GoldHourUntil") or 0) > workspace:GetServerTimeNow() then
+		boost = math.max(boost, GH.Luck) -- (11-30 황금 시간: 유료 부스터와 곱하지 않고 큰 쪽만 쓴다)
+	end
+	return luck + boost
 end
 
 -- 구역 줄(row)의 가중치로 등급을 뽑는다. 가중치 계산은 화면에 보여 주는 확률과 같은 모듈(Odds)을 쓴다.
@@ -107,7 +112,8 @@ local function announce(player, item)
 	end
 end
 
--- 자동 분해 알림 묶기: 몹이 많아 분해가 쉴 새 없이 일어나면 알림이 계속 올라와서, 2.5초 동안 모아 한 줄로 알린다 (한 개뿐이면 예전처럼 이름을 보여 준다)
+-- 자동 분해 알림 묶기: 드랍 간격이 짧아서 2.5초씩 끊기면 알림이 5분에 10줄씩 올라온다 (11-30 로그). 15초 동안 모아 한 줄로 알린다
+local SALVAGE_WINDOW = 15
 local salvageBatch = setmetatable({}, { __mode = "k" })
 local function noteSalvage(player, label, essence, gold)
 	local batch = salvageBatch[player]
@@ -119,7 +125,7 @@ local function noteSalvage(player, label, essence, gold)
 	end
 	batch = { Count = 1, Label = label, Essence = essence or 0, Gold = gold or 0 }
 	salvageBatch[player] = batch
-	task.delay(2.5, function()
+	task.delay(SALVAGE_WINDOW, function()
 		salvageBatch[player] = nil
 		if not player.Parent then return end
 		local text
@@ -146,7 +152,8 @@ local function collect(player, drop)
 	if status == "Equipped" then
 		text = "⚔ New gear equipped! " .. label
 	elseif status == "Bag" then
-		if betterThanEquipped or item.Rarity >= 3 then -- 평범한 가방 추가는 알리지 않는다 (알림이 쉴 새 없이 올라오던 것): 지금 장비보다 좋거나 영웅 이상일 때만
+		local rarityUp = equippedBefore ~= nil and item.Rarity > equippedBefore.Rarity
+		if rarityUp or (betterPct and betterPct >= 10) then -- (11-30 알림 다이어트: 등급 상승 또는 +10% 이상일 때만. 예전에는 영웅 이상이면 전부 알렸다)
 			text = "🎒 " .. label .. (betterPct and string.format("  ▲ +%d%% better than your current gear! (I → Bag)", betterPct) or "")
 		end
 	else

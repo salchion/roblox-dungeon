@@ -52,15 +52,20 @@ function Odds.Format(pct)
 	return string.format("%.2f%%", pct)
 end
 
--- 행운: 장비 옵션(GearLuck) + 행운 부스터 (켜져 있을 때). withBooster = nil 이면 지금 상태 그대로
+-- 행운: 장비 옵션(GearLuck) + 행운 부스터 / 황금 시간 (켜져 있을 때). withBooster = nil 이면 지금 상태 그대로
 function Odds.LuckOf(player, withBooster)
 	local luck = (player:GetAttribute("GearLuck") or 0) + (Config.PassiveValue and Config.PassiveValue(player, "Fortune") or 0) -- (패시브 "보물 감각")
 	if (player:GetAttribute("StarUntil") or 0) > workspace:GetServerTimeNow() then luck += 1.5 end -- 유니크 "Lucky Star" 가 켜져 있는 동안
+	local boost = 0
 	local active = (player:GetAttribute("LuckBoostUntil") or 0) > os.time()
 	if withBooster == true or (withBooster == nil and active) then
-		luck += Config.Shop.LuckBoostBonus
+		boost = Config.Shop.LuckBoostBonus
 	end
-	return luck
+	local GH = Config.Events.GoldenHour
+	if withBooster ~= false and GH and (player:GetAttribute("GoldHourUntil") or 0) > workspace:GetServerTimeNow() then
+		boost = math.max(boost, GH.Luck) -- (11-30 황금 시간: 유료 부스터와 곱하지 않고 큰 쪽만)
+	end
+	return luck + boost
 end
 
 -- 장비 뽑기(티켓): 등급은 Config.Gacha.Rates, 부위는 균등

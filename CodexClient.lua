@@ -177,7 +177,11 @@ local function rebuild()
 		local seen = {}
 		for zone = 1, F.ZoneCount do
 			local head = row(26, Color3.fromRGB(44, 50, 84))
+			local done = player:GetAttribute("CodexZone" .. zone) == 1 -- (11-30: 그 구역 도감 완성 -> 그 구역 몬스터 피해 보너스)
 			makeLabel({ Size = UDim2.new(1, -12, 1, 0), Position = UDim2.new(0, 10, 0, 0), Text = string.format("Zone %d · %s", zone, F.ZoneNames[zone]), TextSize = 12, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, head)
+			if done then
+				makeLabel({ Size = UDim2.new(0, 190, 1, 0), Position = UDim2.new(1, -196, 0, 0), Text = string.format("📖 complete · dmg +%d%%", math.floor((Config.Codex.ZoneBonus or 0) * 100 + 0.5)), TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(120, 255, 140), TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd }, head)
+			end
 			local keys = {}
 			for key in pairs(F.ZonePools[zone] or {}) do table.insert(keys, key) end
 			table.sort(keys)
@@ -202,7 +206,9 @@ local function rebuild()
 			makeLabel({ Size = UDim2.new(1, -150, 0, 18), Position = UDim2.new(0, 48, 0, 27), Text = bossKills > 0 and "The boss waiting at the end of the zone. Aim for the weak-point orb" or "Defeat it to open the next zone", TextSize = 10, TextColor3 = Color3.fromRGB(190, 170, 175), TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd }, r)
 			makeLabel({ Size = UDim2.new(0, 90, 1, 0), Position = UDim2.new(1, -96, 0, 0), Text = bossKills > 0 and ("Kills " .. bossKills) or "", TextSize = 11, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(255, 225, 120), TextXAlignment = Enum.TextXAlignment.Right }, r)
 		end
-		summary.Text = string.format("Monsters met %d / %d (incl. zone lords)", found, total)
+		local zonesDone = 0
+		for z = 1, F.ZoneCount do if player:GetAttribute("CodexZone" .. z) == 1 then zonesDone += 1 end end
+		summary.Text = string.format("Monsters met %d / %d (incl. zone lords) · zones complete %d / %d", found, total, zonesDone, F.ZoneCount)
 	elseif tab == "Set" then
 		local found = 0
 		for zone = 1, F.ZoneCount do
