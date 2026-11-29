@@ -376,7 +376,7 @@ function layoutCompact(viewport)
 	pillRank.Visible, pillParty.Visible, pillStat.Visible = lobbyOn, lobbyOn, dungeonOn
 	pillShop.Size = UDim2.new(0, 96, 0, 40)
 	pillShop.Position = UDim2.new(1, -(12 + 116 + 6 + 92 + 6), 0, PILL_Y) -- 랭킹 버튼 왼쪽 (위 줄)
-	pillShop.Visible = lobbyOn
+	pillShop.Visible = lobbyOn and player:GetAttribute("UnlockShop") == true -- (11-29) 상점은 뽑기 미션(4번째)이 시작되는 순간부터 (메뉴 버튼 줄과 같은 규칙: TutorialService 가 UnlockShop 을 켠다)
 	zoomIn.Visible, zoomOut.Visible = true, true
 	local partyTitle = partyPanel and partyPanel:FindFirstChildOfClass("TextLabel")
 	pillParty.Text = partyTitle and partyTitle.Text ~= "" and ("👥 " .. partyTitle.Text) or "👥 Party"
