@@ -684,6 +684,7 @@ return {
 		{ "Best floor {number1}", "最高 {number1}階" },
 		{ "⚡ Power {number1} → {number2}", "⚡ 戦闘力 {number1} → {number2}" },
 		{ "x{number1} · weakest", "x{number1} · 最弱" },
+		{ "📜 Quests ({number1})", "📜 クエスト ({number1})" },
 		{ "Zone {number1} Camp", "ゾーン{number1}キャンプ" },
 		{ "🐾 Pet Lv.{number1}!", "🐾 ペット Lv.{number1}！" },
 		{ "Upgrade {number1} G", "強化 {number1} G" },
@@ -961,6 +962,5 @@ return {
 		{ "Forest {text1}", "森 {text1}" },
 		{ "Frozen {text1}", "凍結 {text1}" },
 		{ "Golden {text1}", "黄金 {text1}" },
-		{ "Meadow {text1}", "草原 {text1}" },
 	},
 }

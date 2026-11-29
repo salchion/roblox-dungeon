@@ -732,6 +732,7 @@ return {
 		{ "Best floor {number1}", "최고 {number1}층" },
 		{ "⚡ Power {number1} → {number2}", "⚡ 전투력 {number1} → {number2}" },
 		{ "x{number1} · weakest", "x{number1} · 약한 것" },
+		{ "📜 Quests ({number1})", "📜 퀘스트 ({number1})" },
 		{ "Zone {number1} Camp", "존 {number1} 캠프" },
 		{ "🐾 Pet Lv.{number1}!", "🐾 펫 Lv.{number1}!" },
 		{ "Upgrade {number1} G", "강화 {number1} G" },

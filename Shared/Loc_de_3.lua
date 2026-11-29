@@ -624,6 +624,7 @@ return {
 		{ "Best floor {number1}", "Beste Etage {number1}" },
 		{ "⚡ Power {number1} → {number2}", "⚡ Kampfkraft {number1} → {number2}" },
 		{ "x{number1} · weakest", "x{number1} · schwächstes" },
+		{ "📜 Quests ({number1})", "📜 Quests ({number1})" },
 		{ "Zone {number1} Camp", "Zone {number1} Lager" },
 		{ "🐾 Pet Lv.{number1}!", "🐾 Begleiter Lv.{number1}!" },
 		{ "Upgrade {number1} G", "Verbessern {number1} G" },

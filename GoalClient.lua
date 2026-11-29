@@ -152,6 +152,15 @@ task.defer(function() Remotes.Quest:FireServer("Request") end) -- 퀘스트 상�
 
 function refreshQuests()
 	if not dailyList then return end
+	if not questOpen and player:GetAttribute("GuideActive") == true then -- (11-29) 다음 목표(Guide)가 떠 있는 동안: 안내가 두 개로 보이지 않게 한 줄 탭으로만 (N = 아직 안 받은 퀘스트)
+		local left = 0
+		for _, quest in ipairs(dailyList) do
+			if not quest.Claimed then left += 1 end
+		end
+		questLabel.Text = string.format("<font color='#ffd966'><b>📜 Quests (%d)</b></font>", left)
+		questPanel.Size = UDim2.new(0, 260, 0, 28)
+		return
+	end
 	if not questOpen then -- (PC 에서도 평소엔 한 줄로 접어 둔다: 왼쪽 카드가 길게 쌓여 화면이 복잡했다)
 		local done, ready = 0, 0
 		for _, quest in ipairs(dailyList) do
@@ -564,7 +573,7 @@ RunService.RenderStepped:Connect(function()
 	beaconDone = player:GetAttribute("HintDone_GateDungeon") == true
 
 	-- 왼쪽 카드는 한 번에 하나만: 튜토리얼 중에는 미션 카드만, 그 뒤에는 "다음 목표" 카드만. 오늘의 퀘스트 줄은 받을 보상이 있을 때만 (진행 상황은 메뉴 > 퀘스트)
-	local questOn = false -- (일일 퀘스트 줄은 뺐다: 왼쪽 메뉴 "퀘스트" 버튼의 빨간 점이 받을 보상을 알려 준다. 던전 안내 같은 다음 목표 카드만 남긴다)
+	local questOn = player:GetAttribute("GuideActive") == true -- (11-29: 다음 목표(Guide)가 켜는 Attribute. 그때만 접힌 한 줄 탭으로, 다음 목표 카드 아래에) -- 예전: 퀘스트 줄은 뺐다: 왼쪽 메뉴 "퀘스트" 버튼의 빨간 점이 받을 보상을 알려 준다. 던전 안내 같은 다음 목표 카드만 남긴다)
 	questPanel.Visible = questOn
 	if questOn then
 		local targetDy = panel.Visible and (panelH + 10) or (player:GetAttribute("TutorialCardUp") and (player:GetAttribute("TutorialCardH") or 116) + 8 or 0)

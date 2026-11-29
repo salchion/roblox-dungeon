@@ -22,7 +22,7 @@ def fmt(n):
 marks = W.simulate()
 zones = range(2, 9)
 print("== B) 각 구역에 처음 도달한 순간의 DPS 로 그 구역에서 (분당) ==")
-print("구역 | 도달 DPS | 처치/분 | 골드/분 | XP/분 | 앞 구역 대비 골드 | XP")
+print("구역 | 도달 DPS | 처치/분 | 골드/분 | XP/분 | 같은 DPS로 앞 구역 대비 골드 | XP")
 prev = None
 for z in zones:
     if z not in marks: continue

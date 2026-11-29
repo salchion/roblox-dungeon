@@ -525,6 +525,7 @@ return {
 		{ "Best floor {number1}", "最高 第{number1}层" },
 		{ "⚡ Power {number1} → {number2}", "⚡ 战斗力 {number1} → {number2}" },
 		{ "x{number1} · weakest", "x{number1} · 最弱" },
+		{ "📜 Quests ({number1})", "📜 任务 ({number1})" },
 		{ "Zone {number1} Camp", "区域 {number1} 营地" },
 		{ "🐾 Pet Lv.{number1}!", "🐾 宠物 Lv.{number1}!" },
 		{ "Upgrade {number1} G", "强化 {number1} 金币" },

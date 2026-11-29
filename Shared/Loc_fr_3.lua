@@ -653,6 +653,7 @@ return {
 		{ "Best floor {number1}", "Meilleur étage {number1}" },
 		{ "⚡ Power {number1} → {number2}", "⚡ Puissance {number1} → {number2}" },
 		{ "x{number1} · weakest", "x{number1} · le plus faible" },
+		{ "📜 Quests ({number1})", "📜 Quêtes ({number1})" },
 		{ "Zone {number1} Camp", "Camp de la zone {number1}" },
 		{ "🐾 Pet Lv.{number1}!", "🐾 Familier niv.{number1} !" },
 		{ "Upgrade {number1} G", "Améliorer {number1} or" },

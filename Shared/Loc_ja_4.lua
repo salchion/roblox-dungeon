@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Meadow {text1}", "草原 {text1}" },
 		{ "Mythic {text1}", "ミシック {text1}" },
 		{ "[Rare] {text1}", "[レア] {text1}" },
 		{ "[Epic] {text1}", "[エピック] {text1}" },

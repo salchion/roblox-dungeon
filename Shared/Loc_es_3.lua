@@ -638,6 +638,7 @@ return {
 		{ "Best floor {number1}", "Mejor piso {number1}" },
 		{ "⚡ Power {number1} → {number2}", "⚡ Poder {number1} → {number2}" },
 		{ "x{number1} · weakest", "x{number1} · el más débil" },
+		{ "📜 Quests ({number1})", "📜 Misiones ({number1})" },
 		{ "Zone {number1} Camp", "Campamento de la Zona {number1}" },
 		{ "🐾 Pet Lv.{number1}!", "🐾 ¡Mascota Nv.{number1}!" },
 		{ "Upgrade {number1} G", "Mejorar {number1} G" },

@@ -129,6 +129,7 @@ function Data.Load(player)
 					Daily = typeof(saved.Daily) == "table" and saved.Daily or nil,
 					Meta = typeof(saved.Meta) == "table" and saved.Meta or nil,
 					Tutorial = typeof(saved.Tutorial) == "table" and saved.Tutorial or nil,
+					MenuUnlocks = typeof(saved.MenuUnlocks) == "table" and saved.MenuUnlocks or nil, -- 메뉴 상점 / 무기 버튼 해금 (TutorialService)
 				}
 			end
 			return defaults
@@ -174,6 +175,7 @@ function Data.Save(player, final)
 		Daily = Daily.Serialize(player),
 		Meta = Meta.Serialize(player),
 		Tutorial = Tutorial.Serialize(player),
+		MenuUnlocks = Tutorial.MenuUnlocks(player),
 		Weapons = weapons,
 		Quest = Quest.Serialize(player),
 	}

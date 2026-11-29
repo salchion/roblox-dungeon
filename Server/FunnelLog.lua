@@ -46,8 +46,10 @@ local function custom(player, name, value)
 end
 
 -- 튜토리얼: step 1 = 새로 시작, step k+1 = k번째 미션 완료
+local onboardingLast = setmetatable({}, { __mode = "k" }) -- [player] = 이번 접속에서 마지막으로 보낸 온보딩 단계 (시간 체크포인트가 순서를 지키게)
 function FunnelLog.Onboarding(player, step, name)
-	stamp(player, step == 1 and "튜토리얼 시작" or string.format("✅ 튜토리얼 미션 %d 완료 (%s)", step - 1, tostring(name)))
+	onboardingLast[player] = math.max(onboardingLast[player] or 0, step)
+	stamp(player, step == 1 and "튜토리얼 시작" or step > 6 and ("⏱ 퍼널 " .. tostring(name)) or string.format("✅ 튜토리얼 미션 %d 완료 (%s)", step - 1, tostring(name)))
 	if not STUDIO then print(string.format("[FUNNEL] %s · onboarding %d %s", player.Name, step, name)) end
 	safe(function() AnalyticsService:LogOnboardingFunnelStepEvent(player, step, name) end)
 end
@@ -58,6 +60,24 @@ end
 
 local function track(player)
 	local session = { Start = os.clock(), Stats = {}, Level0 = player:GetAttribute("Level") or 1 }
+	-- (11-29 도꾸 님) 접속(데이터 불러옴) 1 / 3 / 5 / 10분 체크포인트: 온보딩 퍼널 7~10단계로 남겨 5분 이탈률을 그래프로 본다.
+	--   이번 접속에서 튜토리얼 퍼널이 바로 앞 단계(6 = 마지막 미션 완료)까지 온 경우만 퍼널로 보내고(순서가 뒤집히면 거부된다), 아니면 커스텀 이벤트 "Onboarding 1m" 으로
+	task.spawn(function()
+		local waited = 0
+		while player.Parent and player:GetAttribute("DataReady") ~= true and waited < 120 do waited += task.wait(0.5) end
+		if not player.Parent then return end
+		local base = os.clock()
+		for index, minute in ipairs({ 1, 3, 5, 10 }) do
+			while player.Parent and os.clock() - base < minute * 60 do task.wait(1) end
+			if not player.Parent then return end
+			local step, name = 6 + index, minute .. "m"
+			if (onboardingLast[player] or 0) == step - 1 then
+				FunnelLog.Onboarding(player, step, name)
+			else
+				custom(player, "Onboarding " .. name)
+			end
+		end
+	end)
 	sessions[player] = session
 	-- 처음 값은 저장된 데이터가 다 불러와진 뒤 기준으로 잡는다 (불러오는 순간 값이 바뀌는 걸 "도달" 로 세지 않게)
 	task.spawn(function()

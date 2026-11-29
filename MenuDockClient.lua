@@ -110,6 +110,9 @@ local UNLOCK = {
 	Codex = function() return cleared() >= 2 or lv() >= 15 end,
 	Ranking = function() return lv() >= 10 or cleared() >= 2 end,
 	Tower = function() return cleared() >= 2 or lv() >= 15 end,
+	-- (11-29) 상점은 뽑기 미션, 무기는 강화 미션이 시작되는 순간 열린다 (서버 TutorialService 가 저장해서 재접속해도 열린 채)
+	Shop = function() return attr("UnlockShop") == true end,
+	Weapon = function() return attr("UnlockWeapon") == true end,
 }
 
 local closeOtherWindows

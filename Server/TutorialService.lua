@@ -51,6 +51,29 @@ local function playCards(player, cards, guard, firstDelay)
 	end)
 end
 
+-- (11-29 종태 님 · 도꾸 님) 메뉴의 상점 / 무기 버튼은 그 미션이 시작되는 순간 열리고, 한 번 열리면 저장해서 계속 열려 있다
+--   상점 = 뽑기 미션(Stat "Rolls"), 무기 = 강화 미션(Stat "Enhances"). 튜토리얼이 끝났으면 둘 다 열림
+local UNLOCK_AT = {}
+for index, step in ipairs(Steps) do
+	if step.Stat == "Rolls" and not UNLOCK_AT.Shop then UNLOCK_AT.Shop = index end
+	if step.Stat == "Enhances" and not UNLOCK_AT.Weapon then UNLOCK_AT.Weapon = index end
+end
+local function syncUnlocks(player, state)
+	state.MenuUnlocks = state.MenuUnlocks or {}
+	for key, index in pairs(UNLOCK_AT) do
+		if state.Step >= index then state.MenuUnlocks[key] = true end
+	end
+	player:SetAttribute("UnlockShop", state.MenuUnlocks.Shop == true)
+	player:SetAttribute("UnlockWeapon", state.MenuUnlocks.Weapon == true)
+end
+
+function Tutorial.MenuUnlocks(player)
+	local state = states[player]
+	local unlocks = state and state.MenuUnlocks
+	if not unlocks then return nil end
+	return { Shop = unlocks.Shop == true, Weapon = unlocks.Weapon == true }
+end
+
 local function send(player)
 	local state = states[player]
 	if not state or not player.Parent then return end
@@ -58,6 +81,7 @@ local function send(player)
 	applyFreeze(player)
 	player:SetAttribute("TutorialFree", step ~= nil and step.FreeEnhance == true)
 	player:SetAttribute("TutorialActive", step ~= nil)
+	syncUnlocks(player, state)
 	-- 무기 진화 미션: 목표 무기가 될 때까지 필요한 강화 횟수를 이 미션이 시작될 때 한 번 계산한다
 	if step and step.EvolveToTier and state.DynFor ~= state.Step then
 		local tier = Config.Weapon.Tiers[step.EvolveToTier]
@@ -116,7 +140,7 @@ end
 local complete -- 아래에서 정의 (Load 안의 콜백이 쓴다)
 local giveReelGear -- 아래에서 정의 (필드에 처음 나갈 때 Load 안의 콜백이 부른다)
 
-function Tutorial.Load(player, saved)
+function Tutorial.Load(player, saved, savedUnlocks)
 	local state
 	if typeof(saved) == "table" then
 		local savedStep = math.floor(tonumber(saved.Step) or 1)
@@ -163,6 +187,19 @@ function Tutorial.Load(player, saved)
 	else
 		state = { Step = 1, Progress = 0 }
 		FunnelLog.Onboarding(player, 1, "Start")
+	end
+	-- 메뉴 해금: 저장값이 우선. 저장값이 없는 예전 유저는 뽑기 / 강화를 한 번이라도 했으면 열어 준다 (단계는 아래 send 에서 다시 본다)
+	do
+		local unlocks = {}
+		if typeof(savedUnlocks) == "table" then
+			unlocks.Shop = savedUnlocks.Shop == true
+			unlocks.Weapon = savedUnlocks.Weapon == true
+		end
+		local okStats, quest = pcall(Quest.Serialize, player)
+		local stats = okStats and typeof(quest) == "table" and quest.Stats or {}
+		if (tonumber(stats.Rolls) or 0) >= 1 then unlocks.Shop = true end
+		if (tonumber(stats.Enhances) or 0) >= 1 then unlocks.Weapon = true end
+		state.MenuUnlocks = unlocks
 	end
 	state.StepStartedAt = os.clock()
 	state.FieldStarted = typeof(saved) == "table" and saved.FieldStarted == true

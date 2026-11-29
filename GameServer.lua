@@ -519,7 +519,7 @@ local function setupPlayer(player)
 		Meta.Load(player, saved.Meta)   -- 스킬 레벨 / 펫 / 무한의 탑 기록
 		Aug.Refresh(player)             -- 세트 효과 (골드로 활성화한 것)
 		LevelStat.Refresh(player)       -- 레벨 스탯 (이동 속도 / 사정거리 / 투사체 ...) 효과 반영
-		Tutorial.Load(player, saved.Tutorial) -- 처음 1~5분 가이드 미션
+		Tutorial.Load(player, saved.Tutorial, saved.MenuUnlocks) -- 처음 1~5분 가이드 미션
 		Idle.OnJoin(player) -- 자리를 비운 동안 쌓인 방치 골드
 		Journey.OnJoin(player) -- 이미 본 안내 기록
 		updatePower(player, "접속 불러오기")
