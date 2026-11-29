@@ -4,6 +4,15 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "{text1}  <font color='#ffd966'>Lv.{number2} / {number3}</font>", "{text1}  <font color='#ffd966'>Lv.{number2} / {number3}</font>" },
+		{ "▶ {number1} more to the next era — new shots: {text2}", "▶ 다음 시대까지 {number1} 남음 — 새 탄환: {text2}" },
+		{ "set effect (unlocked by this Lord): {text1}", "세트 효과 (이 군주를 잡으면 열림): {text1}" },
+		{ "Zone {number1} monsters {number2} / {number3} defeated · Lord {text4}", "{number1}구역 몬스터 {number2} / {number3} 처치 · 군주 {text4}" },
+		{ "Skill cooldown -{text1}% per point  (max {number2})", "스킬 쿨타임 포인트당 -{text1}%  (최대 {number2})" },
+		{ "Dungeon layout: {text1} (changes every run", "던전 구조: {text1} (매번 바뀜" },
+		{ "{text1}... auto-dismantled! Essence +{number2}, {number3} G", "{text1}... 자동 분해! 정수 +{number2}, {number3} G" },
+		{ "👑 Lord of {text1} (Zone {number2}) · ⏱ ~{number3}s · 💥 {number4}% HP", "👑 {text1}의 군주 ({number2}구역) · ⏱ ~{number3}초 · 💥 체력 {number4}%" },
+		{ "👑 Lord of {text1} (Zone {number1}) · ⏱ ~{number2}s · 💥 {number3}% HP", "👑 {text1}의 군주 ({number1}구역) · ⏱ ~{number2}초 · 💥 체력 {number3}%" },
 		{ "🌟 Level {number1} breakthrough started! ({text2})", "🌟 {number1}레벨 돌파 시작! ({text2})" },
 		{ "• {text1} <font color='#ffd966'>{number2}/{number3}</font>", "• {text1} <font color='#ffd966'>{number2}/{number3}</font>" },
 		{ "Weapon range +{text1}% per point  (max {number2})", "무기 사거리 포인트당 +{text1}%  (최대 {number2})" },

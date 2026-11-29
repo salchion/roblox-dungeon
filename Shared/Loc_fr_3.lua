@@ -4,6 +4,9 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Unbreakable   Title 『Unbreakable』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre incassable 『Incassable』\nSurvivre pendant {number1} secondes dans le rush du boss\n{number2} / {number3} Récompense : 🎫 {number4}" },
+		{ "Reduces training / breakthrough wait time by {number1} min (the skip bar fills instantly)", "Réduit le temps d'attente d'entraînement/de percée de {number1} minutes (la barre de saut se remplit instantanément)" },
+		{ "🌟 A golden FEVER portal opened where the Colossus fell! Step in within {number1} seconds!", "🌟 Un portail FIÈVRE doré s'est ouvert là où le Colosse est tombé ! Entrez dans les {number1} secondes !" },
 		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre du survivant : « Survivant »\nSurvivre pendant {number1} secondes dans le rush du boss\n{number2} / {number3} Récompense : 🎫 {number4}" },
 		{ "First Dungeon   Title 『Dungeon Newbie』\nClear {number1} dungeon(s)\n{number2} / {number3}   Reward: {number4} G + 🎫 {number5}", "Premier donjon - Titre \"Débutant du donjon\"\nTerminer {number1} donjon(s)\n{number2} / {number3} Récompense : {number4} G + 🎫 {number5}" },
 		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Chasseur doré - Titre \"Chasseur chanceux\"\nÉliminer {number1} gobelins dorés\n{number2} / {number3} Récompense : {number4} G" },
@@ -204,6 +207,7 @@ return {
 		{ "Mythic: unique {number1}% (dungeon chests {number2}%+)", "Mythique : unique {number1} % (coffres de donjon {number2} %+)" },
 		{ "⏸ {number1} waiting · 📌 Pin one to swap it in", "⏸ {number1} en attente · 📌 Épingle pour l'échanger" },
 		{ "One lord hit here = {number1}% of your max HP", "Un coup du seigneur ici = {number1}% de tes PV max" },
+		{ "💤 Next goals complete! Idle gold +{number1} G", "💤 Objectifs atteints ! Or passif +{number1} G" },
 		{ "Defeat {number1} bosses in one Boss Rush run", "Vainquez {number1} boss lors d'une course de boss" },
 		{ "Monsters met {number1} / {number2} (incl. zone lords)", "Monstres rencontrés : {number1} / {number2} (incluant les seigneurs de zone)" },
 		{ "🎟 Free entry used! ({number1} / {number2} left today)", "🎟 Entrée gratuite utilisée ! ({number1} / {number2} restantes aujourd'hui)" },
@@ -548,6 +552,7 @@ return {
 		{ "🔷 Guard Stone +{number1}", "🔷 Pierre de garde +{number1}" },
 		{ "Limit {number1}s · Tight", "Limite {number1}s · serré" },
 		{ "2nd defense = {number1}%", "2e défense = {number1}%" },
+		{ "🎯 NEXT GOAL {number1} / {number2}", "🎯 PROCHAIN OBJECTIF {number1} / {number2}" },
 		{ "Zone {number1} · Forest", "Zone {number1} · Forêt" },
 		{ "{number1} more upgrades", "{number1} améliorations supplémentaires" },
 		{ "Zone {number1} · Desert", "Zone {number1} · Désert" },

@@ -1389,6 +1389,14 @@ return {
 		["Auto-equip"] = "자동 장착",
 		["Insect... You dare raise a weapon against me?"] = "벌레 따위가… 감히 내게 칼끝을 겨누느냐?",
 		["✔ Currently worn"] = "✔ 착용 중",
+		["🎯 Next goal"] = "🎯 다음 목표",
+		["✨ Spend 2 stat points"] = "✨ 스탯 포인트 2개 찍기",
+		["Menu (b) → ✨ Stats: tap + on a stat"] = "메뉴 (b) → ✨ 스탯: 스탯의 + 누르기",
+		["💤 Stand in the Rest Zone for 10 seconds"] = "💤 휴식 구역에 10초 서 있기",
+		["Idle gold keeps piling up while you stand here"] = "여기 서 있는 동안 방치 골드가 계속 쌓여요",
+		["🏃 Rest Zone"] = "🏃 휴식 구역",
+		["✨ Next goal 1/2 done — now step into the Rest Zone"] = "✨ 다음 목표 1/2 완료 — 이제 휴식 구역으로",
+		["💤 Idle income"] = "💤 방치 수입",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 일일 퀘스트\n{number1}개의 던전을 클리어하세요 ✅ 탭하여 보상을 받으세요!\n{number2}번 업그레이드 성공 ✅ 탭하여 획득하세요!\n{number3} 스탯 포인트 사용 (T 키 / 스탯 버튼) ✅ 탭하여 획득하세요!\n펫 창 열기 (P 키 / 성장 > 펫) ✅ 클릭하여 획득하세요!" },
@@ -1400,7 +1408,5 @@ return {
 		{ "Aim at the yellow orb circling the boss with your mouse and click it to expose a weak spot: x{number1} damage taken for {number2}s! + Dead Eye gauge (auto-attack won't work)", "마우스로 보스를 둘러싼 노란색 구슬을 조준하고 클릭하여 약점을 노출시키세요: {number2}초 동안 {number1}배의 피해를 입힙니다! + 데드 아이 게이지 (자동 공격 불가)" },
 		{ "Monster HP <font color='#ff8c7a'><b>x{number1}</b></font> · ATK <font color='#ff8c7a'><b>x{number2}</b></font>   |   Reward <font color='#8cff9c'><b>x{number3}</b></font>   (Lv.{number4}~)", "몬스터 체력 <font color='#ff8c7a'><b>x{number1}</b></font> · 공격력 <font color='#ff8c7a'><b>x{number2}</b></font>   |   보상 <font color='#8cff9c'><b>x{number3}</b></font>   (Lv.{number4}~)" },
 		{ "A boss arrives every {number1}~{number2}s, and they pile up if you don't take them down. Score = seconds survived x damage dealt. The run ends when you fall (max {number3} min).", "{number1}~{number2}초마다 보스가 등장하며, 처치하지 않으면 계속 쌓입니다. 점수 = 생존한 시간 × 입힌 피해량입니다. 플레이어가 쓰러지면 라운드가 종료됩니다 (최대 {number3}분)." },
-		{ "Good to know for the field: press Q to burst forward in your moving direction ({number1} in a row, recharges every {number2}s). Narrowly dodge enemy shots for a bonus!", "필드에서 유용합니다: Q를 눌러 이동 방향으로 돌진하세요 ({number1}회 연속 사용 가능, {number2}초마다 재충전). 적의 공격을 간발의 차로 회피하면 보너스를 얻을 수 있습니다!" },
-		{ "Double Shot: each time you shoot, there's a chance the same shot fires again {number1}s later (same power). With the max {number2} points, about {number3}%.", "더블 샷: 발사할 때마다 {number1}초 후에 동일한 샷이 다시 발사될 확률이 있습니다(동일한 힘). 최대 {number2} 포인트 시 약 {number3}%입니다." },
 	},
 }

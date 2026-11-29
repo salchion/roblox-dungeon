@@ -4,6 +4,12 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "👑 Field Boss defeated! Tickets +{number1} loot dropped", "👑 区域Boss被击败了！额外获得{number1}张票券和战利品" },
+		{ "🔒 The gate is closed! Defeat Zone {number1} monsters {number2}/{number3}", "🔒 大门关闭！击败{number1}区怪物 {number2}/{number3}" },
+		{ "▲ +{number1}% better than your current gear! (I → Bag)", "▲ 比当前装备强 +{number1}%！(I → 背包)" },
+		{ "Monster HP x{number1} · ATK x{number2}   |   Reward x{number3}   (Lv.{number4}~)", "怪物生命值 x{number1} · 攻击力 x{number2}   |   奖励 x{number3}   (等级 {number4}~)" },
+		{ "🥇 {player1}\n⚡ {number1} Lv.{number2}\nSpell Tome · Mythic Era +{number3}", "🥇 {player1}\n⚡ {number1} 等级{number2}\n法术书 · 神话时代 +{number3}" },
+		{ "Succeed at upgrading {number2} times  ✅ tap to claim!", "成功升级{number2}次 ✅ 点击领取！" },
 		{ "every {number1} shots a blade bounces across {number2} enemies", "每 {number1} 发,飞刀会在 {number2} 个敌人之间弹跳" },
 		{ "💰 Golden Goblin defeated! +{number1} G, 3 loot drops!", "💰 黄金哥布林已击败!+{number1} 金币,掉落 3 件战利品!" },
 		{ "+1 set-effect option: Legendary {number1}% / Mythic {number2}%", "套装效果+1选项: 传说{number1}% / 神话{number2}%" },
@@ -75,6 +81,7 @@ return {
 		{ "Mythic: unique {number1}% (dungeon chests {number2}%+)", "神话: 独特{number1}% (地牢宝箱{number2}%以上)" },
 		{ "⏸ {number1} waiting · 📌 Pin one to swap it in", "⏸ {number1}个等待中 · 📌 固定即可换上" },
 		{ "One lord hit here = {number1}% of your max HP", "这里首领一击 = 你最大生命的{number1}%" },
+		{ "💤 Next goals complete! Idle gold +{number1} G", "💤 目标完成！挂机金币 +{number1} G" },
 		{ "Defeat {number1} bosses in one Boss Rush run", "在一次Boss冲刺中击败{number1}个Boss" },
 		{ "Monsters met {number1} / {number2} (incl. zone lords)", "已遭遇怪物 {number1} / {number2}（包括区域领主）" },
 		{ "🎟 Free entry used! ({number1} / {number2} left today)", "🎟 已使用免费入场!(今日剩余 {number1} / {number2})" },
@@ -419,6 +426,7 @@ return {
 		{ "🔷 Guard Stone +{number1}", "🔷 守护石 +{number1}" },
 		{ "Limit {number1}s · Tight", "限时 {number1}秒 · 紧张" },
 		{ "2nd defense = {number1}%", "第2个防御 = {number1}%" },
+		{ "🎯 NEXT GOAL {number1} / {number2}", "🎯 下一个目标 {number1} / {number2}" },
 		{ "Zone {number1} · Forest", "区域 {number1} · 森林" },
 		{ "{number1} more upgrades", "{number1} 次更多升级" },
 		{ "Zone {number1} · Desert", "区域 {number1} · 沙漠" },

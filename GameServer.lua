@@ -47,6 +47,7 @@ local Data = require(Modules:WaitForChild("DataService"))
 local Rift = require(Modules:WaitForChild("RiftService"))
 local Advice = require(Modules:WaitForChild("AdviceService"))
 local Idle = require(Modules:WaitForChild("IdleService"))
+local Guide = require(Modules:WaitForChild("GuideService")) -- 🎯 튜토리얼 뒤 다음 목표 2단계 (스탯 2점 → 휴식 구역 10초)
 local Journey = require(Modules:WaitForChild("JourneyService"))
 local Npc = require(Modules:WaitForChild("NpcService"))
 local _admin = require(Modules:WaitForChild("AdminService")) -- 운영자 전용 읽기 화면
@@ -135,6 +136,7 @@ do -- 튜토리얼 이후 안내 (구역 2 / 심연 / 새 던전 게이트 표�
 	Journey.Start()
 end
 Idle.Init(lobby.RestStart) -- 방치 수입 (휴식 구역 원 안에 서 있기 + 오프라인 적립)
+Guide.Init(lobby.RestStart) -- 다음 목표 2단계: 휴식 구역 빛기둥 위치
 EventService.Start() -- 주기적 골든 타임
 
 -- 던전 게이트: 파티장(또는 솔로)에게 던전 종류 / 난이도 선택창을 띄운다
@@ -520,6 +522,7 @@ local function setupPlayer(player)
 		Aug.Refresh(player)             -- 세트 효과 (골드로 활성화한 것)
 		LevelStat.Refresh(player)       -- 레벨 스탯 (이동 속도 / 사정거리 / 투사체 ...) 효과 반영
 		Tutorial.Load(player, saved.Tutorial, saved.MenuUnlocks) -- 처음 1~5분 가이드 미션
+		Guide.Load(player, saved.Guide) -- 튜토리얼이 끝나면 이어지는 다음 목표 (따로 저장)
 		Idle.OnJoin(player) -- 자리를 비운 동안 쌓인 방치 골드
 		Journey.OnJoin(player) -- 이미 본 안내 기록
 		updatePower(player, "접속 불러오기")
@@ -615,6 +618,7 @@ Players.PlayerRemoving:Connect(function(player)
 	Daily.Forget(player)
 	Meta.Forget(player)
 	Tutorial.Forget(player)
+	Guide.Forget(player)
 end)
 
 task.spawn(function()

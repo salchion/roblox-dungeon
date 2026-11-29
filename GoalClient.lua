@@ -557,7 +557,7 @@ local last = 0
 RunService.RenderStepped:Connect(function()
 	local zone = player:GetAttribute("Zone")
 	-- 튜토리얼 중에는 미션 바가 목표를 안내하므로 숨김. 던전 안에서도 숨김
-	panel.Visible = not player:GetAttribute("TutorialActive") and zone ~= "Dungeon"
+	panel.Visible = not player:GetAttribute("TutorialActive") and zone ~= "Dungeon" and player:GetAttribute("GuideActive") ~= true -- (다음 목표(Guide)는 튜토리얼 카드 자리에 뜬다: 같은 자리라 겹치지 않게 숨김)
 	local basePos = lay(0)
 	panel.Position = UDim2.new(basePos.X.Scale, basePos.X.Offset + slide.Value, basePos.Y.Scale, basePos.Y.Offset)
 	-- 마을이거나 20초가 지나면 작게: 제목 한 줄 + 목표 한 줄 (진행 막대는 숨김)
@@ -600,7 +600,7 @@ RunService.RenderStepped:Connect(function()
 	else
 		idleLabel.Position = UDim2.new(0.5, 0, 0, 128)
 	end
-	updateBeacon(zone == "Lobby" and not player:GetAttribute("TutorialActive"))
+	updateBeacon(zone == "Lobby" and not player:GetAttribute("TutorialActive") and player:GetAttribute("GuideActive") ~= true) -- (다음 목표 중에는 휴식 구역 빛기둥 하나만)
 
 	local now = os.clock()
 	if now - last >= 0.5 then

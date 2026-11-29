@@ -4,6 +4,10 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Boss Hunter   Title 『Boss Hunter』\nDefeat {number1} boss(es)\n{number2} / {number3}   Reward: 🎫 {number4}", "Boss-Jäger-Titel 『Boss-Jäger』\nBesiege {number1} Bosse\n{number2} / {number3} Belohnung: 🎫 {number4}" },
+		{ "🏆 Colossus defeated! Everyone worked together ({number1} player(s) rewarded)", "🏆 Koloss besiegt! Alle haben zusammengearbeitet ({number1} Spieler belohnt)" },
+		{ "on crit, {number1} missiles into the enemy you hit (50% of your attack each)", "Bei Krit: {number1} Raketen auf den getroffenen Gegner (je 50% deines Angriffs)" },
+		{ "Gear found {number1} / {number2}  ·  Higher-rarity gear you have held shows its name", "Gefundene Ausrüstung {number1} / {number2}  ·  Seltenere Ausrüstung, die du besessen hast, zeigt ihren Namen" },
 		{ "🔑 You got {number1} key(s)! (Lord drop) — Use them at the town Dungeon Gate", "🔑 Du hast {number1} Schlüssel erhalten! (Lord-Drop) – benutze sie am Dungeon-Tor in der Stadt" },
 		{ "Transcendent   Title 『Transcendent』\nReach {number1} Power\n{number2} / {number3}   Reward: 🎫 {number4}", "Transzendenter Titel 『Transzendent』\nErreiche {number1} Kraft\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 		{ "each hit adds a burn stack (max {number1}, lasts 4s); every 0.5s per stack", "Jeder Treffer fügt einen Brandstapel hinzu (max. {number1}, hält 4 s); alle 0,5 s pro Stapel" },
@@ -175,6 +179,7 @@ return {
 		{ "Mythic: unique {number1}% (dungeon chests {number2}%+)", "Mythisch: Einzigartig {number1}% (Dungeontruhen {number2}%+)" },
 		{ "⏸ {number1} waiting · 📌 Pin one to swap it in", "⏸ {number1} warten · 📌 Anheften zum Tauschen" },
 		{ "One lord hit here = {number1}% of your max HP", "Ein Herrscher-Treffer hier = {number1}% deiner max. LP" },
+		{ "💤 Next goals complete! Idle gold +{number1} G", "💤 Nächste Ziele geschafft! Idle-Gold +{number1} G" },
 		{ "Defeat {number1} bosses in one Boss Rush run", "Besiege {number1} Bosse in einem Boss-Rush-Lauf" },
 		{ "Monsters met {number1} / {number2} (incl. zone lords)", "Monster getroffen {number1} / {number2} (einschließlich Zonenherren)" },
 		{ "🎟 Free entry used! ({number1} / {number2} left today)", "🎟 Gratis-Eintritt genutzt! (heute noch {number1} / {number2})" },
@@ -519,6 +524,7 @@ return {
 		{ "🔷 Guard Stone +{number1}", "🔷 Schutzstein +{number1}" },
 		{ "Limit {number1}s · Tight", "Limit {number1}s · knapp" },
 		{ "2nd defense = {number1}%", "2. Verteidigung = {number1}%" },
+		{ "🎯 NEXT GOAL {number1} / {number2}", "🎯 NÄCHSTES ZIEL {number1} / {number2}" },
 		{ "Zone {number1} · Forest", "Zone {number1} · Wald" },
 		{ "{number1} more upgrades", "{number1} weitere Verbesserungen" },
 		{ "Zone {number1} · Desert", "Zone {number1} · Wüste" },

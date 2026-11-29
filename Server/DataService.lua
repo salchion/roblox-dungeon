@@ -15,6 +15,7 @@ local Growth = require(script.Parent:WaitForChild("GrowthService"))
 local Daily = require(script.Parent:WaitForChild("DailyService"))
 local Meta = require(script.Parent:WaitForChild("MetaService"))
 local Tutorial = require(script.Parent:WaitForChild("TutorialService"))
+local Guide = require(script.Parent:WaitForChild("GuideService"))
 
 local Data = {}
 
@@ -129,6 +130,7 @@ function Data.Load(player)
 					Daily = typeof(saved.Daily) == "table" and saved.Daily or nil,
 					Meta = typeof(saved.Meta) == "table" and saved.Meta or nil,
 					Tutorial = typeof(saved.Tutorial) == "table" and saved.Tutorial or nil,
+					Guide = typeof(saved.Guide) == "table" and saved.Guide or nil, -- 튜토리얼 뒤 다음 목표 (GuideService)
 					MenuUnlocks = typeof(saved.MenuUnlocks) == "table" and saved.MenuUnlocks or nil, -- 메뉴 상점 / 무기 버튼 해금 (TutorialService)
 				}
 			end
@@ -176,6 +178,7 @@ function Data.Save(player, final)
 		Meta = Meta.Serialize(player),
 		Tutorial = Tutorial.Serialize(player),
 		MenuUnlocks = Tutorial.MenuUnlocks(player),
+		Guide = Guide.Serialize(player),
 		Weapons = weapons,
 		Quest = Quest.Serialize(player),
 	}

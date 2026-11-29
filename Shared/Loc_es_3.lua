@@ -4,6 +4,10 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "💰 A Golden Goblin appeared in Zone {number1} · Meadow! Catch it for a jackpot! ({number2}s)", "💰 ¡Un duende dorado apareció en la zona {number1} · Pradera! ¡Atrapa a este duende para conseguir un premio mayor! ({number2} segundos)" },
+		{ "Allocate Stats\nSpend {number1} stat points (T key / Stats button)\n{number2} / {number3}   Reward: {number4} G", "Asignar estadísticas\nGasta {number1} puntos de estadísticas (tecla T / botón de estadísticas)\n{number2} / {number3} Recompensa: {number4} G" },
+		{ "Skilled Warrior   Title 『Veteran』\nReach character level {number1}\n{number2} / {number3}   Reward: 🎫 {number4}", "Guerrero Habilidoso - Título: \"Veterano\"\nAlcanza el nivel de personaje {number1}\n{number2} / {number3} Recompensa: 🎫 {number4}" },
+		{ "Mythic Master   Title 『Mythic Master』\nObtain Mythic gear\n{number1} / {number2}   Reward: 🎫 {number3}", "Título de Maestro Mítico\nObtener equipo mítico\n{number1} / {number2} Recompensa: 🎫 {number3}" },
 		{ "Dummy Slayer   Title 『Dummy Slayer』\nHit the dummy {number1} times\n{number2} / {number3}   Reward: {number4} G", "Título de Asesino de Muñecos\nGolpea al maniquí {number1} veces\n{number2} / {number3} Recompensa: {number4} G" },
 		{ "A golden FEVER portal opened where the Lord fell! Step in within {number1} seconds", "¡Se abrió un portal dorado de FIEBRE donde cayó el Señor! Entra en {number1} segundos" },
 		{ "Points left {number1}  /  total {number2}  (Level {number3})  ·  +1 point every {number4} levels, next at Lv.{number5}", "Puntos restantes {number1}  /  total {number2}  (Nivel {number3})  ·  +1 punto cada {number4} niveles, el próximo en Nv.{number5}" },
@@ -189,6 +193,7 @@ return {
 		{ "Mythic: unique {number1}% (dungeon chests {number2}%+)", "Mítico: único {number1}% (cofres de mazmorra {number2}%+)" },
 		{ "⏸ {number1} waiting · 📌 Pin one to swap it in", "⏸ {number1} en espera · 📌 Fija uno para cambiarlo" },
 		{ "One lord hit here = {number1}% of your max HP", "Un golpe del señor aquí = {number1}% de tu vida máx." },
+		{ "💤 Next goals complete! Idle gold +{number1} G", "💤 ¡Objetivos completados! Oro pasivo +{number1} G" },
 		{ "Defeat {number1} bosses in one Boss Rush run", "Derrota a {number1} jefes en una partida de carrera de jefes" },
 		{ "Monsters met {number1} / {number2} (incl. zone lords)", "Monstruos encontrados: {number1} / {number2} (incluye señores de zona)" },
 		{ "🎟 Free entry used! ({number1} / {number2} left today)", "🎟 ¡Entrada gratis usada! (quedan {number1} / {number2} hoy)" },
@@ -533,6 +538,7 @@ return {
 		{ "🔷 Guard Stone +{number1}", "🔷 Piedra guardiana +{number1}" },
 		{ "Limit {number1}s · Tight", "Límite {number1}s · justo" },
 		{ "2nd defense = {number1}%", "2.ª defensa = {number1}%" },
+		{ "🎯 NEXT GOAL {number1} / {number2}", "🎯 SIGUIENTE OBJETIVO {number1} / {number2}" },
 		{ "Zone {number1} · Forest", "Zona {number1} · Bosque" },
 		{ "{number1} more upgrades", "{number1} más mejoras" },
 		{ "Zone {number1} · Desert", "Zona {number1} · Desierto" },

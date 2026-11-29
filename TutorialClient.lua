@@ -96,6 +96,12 @@ rounded(barBack)
 local barFill = create("Frame", { Size = UDim2.new(0, 0, 1, 0), BackgroundColor3 = Color3.fromRGB(255, 210, 90), BorderSizePixel = 0 }, barBack)
 rounded(barFill)
 local barText = label({ Size = UDim2.new(1, 0, 1, 0), TextSize = 10, Font = Enum.Font.GothamBold }, barBack)
+-- (11-29 시안 (i)) 튜토리얼 뒤 "다음 목표"(GuideService)도 이 카드를 그대로 쓴다: 제목 / 테두리 / 빛기둥만 청록
+local GUIDE_COLOR = Color3.fromRGB(120, 200, 255)
+local stepLabel = label({
+	Size = UDim2.new(0, 60, 0, 22), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 6), TextSize = 11, Font = Enum.Font.GothamBold,
+	TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(150, 200, 235), Text = "", Visible = false,
+}, objective)
 
 local waypoint = nil    -- 던전 안에서 다음 방을 가리키는 빛기둥 (하늘색)
 local waypointLabel = nil
@@ -133,7 +139,8 @@ local function placeBeacon(position, name)
 	beacon.CanQuery = false
 	beacon.CanTouch = false
 	beacon.Material = Enum.Material.Neon
-	beacon.Color = Color3.fromRGB(255, 220, 90)
+	local guide = current ~= nil and current.Guide == true
+	beacon.Color = guide and GUIDE_COLOR or Color3.fromRGB(255, 220, 90)
 	beacon.Transparency = 0.35
 	beacon.Size = Vector3.new(6, 200, 6)
 	beacon.Position = position + Vector3.new(0, 90, 0)
@@ -144,7 +151,7 @@ local function placeBeacon(position, name)
 	}, beacon)
 	beaconLabel = label({
 		Size = UDim2.new(1, 0, 1, 0), TextSize = 13, Font = Enum.Font.GothamBlack, TextStrokeTransparency = 0.2,
-		TextColor3 = Color3.fromRGB(255, 230, 120), Text = "▼ " .. (name or "Goal"),
+		TextColor3 = guide and Color3.fromRGB(170, 225, 255) or Color3.fromRGB(255, 230, 120), Text = "▼ " .. (name or "Goal"),
 	}, billboard)
 end
 
@@ -162,9 +169,10 @@ local function popupMission()
 	}, gui)
 	activeCard = card
 	rounded(card, 12)
-	create("UIStroke", { Color = Color3.fromRGB(190, 168, 110), Thickness = 1.5, Transparency = 0.2 }, card)
+	create("UIStroke", { Color = current.Guide and GUIDE_COLOR or Color3.fromRGB(190, 168, 110), Thickness = 1.5, Transparency = 0.2 }, card)
 	label({ Size = UDim2.new(1, -24, 0, 20), Position = UDim2.new(0, 14, 0, 8), TextSize = 12, Font = Enum.Font.GothamBold, RichText = true, ZIndex = 31, TextXAlignment = Enum.TextXAlignment.Left, TextStrokeTransparency = 1,
-		Text = string.format("<font color='#d9bd78'>MISSION %d / %d</font>", current.Index, current.Total) }, card)
+		Text = current.Guide and string.format("<font color='#78c8ff'>🎯 NEXT GOAL %d / %d</font>", current.Index, current.Total)
+			or string.format("<font color='#d9bd78'>MISSION %d / %d</font>", current.Index, current.Total) }, card)
 	label({ Size = UDim2.new(1, -28, 0, 38), Position = UDim2.new(0, 14, 0, 28), TextSize = 14, Font = Enum.Font.GothamBold, TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 31, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextStrokeTransparency = 1,
 		Text = current.Text }, card)
 	activeWhere = label({ Size = UDim2.new(1, -28, 0, 18), Position = UDim2.new(0, 14, 1, -24), TextSize = 12, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(150, 225, 170), ZIndex = 31, TextXAlignment = Enum.TextXAlignment.Left, TextStrokeTransparency = 1,
@@ -179,8 +187,9 @@ local function popupMission()
 end
 
 local function refresh()
-	if current and current.Index ~= lastPopupIndex then
-		lastPopupIndex = current.Index
+	local popupKey = current and ((current.Guide and 100 or 0) + current.Index) -- (다음 목표 1 은 미션 1 과 다른 팝업)
+	if current and popupKey ~= lastPopupIndex then
+		lastPopupIndex = popupKey
 		task.spawn(popupMission)
 	end
 	if not current then
@@ -188,7 +197,14 @@ local function refresh()
 		player:SetAttribute("TutorialCardUp", false)
 		return
 	end
-	titleLabel.Text = string.format("<font color='#ffd966'>🎯 Mission %d/%d</font>", current.Index, current.Total)
+	if current.Guide then
+		titleLabel.Text = "<font color='#78c8ff'>🎯 Next goal</font>"
+		stepLabel.Text = string.format("%d / %d", current.Index, current.Total)
+		stepLabel.Visible = true
+	else
+		titleLabel.Text = string.format("<font color='#ffd966'>🎯 Mission %d/%d</font>", current.Index, current.Total)
+		stepLabel.Visible = false
+	end
 	descLabel.Text = current.Text
 	local ratio = math.clamp(current.Progress / current.Goal, 0, 1)
 	TweenService:Create(barFill, TweenInfo.new(0.25), { Size = UDim2.new(ratio, 0, 1, 0) }):Play()
@@ -731,12 +747,12 @@ Remotes.Tutorial.OnClientEvent:Connect(function(action, data)
 		return
 	end
 	if action == "Step" then
-		local newStep = current == nil or current.Index ~= data.Index
+		local newStep = current == nil or current.Index ~= data.Index or (current.Guide == true) ~= (data.Guide == true)
 		current = data
 		if newStep then
 			placeBeacon(data.Target, data.TargetName)
 			stroke.Color = Color3.fromRGB(120, 255, 150)
-			TweenService:Create(stroke, TweenInfo.new(0.8), { Color = Color3.fromRGB(255, 210, 90) }):Play()
+			TweenService:Create(stroke, TweenInfo.new(0.8), { Color = data.Guide and GUIDE_COLOR or Color3.fromRGB(255, 210, 90) }):Play()
 		end
 		refresh()
 	else
@@ -780,7 +796,7 @@ RunService.RenderStepped:Connect(function()
 		end
 	end
 	-- 마을에서는 미션 카드를 작게: 제목 한 줄 + 목표 한 줄 + 진행 막대
-	local small = player:GetAttribute("Zone") == "Lobby" or os.clock() - scriptStart > 20
+	local small = (player:GetAttribute("Zone") == "Lobby" or os.clock() - scriptStart > 20) and not (current and current.Guide) -- (다음 목표는 마을에서도 두 줄: 둘째 줄이 할 일 설명)
 	local wantH = small and 80 or 116
 	if cardH ~= wantH then
 		cardH = wantH

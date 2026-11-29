@@ -3252,5 +3252,16 @@
 "Auto-equip",
 "Insect... You dare raise a weapon against me?",
 "✔ Currently worn",
-"📜 Quests ({number1})"
+"📜 Quests ({number1})",
+"🎯 Next goal",
+"🎯 NEXT GOAL {number1} / {number2}",
+"✨ Spend 2 stat points",
+"Menu (b) → ✨ Stats: tap + on a stat",
+"💤 Stand in the Rest Zone for 10 seconds",
+"Idle gold keeps piling up while you stand here",
+"🏃 Rest Zone",
+"✨ Next goal 1/2 done — now step into the Rest Zone",
+"💤 Next goals complete! Idle gold +{number1} G",
+"💤 Idle income",
+"Stand in the Rest Zone and gold piles up by itself. It keeps piling up even while you are away (up to {number1} hours)."
 ]

@@ -4,6 +4,10 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Each depth up: monster HP +{number1}% · damage +{number2}% · gold +{number3}% · better chest odds", "A cada profundidade: PV dos monstros +{number1}% · dano +{number2}% · ouro +{number3}% · melhores chances de baú" },
+		{ "Cleared up to depth {number1}  ·  Pick any depth to match your power  (next: {number2})", "Profundidade {number1} concluída  ·  Escolha qualquer profundidade conforme seu poder  (próxima: {number2})" },
+		{ "Lucky One   Title 『Lucky One』\nObtain Legendary gear\n{number1} / {number2}   Reward: 🎫 {number3}", "Título \"A Sortudo\"\nObtenha equipamento lendário\n{number1} / {number2} Recompensa: 🎫 {number3}" },
+		{ "on crit, {number1} missiles into the enemy you hit (25% of the crit hit each)", "em crítico, {number1} mísseis no inimigo atingido (25% do golpe crítico cada)" },
 		{ "Boss Hunter   Title 『Boss Hunter』\nDefeat {number1} boss(es)\n{number2} / {number3}   Reward: 🎫 {number4}", "Título do Caçador de Chefes 『Caçador de Chefes』\nDerrote {number1} chefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "🏆 Colossus defeated! Everyone worked together ({number1} player(s) rewarded)", "🏆 Colosso derrotado! Todos colaboraram ({number1} jogador(es) recompensado(s))" },
 		{ "on crit, {number1} missiles into the enemy you hit (50% of your attack each)", "Em crítico: {number1} mísseis no inimigo atingido (50% do seu ataque cada)" },
@@ -180,6 +184,7 @@ return {
 		{ "Mythic: unique {number1}% (dungeon chests {number2}%+)", "Mítico: único {number1}% (baús de masmorra {number2}%+)" },
 		{ "⏸ {number1} waiting · 📌 Pin one to swap it in", "⏸ {number1} aguardando · 📌 Fixe um para trocar" },
 		{ "One lord hit here = {number1}% of your max HP", "Um golpe do lorde aqui = {number1}% da sua vida máx." },
+		{ "💤 Next goals complete! Idle gold +{number1} G", "💤 Objetivos concluídos! Ouro ocioso +{number1} G" },
 		{ "Defeat {number1} bosses in one Boss Rush run", "Derrote {number1} chefes em uma partida de Corrida de Chefes" },
 		{ "Monsters met {number1} / {number2} (incl. zone lords)", "Monstros encontrados: {number1} / {number2} (incluindo senhores de zona)" },
 		{ "🎟 Free entry used! ({number1} / {number2} left today)", "🎟 Entrada grátis usada! (restam {number1} / {number2} hoje)" },
@@ -524,6 +529,7 @@ return {
 		{ "🔷 Guard Stone +{number1}", "🔷 Pedra guardiã +{number1}" },
 		{ "Limit {number1}s · Tight", "Limite {number1}s · apertado" },
 		{ "2nd defense = {number1}%", "2ª defesa = {number1}%" },
+		{ "🎯 NEXT GOAL {number1} / {number2}", "🎯 PRÓXIMO OBJETIVO {number1} / {number2}" },
 		{ "Zone {number1} · Forest", "Zona {number1} · Floresta" },
 		{ "{number1} more upgrades", "{number1} mais melhorias" },
 		{ "Zone {number1} · Desert", "Zona {number1} · Deserto" },
