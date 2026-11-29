@@ -147,7 +147,7 @@ function UI.Build(panel)
 		local pips = text({ Size = UDim2.new(1, 0, 0, 18), Position = UDim2.new(0, 0, 0, RING + 16), Text = "", TextSize = 13 }, holder)
 		local name = text({ Size = UDim2.new(1, 0, 0, 20), Position = UDim2.new(0, 0, 0, RING + 36), Text = "", TextSize = 15, Font = Enum.Font.GothamBlack, TextTruncate = Enum.TextTruncate.AtEnd }, holder)
 		local src = text({ Size = UDim2.new(1, 10, 0, 18), Position = UDim2.new(0, -5, 0, RING + 55), Text = "", TextSize = 12, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(120, 255, 140),
-			TextTruncate = Enum.TextTruncate.AtEnd }, holder) -- (11-30: 지금 단계 효과 한 줄 · 세트 이름 / 부위는 이름 옆에 작게)
+			TextTruncate = Enum.TextTruncate.AtEnd }, holder) -- (11-29: 지금 단계 효과 한 줄 · 세트 이름 / 부위는 이름 옆에 작게)
 		src.BackgroundTransparency, src.BackgroundColor3 = 0.45, Color3.fromRGB(0, 0, 0)
 		round(src, 8)
 		local goal = text({ Size = UDim2.new(1, 10, 0, 16), Position = UDim2.new(0, -5, 0, RING + 73), Text = "", TextSize = 11, TextColor3 = Color3.fromRGB(255, 217, 102), TextTruncate = Enum.TextTruncate.AtEnd }, holder)
@@ -242,7 +242,7 @@ function UI.Build(panel)
 				TextColor3 = CREAM, BackgroundColor3 = Color3.fromRGB(18, 14, 24), ZIndex = 7 })
 		end
 		text({ Size = UDim2.new(1, 4, 0, 14), Position = UDim2.new(0, -2, 0, 60), Text = info.Name, TextSize = 11, TextColor3 = level > 0 and Color3.new(1, 1, 1) or DIM, TextTruncate = Enum.TextTruncate.AtEnd }, cell)
-		local sub = "<font color='" .. (def and "#8fe0ff" or "#ffb86b") .. "'>" .. (ROLE[Config.Sets.ZoneAug[z]] or "") .. "</font>" -- (11-30: 부위 수 대신 짧은 역할. 부위 수는 설명 줄에)
+		local sub = "<font color='" .. (def and "#8fe0ff" or "#ffb86b") .. "'>" .. (ROLE[Config.Sets.ZoneAug[z]] or "") .. "</font>" -- (11-29: 부위 수 대신 짧은 역할. 부위 수는 설명 줄에)
 		text({ Size = UDim2.new(1, 10, 0, 12), Position = UDim2.new(0, -5, 0, 75), Text = sub, TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = MUTED, TextTruncate = Enum.TextTruncate.AtEnd }, cell)
 		local hit = make("TextButton", { Size = UDim2.new(0, 52, 0, 52), Position = UDim2.new(0.5, -26, 0, 2), BackgroundTransparency = 1, Text = "", ZIndex = 8 }, cell)
 		gemStrokes[z] = { Stroke = stroke, Base = stroke.Color }

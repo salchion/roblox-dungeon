@@ -248,6 +248,8 @@ do
 	cinema.Color.Enabled = false
 	cinema.Color.Parent = Lighting
 end
+local fallToken = 0 -- (End 가 오면 올려서, 아직 안 돈 Fall 트윈을 취소한다)
+local fallTweens = {}
 local function cinemaPlay(phase)
 	local camera = workspace.CurrentCamera
 	if phase == "Start" then
@@ -261,11 +263,6 @@ local function cinemaPlay(phase)
 		TweenService:Create(cinema.Flash, TweenInfo.new(0.7), { BackgroundTransparency = 1 }):Play()
 		if camera then TweenService:Create(camera, TweenInfo.new(0.35), { FieldOfView = 32 }):Play() end
 		TweenService:Create(cinema.Color, TweenInfo.new(0.3), { Saturation = -1, Contrast = 0.6 }):Play()
-		-- (11-30 종태 님) 튕겨 나가 떨어지는 동안 텅 빈 하늘이 그대로 보였다: 섬광이 걷히면서 세상이 어둡게 가라앉는다 (End 에서 원래대로)
-		task.delay(0.5, function()
-			TweenService:Create(cinema.Color, TweenInfo.new(1.4, Enum.EasingStyle.Quad), { Brightness = -0.45, Contrast = 0.8, TintColor = Color3.fromRGB(200, 120, 130) }):Play()
-			TweenService:Create(cinema.Black, TweenInfo.new(1.4), { BackgroundTransparency = 0.45 }):Play()
-		end)
 	elseif phase == "Fever" then -- 피버 포탈: 황금빛으로 번쩍 -> 검은 화면에 "FEVER TIME!" (던전에 도착하면 End 로 밝아진다)
 		cinema.Flash.BackgroundColor3 = Color3.fromRGB(255, 210, 90)
 		cinema.Flash.BackgroundTransparency = 0.15
@@ -279,7 +276,21 @@ local function cinemaPlay(phase)
 	elseif phase == "Black" then
 		TweenService:Create(cinema.Black, TweenInfo.new(0.5), { BackgroundTransparency = 0 }):Play()
 		TweenService:Create(cinema.Text, TweenInfo.new(0.6), { TextTransparency = 0, TextStrokeTransparency = 0.4 }):Play()
+	elseif phase == "Fall" then -- (11-29 종태 님) 최후의 군주 장풍에 맞아 떨어지는 동안만: 텅 빈 하늘 대신 세상이 어둡게 가라앉는다 (열쇠 게이트 장면에는 없다)
+		fallToken += 1
+		local token = fallToken
+		task.delay(0.5, function()
+			if token ~= fallToken then return end
+			fallTweens = {
+				TweenService:Create(cinema.Color, TweenInfo.new(1.4, Enum.EasingStyle.Quad), { Brightness = -0.45, Contrast = 0.8, TintColor = Color3.fromRGB(200, 120, 130) }),
+				TweenService:Create(cinema.Black, TweenInfo.new(1.4), { BackgroundTransparency = 0.45 }),
+			}
+			for _, tween in ipairs(fallTweens) do tween:Play() end
+		end)
 	elseif phase == "End" then
+		fallToken += 1
+		for _, tween in ipairs(fallTweens) do tween:Cancel() end
+		fallTweens = {}
 		cinema.Black.BackgroundTransparency = 0
 		TweenService:Create(cinema.Black, TweenInfo.new(1.4), { BackgroundTransparency = 1 }):Play()
 		TweenService:Create(cinema.Text, TweenInfo.new(0.5), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()

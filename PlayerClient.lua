@@ -2004,22 +2004,34 @@ local shake = 0
 local crosshairKick = 0
 
 local AimShare = require(script.Parent:WaitForChild("AimShare"))
-local AIM_FACE_HOLD = 0.45 -- 서 있을 때: 마지막 사격 뒤 이만큼은 조준 방향을 본다
-local AIM_FACE_MOVING = 0.15 -- 움직일 때: 쏘는 순간만 적 쪽으로 돌았다가 곧바로 달리는 방향으로 (롤 카이팅: 쏘고 → 돌아서 뛰고 → 다시 돌아 쏘기. 뒷걸음질이 아니다)
-local aimFacing = { Until = 0, Shot = 0, Dir = nil, Humanoid = nil }
+local AIM = Config.Aim or { Turn = 0.1, Gap = 0.25, Hold = 0.45 }
+local aimFacing = { Shot = 0, Turn = 0, Point = nil, Humanoid = nil }
+local function isMoving(humanoid) return humanoid.MoveDirection.Magnitude > 0.05 end
 RunService.Heartbeat:Connect(function()
-	if not aimFacing.Humanoid then return end
 	local humanoid = aimFacing.Humanoid
+	if not humanoid then
+		-- 안전망: 몸 돌리기도 대시도 없는데 AutoRotate 가 꺼져 있으면 켠다 (쏜 직후 대시하면 대시가 꺼진 값을 복원해 계속 옆으로 미끄러지던 버그)
+		local character = player.Character
+		local h = character and character:FindFirstChildOfClass("Humanoid")
+		if h and not sliding and not h.AutoRotate and h.Health > 0 then h.AutoRotate = true end
+		return
+	end
 	local root = humanoid.Parent and humanoid.Parent:FindFirstChild("HumanoidRootPart")
-	local moving = humanoid.MoveDirection.Magnitude > 0.05
-	local hold = moving and AIM_FACE_MOVING or AIM_FACE_HOLD
-	if os.clock() > aimFacing.Shot + hold or not root or humanoid.Health <= 0 then -- 쏘기를 멈췄거나(서 있음) 쏜 순간이 지났다(이동 중): 다시 이동 방향으로
-		if humanoid.Parent then humanoid.AutoRotate = true end
+	local now = os.clock()
+	local active
+	if isMoving(humanoid) then
+		active = now < aimFacing.Turn + AIM.Turn -- 움직이는 중: 회전한 순간부터 Turn 초만
+	else
+		active = now < aimFacing.Shot + AIM.Hold -- 서 있음: 마지막 사격 뒤 Hold 초
+	end
+	if not active or not root or humanoid.Health <= 0 then
+		if humanoid.Parent and not sliding then humanoid.AutoRotate = true end
 		aimFacing.Humanoid = nil
 		return
 	end
-	if aimFacing.Dir and not sliding then -- (쏘는 사이사이에도 조준 방향 유지: 걷는 방향으로 돌지 않게)
-		root.CFrame = CFrame.lookAt(root.Position, root.Position + aimFacing.Dir)
+	if aimFacing.Point and not sliding then -- 조준점 쪽을 매 프레임 다시 잡는다 (내가 움직여도 표적 쪽을 본다)
+		local flat = Vector3.new(aimFacing.Point.X - root.Position.X, 0, aimFacing.Point.Z - root.Position.Z)
+		if flat.Magnitude > 1 then root.CFrame = CFrame.lookAt(root.Position, root.Position + flat) end
 	end
 end)
 local function fireAt(worldPoint, manual)
@@ -2027,19 +2039,24 @@ local function fireAt(worldPoint, manual)
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root then return end
 
-	-- (11-30 종태 님) 롤 카이팅: 쏘는 순간 몸이 조준점 쪽으로 돌고(AutoRotate 잠깐 끔), 움직이는 중이면 AIM_FACE_MOVING 뒤 달리는 방향으로 다시 돈다.
-	--   서 있으면 AIM_FACE_HOLD 동안 조준 방향 유지 (예전: 서 있을 때만 돌려서 이동 사격이 어색했다. 그 전의 떨림은 AutoRotate 가 매 프레임 되돌려서였다)
+	-- (11-29 종태 님 · 도꾸 님) 롤 카이팅: 움직이는 중에는 쏠 때 Config.Aim.Turn 초만 적 쪽으로 돌고, Gap 초가 지나기 전에는 다시 돌지 않는다
+	--   (공속이 빨라도 "쏘고 → 달리고 → 쏘고" 박자가 보이고 떨리지 않게). 서 있으면 Hold 초 동안 표적 쪽 유지
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if not sliding then
+	if not sliding and humanoid then
 		local flat = Vector3.new(worldPoint.X - root.Position.X, 0, worldPoint.Z - root.Position.Z)
 		if flat.Magnitude > 1 then
-			if humanoid and humanoid.AutoRotate then
+			local now = os.clock()
+			local turn = true
+			if isMoving(humanoid) then
+				if now - aimFacing.Turn < AIM.Gap then turn = false else aimFacing.Turn = now end
+			end
+			aimFacing.Shot = now
+			aimFacing.Point = worldPoint
+			if turn then
 				humanoid.AutoRotate = false
 				aimFacing.Humanoid = humanoid
+				root.CFrame = CFrame.lookAt(root.Position, root.Position + flat)
 			end
-			aimFacing.Shot = os.clock()
-			aimFacing.Dir = flat.Unit
-			root.CFrame = CFrame.lookAt(root.Position, root.Position + flat)
 		end
 	end
 	crosshairKick = 10

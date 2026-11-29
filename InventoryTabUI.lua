@@ -364,7 +364,7 @@ local function buildInventoryTab(state)
 			tip = string.format("🧩 %s %d/3", def.Name, setTier)
 			tipItem, tipColor = setPick, def.Color
 		elseif not tip then -- 한 부위 교체로는 안 오르지만 서버가 더 좋은 조합을 찾았을 때: [⚡ 최강 장착] 이 초록이면 이 배지도 같이 말한다
-			tip = state.Better and "🌟 Better combo" or "✔ Best gear"
+			tip = state.Better and "🌟 Better combo" or "✔ Currently worn"
 			tipColor = state.Better and Color3.fromRGB(255, 210, 100) or nil
 		end
 		-- 지금 빌드 띠: 세트 조합 이름 + 켜진 세트 + 전투력 + 추천 한 가지 (버튼 하나)
@@ -402,17 +402,11 @@ local function buildInventoryTab(state)
 			local holder = create("Frame", { Size = UDim2.new(0, 220, 0, 30), Position = UDim2.new(0, 262, 0.5, -15), BackgroundTransparency = 1 }, guide)
 			create("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, holder)
 			local color = tipColor or Color3.fromRGB(150, 210, 160)
-			local badge = makeLabel({ Size = UDim2.new(0, 0, 0, 26), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 1, RichText = true, Text = tip or "✔ Best gear", TextSize = 13, Font = Enum.Font.GothamBlack,
+			local badge = makeLabel({ Size = UDim2.new(0, 0, 0, 26), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 1, RichText = true, Text = tip or "✔ Currently worn", TextSize = 13, Font = Enum.Font.GothamBlack,
 				TextColor3 = color, BackgroundTransparency = 0, BackgroundColor3 = color:Lerp(Color3.fromRGB(16, 18, 30), 0.8) }, holder)
 			rounded(badge, 13)
 			create("UIStroke", { Color = color, Thickness = 1.5, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, badge)
 			create("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }, badge)
-			if false and tipItem then -- (11-30: 장착 버튼은 [⚡ 자동 장착] 하나만. 이 줄은 안내만)
-				local go = makeButton({ Size = UDim2.new(0, 60, 0, 26), LayoutOrder = 2, Text = "Equip it", TextSize = 13, Font = Enum.Font.GothamBlack, BackgroundColor3 = GREEN }, holder, function()
-					Remotes.Inventory:FireServer("Equip", tipItem.Id)
-				end)
-				rounded(go, 13)
-			end
 		end
 		do -- ⚡ 전투력 상자 (금테)
 			local box = create("Frame", { Size = UDim2.new(0, 150, 0, 40), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -216, 0.5, 0), BackgroundColor3 = Color3.fromRGB(34, 30, 22), BorderSizePixel = 0 }, guide)
@@ -633,12 +627,6 @@ local function buildInventoryTab(state)
 			local setButton = makeButton({ Size = UDim2.new(1, 0, 0, 18), Text = "", BackgroundTransparency = 1, AutoButtonColor = false, LayoutOrder = 1 }, card, function()
 				setFilter(nil, key) -- 세트 이름을 누르면 가방이 이 세트만
 			end)
-			if false then -- [끼기] (11-30: 장착 버튼은 위 [⚡ 자동 장착] 하나만. 세트로 맞추기는 Y 창에서 보석 → 칸이 그 세트 장비를 끼워 준다)
-				local wear = makeButton({ Size = UDim2.new(0, 40, 0, 18), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, def.Zone and -28 or 0, 0, 0), Text = "Equip", TextSize = 11, BackgroundColor3 = Color3.fromRGB(56, 110, 220), ZIndex = 4 }, setButton, function()
-					Remotes.Inventory:FireServer("EquipSet", key)
-				end)
-				rounded(wear, 9)
-			end
 			if def.Zone then -- ✨: 세트 효과 창에서 이 효과 보기 (메뉴를 닫고 연다)
 				local jump = makeButton({ Size = UDim2.new(0, 24, 0, 18), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Text = "✨", TextSize = 11, BackgroundColor3 = Color3.fromRGB(70, 60, 110), ZIndex = 4 }, setButton, function()
 					player:SetAttribute("OpenMenuTab", "Character:Gear|" .. tostring(os.clock())) -- (같은 탭 신호 = 메뉴 닫기)

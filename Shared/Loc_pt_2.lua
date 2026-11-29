@@ -812,7 +812,6 @@ return {
 		["🔒 Defeat the lord"] = "🔒 Derrote o lorde",
 		["Gold max · gear adds +3"] = "Ouro máx · equipamento +3",
 		["✔ You're wearing your best gear. Tap a slot to compare, or collect set gear in the field"] = "✔ Você está com o melhor equipamento. Toque num espaço para comparar ou junte sets no campo",
-		["Equip it"] = "Equipar",
 		["◀ Back to bag"] = "◀ Voltar à bolsa",
 		["⚗ Fuse spare gear into a higher rarity"] = "⚗ Funda equipamento extra em raridade maior",
 		["● ready"] = "● pronto",
@@ -1093,6 +1092,7 @@ return {
 		["wear 2 set pieces"] = "equipe 2 peças do set",
 		["Auto-equip"] = "Equipar auto",
 		["Insect... You dare raise a weapon against me?"] = "Inseto… Você ousa erguer uma arma contra mim?",
+		["✔ Currently worn"] = "✔ Equipado",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Missões Diárias\nLimpe {number1} masmorras ✅ toque para reivindicar!\nTenha sucesso em atualizar {number2} vezes ✅ toque para reivindicar!\nGaste {number3} pontos de estatística (tecla T / botão de estatísticas) ✅ toque para reivindicar!\nAbra a janela de animais de estimação (tecla P / Crescimento > Animal de estimação) ✅ toque para reivindicar!" },

@@ -1421,7 +1421,7 @@ Config.Xp = {
 	EliteMult = 4,               -- 엘리트는 x4
 	FieldBoss = 600,
 	-- 필드 구역별 경험치 배율 (구역 몬스터 레벨이 1~22 로만 오르는데 레벨업에 필요한 XP 는 훨씬 커서, 레벨이 오를수록 경험치가 잘 안 오르던 것을 보정)
-	ZoneMult = { 1, 1.5, 4, 7, 8, 12, 18, 26 }, -- (11-30: 3구역 떡벽에 맞춰 3구역 2.2 -> 4, 4구역 5.4 -> 7) -- (4구역부터 몬스터 체력 증가분만큼 경험치도 올림)
+	ZoneMult = { 1, 1.5, 4, 7, 8, 12, 18, 26 }, -- (11-29: 3구역 떡벽에 맞춰 3구역 2.2 -> 4, 4구역 5.4 -> 7) -- (4구역부터 몬스터 체력 증가분만큼 경험치도 올림)
 	DungeonBoss = 400,
 	WaveClear = 25,              -- 웨이브 클리어: 25 x 웨이브 번호
 	DungeonClear = 150,
@@ -1469,7 +1469,7 @@ end
 
 -- 초보자 가호: 튜토리얼을 마치고 필드에 나갔을 때 캐릭터가 약하게 느껴지지 않게, 초반(2구역 군주를 잡기 전 / 레벨 20 전)에만 공격력은 올리고 받는 피해는 줄여 준다.
 --   레벨 9 까지는 100%, 레벨 20 에 가까울수록 서서히 0 이 된다. 튜토리얼 첫 군주전에도 적용(그 전투의 따로 보정 위에 더해진다), 첫 던전은 제외.
-Config.Newbie = { EndZone = 2, FullLevel = 9, EndLevel = 20, Damage = 0, Defense = 0 } -- (11-30 종태 님: 초보자 가호 끔. +60% 피해 때문에 1구역 군주가 너무 빨리 죽어 박진감이 없었다. 되살리려면 0.6 / 0.25)
+Config.Newbie = { EndZone = 2, FullLevel = 9, EndLevel = 20, Damage = 0, Defense = 0 } -- (11-29 종태 님: 초보자 가호 끔. +60% 피해 때문에 1구역 군주가 너무 빨리 죽어 박진감이 없었다. 되살리려면 0.6 / 0.25)
 function Config.NewbieStrength(player)
 	local N = Config.Newbie
 	if (player:GetAttribute("ClearedZone") or 0) >= N.EndZone then return 0 end
@@ -2401,4 +2401,9 @@ do
 	Config.PassiveValue = Config.PassiveValue or function() return 0 end
 	Config.TalentMod = Config.TalentMod or function() return 0 end
 end
+-- 사격할 때 몸 돌리기 (롤 카이팅, 11-29 종태 님 · 도꾸 님). Studio 에서 숫자만 바꿔 보면 된다
+--   Turn: 움직이는 중 쏠 때 적 쪽을 보는 시간 / Gap: 움직이는 중 다음 회전까지 최소 간격 (그 사이 탄은 몸을 안 돌리고 조준 방향으로만 나간다. 공속이 빨라도 떨리지 않게)
+--   Hold: 서 있을 때 마지막 사격 뒤 조준 방향 유지 (간격 규칙 없음, 표적 쪽을 계속 다시 잡는다)
+Config.Aim = { Turn = 0.1, Gap = 0.25, Hold = 0.45 }
+
 return Config

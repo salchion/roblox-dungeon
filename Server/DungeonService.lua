@@ -3194,7 +3194,7 @@ local function surviveLoop(run)
 				if (member:GetAttribute(attr) or 0) < 3 then table.insert(picks, attr) end
 			end
 		end
-		if member:GetAttribute("TutorialActive") == true then -- (11-30) 첫 튜토리얼 던전: 낮은 스펙에서도 눈에 띄게 바뀌는 효과만 (충격파 · 칼날 · 번개 · 노바 · 유성). 치명 / 점화 / 처형은 체감이 약했다
+		if member:GetAttribute("TutorialActive") == true then -- (11-29) 첫 튜토리얼 던전: 낮은 스펙에서도 눈에 띄게 바뀌는 효과만 (충격파 · 칼날 · 번개 · 노바 · 유성). 치명 / 점화 / 처형은 체감이 약했다
 			local visible = {}
 			for _, attr in ipairs(picks) do
 				if attr == "AugPulse" or attr == "AugOrbit" or attr == "AugStorm" or attr == "AugNova" or attr == "AugMeteor" then table.insert(visible, attr) end
@@ -3221,7 +3221,7 @@ local function surviveLoop(run)
 	run.PhaseEnd = nil
 
 	local waves = math.max(1, run.Type.Waves or 5)
-	local duration = run.Tutorial and 35 or D.GetSurviveSeconds(waves) -- (11-30: 첫 던전 박진감 · 30 -> 35초)
+	local duration = run.Tutorial and 35 or D.GetSurviveSeconds(waves) -- (11-29: 첫 던전 박진감 · 30 -> 35초)
 	local startedAt = os.clock()
 	run.SurviveEnd = startedAt + duration
 	run.Phase = "Wave"
@@ -3324,7 +3324,7 @@ local function surviveLoop(run)
 	-- 보스: 플레이어 가까이에서 등장
 	run.SurviveEnd = nil
 	run.NextBonusAt, run.MonsterLimit, run.OverrunSince, run.OverrunLeft = nil, nil, nil, nil
-	run.BossHealthScale = (D.BossHealthBase + D.BossHealthPerBonus * bonusCount) * (run.PenHealth or 1) * (run.Tutorial and 0.9 or 1) -- 튜토리얼 던전 보스 체력 (11-30: 0.5 -> 0.9, 보스전이 16초 만에 끝나 싱거웠다. 받는 피해는 그대로 절반이라 위험은 낮다)
+	run.BossHealthScale = (D.BossHealthBase + D.BossHealthPerBonus * bonusCount) * (run.PenHealth or 1) * (run.Tutorial and 0.9 or 1) -- 튜토리얼 던전 보스 체력 (11-29: 0.5 -> 0.9, 보스전이 16초 만에 끝나 싱거웠다. 받는 피해는 그대로 절반이라 위험은 낮다)
 	run.Phase = "Boss"
 	run.StageText = nil
 	local spots = nearSpawnPoints(run, 35, 90)

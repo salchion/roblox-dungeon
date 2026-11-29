@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🔑 You got {number1} key(s)! (Lord drop) — Use them at the town Dungeon Gate", "🔑 Du hast {number1} Schlüssel erhalten! (Lord-Drop) – benutze sie am Dungeon-Tor in der Stadt" },
 		{ "Transcendent   Title 『Transcendent』\nReach {number1} Power\n{number2} / {number3}   Reward: 🎫 {number4}", "Transzendenter Titel 『Transzendent』\nErreiche {number1} Kraft\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 		{ "each hit adds a burn stack (max {number1}, lasts 4s); every 0.5s per stack", "Jeder Treffer fügt einen Brandstapel hinzu (max. {number1}, hält 4 s); alle 0,5 s pro Stapel" },
 		{ "Aug_Synergy  <font color='#{number1}aa{number2}c{number3}'>Augment synergy triggered</font>", "Aug_Synergie <font color='#{number1}aa{number2}c{number3}'>Synergie aktiviert</font>" },

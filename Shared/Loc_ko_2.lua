@@ -1114,7 +1114,6 @@ return {
 		["🔒 Defeat the lord"] = "🔒 군주 처치",
 		["Gold max · gear adds +3"] = "골드 최대 · 장비로 +3",
 		["✔ You're wearing your best gear. Tap a slot to compare, or collect set gear in the field"] = "✔ 지금이 가장 좋은 장비예요. 칸을 눌러 비교하거나, 필드에서 세트 장비를 모아 보세요",
-		["Equip it"] = "바로 끼기",
 		["◀ Back to bag"] = "◀ 가방으로",
 		["⚗ Fuse spare gear into a higher rarity"] = "⚗ 남는 장비 합성 → 한 단계 위 등급",
 		["● ready"] = "● 가능",
@@ -1389,6 +1388,7 @@ return {
 		["wear 2 set pieces"] = "세트 2부위 착용",
 		["Auto-equip"] = "자동 장착",
 		["Insect... You dare raise a weapon against me?"] = "벌레 따위가… 감히 내게 칼끝을 겨누느냐?",
+		["✔ Currently worn"] = "✔ 착용 중",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 일일 퀘스트\n{number1}개의 던전을 클리어하세요 ✅ 탭하여 보상을 받으세요!\n{number2}번 업그레이드 성공 ✅ 탭하여 획득하세요!\n{number3} 스탯 포인트 사용 (T 키 / 스탯 버튼) ✅ 탭하여 획득하세요!\n펫 창 열기 (P 키 / 성장 > 펫) ✅ 클릭하여 획득하세요!" },

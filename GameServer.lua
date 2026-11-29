@@ -288,6 +288,13 @@ local POWER_CAUSES = {
 	PetDamage = "펫", AugAtkLv = "세트 효과", AugDefLv = "세트 효과",
 }
 local powerLog = setmetatable({}, { __mode = "k" })
+-- (11-29 도꾸 님) 무엇이 얼마에서 얼마로 바뀌었는지 같이 찍는다: "던전에서 나오면 전투력이 깎여 보임" 원인 찾기
+local POWER_INPUTS = { "Level", "WeaponLevel", "WeaponType", "CritPoints", "SpeedPoints", "GearHealth", "GearCrit", "GearDamage", "TrainHealth", "TrainCrit", "TrainDamage", "PetDamage", "AugAtkLv", "AugDefLv" }
+local powerSnap = setmetatable({}, { __mode = "k" })
+local function shortValue(v)
+	if type(v) == "number" then return v == math.floor(v) and tostring(v) or string.format("%.2f", v) end
+	return tostring(v)
+end
 local function comma(n)
 	return (tostring(math.floor(n)):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", ""))
 end
@@ -295,11 +302,19 @@ local function updatePower(player, cause)
 	local before = player:GetAttribute("Power") or 0
 	local after = Config.PowerFor(player) -- (입력 묶음은 Config.PowerFor: 장비 창 전투력 미리보기와 같은 식)
 	player:SetAttribute("Power", after)
+	local snap = powerSnap[player] or {}
+	powerSnap[player] = snap
+	local changes = {}
+	for _, attribute in ipairs(POWER_INPUTS) do
+		local now = player:GetAttribute(attribute)
+		if snap[attribute] ~= nil and snap[attribute] ~= now then table.insert(changes, attribute .. " " .. shortValue(snap[attribute]) .. "→" .. shortValue(now)) end
+		snap[attribute] = now
+	end
 	if after == before then return end
 	if player:GetAttribute("DataReady") ~= true then return end -- (불러오는 중에는 덧채워지는 값이라 로그를 남기지 않는다: 접속할 때만 나오는 줄을 없앤다)
 	local pending = powerLog[player]
 	if not pending then
-		pending = { From = before, Causes = {}, Seen = {} }
+		pending = { From = before, Causes = {}, Seen = {}, Changes = {} }
 		powerLog[player] = pending
 		task.defer(function()
 			powerLog[player] = nil
@@ -319,10 +334,12 @@ local function updatePower(player, cause)
 			if #labels > 2 then labels = { labels[1], labels[2] .. " 외" } end
 			local text = #labels > 0 and table.concat(labels, " + ") or "원인 미상"
 			if RunService:IsStudio() then
-				print(string.format("[전투력] %s · %s → %s (%s%s)", text, comma(pending.From), comma(to), to >= pending.From and "+" or "-", comma(math.abs(to - pending.From))))
+				print(string.format("[전투력] %s · %s → %s (%s%s)%s", text, comma(pending.From), comma(to), to >= pending.From and "+" or "-", comma(math.abs(to - pending.From)),
+					#pending.Changes > 0 and (" · " .. table.concat(pending.Changes, ", ", 1, math.min(#pending.Changes, 6))) or ""))
 			end
 		end)
 	end
+	for _, change in ipairs(changes) do table.insert(pending.Changes, change) end
 	local hint = player:GetAttribute("PowerCause") -- (큰 동작이 붙여 둔 이름: 장비 교체 / 세트 장착 / 최강 장착 ...)
 	local label = (type(hint) == "string" and hint ~= "" and hint) or cause or "변경"
 	if not pending.Seen[label] then

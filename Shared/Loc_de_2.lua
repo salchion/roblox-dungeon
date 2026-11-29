@@ -792,7 +792,6 @@ return {
 		["🔒 Defeat the lord"] = "🔒 Besiege den Lord",
 		["Gold max · gear adds +3"] = "Gold max · Ausrüstung +3",
 		["✔ You're wearing your best gear. Tap a slot to compare, or collect set gear in the field"] = "✔ Du trägst deine beste Ausrüstung. Tippe auf einen Platz zum Vergleichen oder sammle Set-Ausrüstung im Feld",
-		["Equip it"] = "Ausrüsten",
 		["◀ Back to bag"] = "◀ Zurück zur Tasche",
 		["⚗ Fuse spare gear into a higher rarity"] = "⚗ Übrige Ausrüstung zu höherer Seltenheit verschmelzen",
 		["● ready"] = "● bereit",
@@ -1070,6 +1069,7 @@ return {
 		["wear 2 set pieces"] = "2 Set-Teile tragen",
 		["Auto-equip"] = "Auto-Ausrüsten",
 		["Insect... You dare raise a weapon against me?"] = "Insekt… Du wagst es, eine Waffe gegen mich zu erheben?",
+		["✔ Currently worn"] = "✔ Ausgerüstet",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Tägliche Missionen\n{number1} Dungeons abschließen ✅ Tippen, um zu beanspruchen!\nErfolgreich {number2}-mal aufwerten ✅ Tippen, um zu beanspruchen!\nGib {number3} Statistikpunkte aus (T-Taste / Statistik-Button) ✅ Tippe, um sie zu erhalten!\nÖffne das Haustierfenster (P-Taste / Wachstum > Haustier) ✅ Tippe, um es zu beanspruchen!" },
@@ -1151,6 +1151,5 @@ return {
 		{ "🏆 Colossus defeated! Everyone worked together ({number1} player(s) rewarded)", "🏆 Koloss besiegt! Alle haben zusammengearbeitet ({number1} Spieler belohnt)" },
 		{ "on crit, {number1} missiles into the enemy you hit (50% of your attack each)", "Bei Krit: {number1} Raketen auf den getroffenen Gegner (je 50% deines Angriffs)" },
 		{ "Gear found {number1} / {number2}  ·  Higher-rarity gear you have held shows its name", "Gefundene Ausrüstung {number1} / {number2}  ·  Seltenere Ausrüstung, die du besessen hast, zeigt ihren Namen" },
-		{ "🔑 You got {number1} key(s)! (Lord drop) — Use them at the town Dungeon Gate", "🔑 Du hast {number1} Schlüssel erhalten! (Lord-Drop) – benutze sie am Dungeon-Tor in der Stadt" },
 	},
 }

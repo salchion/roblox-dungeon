@@ -1673,6 +1673,7 @@ local function doomWaveInner(player, zone, center, real)
 			Effects.Burst(r.Position + Vector3.new(0, 10, 0), rgb(255, 170, 110), 80)
 			shake(1)
 			Remotes.Tutorial:FireClient(player, "Cinema", "Blast")
+			Remotes.Tutorial:FireClient(player, "Cinema", "Fall") -- (군주 장면 전용: 떨어지는 동안 어둡게)
 			-- 장풍에 맞아 멀리 날아간다: 군주 반대쪽으로 포물선을 그리며 빙글빙글 튕겨 나가고, 날아가는 중간에 암전 (그 뒤 마을 시작 위치로 돌아간다)
 			do
 				local flyRoot = getAliveParts(player)

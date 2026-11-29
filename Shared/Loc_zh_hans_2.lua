@@ -723,7 +723,6 @@ return {
 		["🔒 Defeat the lord"] = "🔒 击败领主",
 		["Gold max · gear adds +3"] = "金币已满 · 装备可+3",
 		["✔ You're wearing your best gear. Tap a slot to compare, or collect set gear in the field"] = "✔ 你已穿着最好的装备。点栏位可比较，套装可在野外收集",
-		["Equip it"] = "装备",
 		["◀ Back to bag"] = "◀ 返回背包",
 		["⚗ Fuse spare gear into a higher rarity"] = "⚗ 合成多余装备提升稀有度",
 		["● ready"] = "● 可合成",
@@ -1004,6 +1003,7 @@ return {
 		["wear 2 set pieces"] = "穿戴2件套装",
 		["Auto-equip"] = "自动装备",
 		["Insect... You dare raise a weapon against me?"] = "虫子……竟敢对我举起武器？",
+		["✔ Currently worn"] = "✔ 已穿戴",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 每日任务\n通关{number1}个地下城 ✅ 点击领取！\n成功升级{number2}次 ✅ 点击领取！\n花费{number3}属性点（T键/属性按钮）✅点击领取！\n打开宠物窗口（按P键/成长>宠物）✅点击领取！" },
