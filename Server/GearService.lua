@@ -989,10 +989,11 @@ function Gear.Roll(player, forced)
 
 	local slot = G.Slots[math.random(#G.Slots)]
 	local item = Inventory.NewItem(slot.Key, rarity, 0, nil, Config.Uniques.GachaChance or 0.3) -- 뽑기에서 나온 신화에도 30% 확률로 유니크
-	-- 뽑기만의 장점: 고른 구역 세트 조각으로 나온다 (필드에서는 그 구역에서 운으로만 나온다). 튜토리얼 뽑기는 제외
+	-- 뽑기만의 장점: 고른 구역 세트 조각으로 나온다 (필드에서는 그 구역에서 운으로만 나온다). 튜토리얼 뽑기는 고르기만 없이 1 ~ 클리어 구역 세트
 	local reached = math.clamp(math.floor(player:GetAttribute("MaxZone") or 1), 1, Config.Field.ZoneCount)
+	-- (11-29 종태 님) 튜토리얼 10뽑도 세트 조각으로: 예전엔 세트를 빼서 "첫 10뽑만 세트가 안 나오고 다음 10뽑은 전부 세트" 로 보였다. 등급 보정(영웅 1개 확정 · 전설 이상 없음)은 그대로
 	local setZone = not mode and (player:GetAttribute("GachaSet") or 0) or 0
-	if not mode and setZone < 1 then setZone = math.random(math.clamp(math.floor(player:GetAttribute("ClearedZone") or 0), 1, reached)) end -- 고르지 않으면 1 ~ 클리어한 가장 깊은 구역 중 하나의 세트 (필드 / 던전과 같은 규칙. 고르기 기능은 그대로)
+	if setZone < 1 then setZone = math.random(math.clamp(math.floor(player:GetAttribute("ClearedZone") or 0), 1, reached)) end -- 고르지 않으면 1 ~ 클리어한 가장 깊은 구역 중 하나의 세트 (필드 / 던전과 같은 규칙. 고르기 기능은 그대로)
 	if setZone >= 1 and setZone <= reached and Config.Sets.ZoneKeys[setZone] then
 		item.Set = Config.Sets.ZoneKeys[setZone]
 	end
