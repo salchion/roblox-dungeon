@@ -2224,8 +2224,8 @@ function Config.PowerFor(player, over)
 	local gearDamage = a("GearDamage")
 	return Config.GetPower(
 		player:GetAttribute("WeaponLevel") or 0,
-		player:GetAttribute("CritPoints") or 0,
-		player:GetAttribute("SpeedPoints") or 0,
+		0, -- (11-29 종태 님 로그) CritPoints / SpeedPoints 는 던전 특성(약점 저격 / 속사)이 던전 안에서만 올리는 값이다:
+		0, --   전투력에 넣으면 던전에서 나올 때 "5,978 → 3,724" 처럼 깎여 보였다. 기본 전투력에서 뺀다
 		a("GearHealth") + (player:GetAttribute("TrainHealth") or 0),
 		a("GearCrit") + (player:GetAttribute("TrainCrit") or 0),
 		"Neutral", -- 기본 전투력: 무기 종류와 상관없이 (종류를 바꿔도 전투력이 흔들리지 않는다)

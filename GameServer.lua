@@ -284,7 +284,7 @@ end
 --   InventoryService / AugService 가 큰 동작 직전에 player:SetAttribute("PowerCause", "장비 교체") 처럼 이름을 붙이면 그 이름을 쓴다.
 local POWER_CAUSES = {
 	Level = "레벨", WeaponLevel = "무기 강화", WeaponType = "무기 형",
-	CritPoints = "레벨 스탯", SpeedPoints = "레벨 스탯",
+	CritPoints = "던전 특성", SpeedPoints = "던전 특성", -- (전투력에는 안 들어간다: 로그용 이름만)
 	GearHealth = "장비", GearCrit = "장비", GearDamage = "장비",
 	TrainHealth = "훈련", TrainCrit = "훈련", TrainDamage = "훈련",
 	PetDamage = "펫", AugAtkLv = "세트 효과", AugDefLv = "세트 효과",
