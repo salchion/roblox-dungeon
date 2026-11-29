@@ -2004,13 +2004,16 @@ local shake = 0
 local crosshairKick = 0
 
 local AimShare = require(script.Parent:WaitForChild("AimShare"))
-local AIM_FACE_HOLD = 0.45 -- 마지막 사격 뒤 이만큼은 조준 방향을 본다
-local aimFacing = { Until = 0, Dir = nil, Humanoid = nil }
+local AIM_FACE_HOLD = 0.45 -- 서 있을 때: 마지막 사격 뒤 이만큼은 조준 방향을 본다
+local AIM_FACE_MOVING = 0.15 -- 움직일 때: 쏘는 순간만 적 쪽으로 돌았다가 곧바로 달리는 방향으로 (롤 카이팅: 쏘고 → 돌아서 뛰고 → 다시 돌아 쏘기. 뒷걸음질이 아니다)
+local aimFacing = { Until = 0, Shot = 0, Dir = nil, Humanoid = nil }
 RunService.Heartbeat:Connect(function()
 	if not aimFacing.Humanoid then return end
 	local humanoid = aimFacing.Humanoid
 	local root = humanoid.Parent and humanoid.Parent:FindFirstChild("HumanoidRootPart")
-	if os.clock() > aimFacing.Until or not root or humanoid.Health <= 0 then -- 쏘기를 멈췄다: 다시 이동 방향으로
+	local moving = humanoid.MoveDirection.Magnitude > 0.05
+	local hold = moving and AIM_FACE_MOVING or AIM_FACE_HOLD
+	if os.clock() > aimFacing.Shot + hold or not root or humanoid.Health <= 0 then -- 쏘기를 멈췄거나(서 있음) 쏜 순간이 지났다(이동 중): 다시 이동 방향으로
 		if humanoid.Parent then humanoid.AutoRotate = true end
 		aimFacing.Humanoid = nil
 		return
@@ -2024,8 +2027,8 @@ local function fireAt(worldPoint, manual)
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root then return end
 
-	-- (11-30 종태 님) 쏠 때는 움직이는 중에도 몸이 조준점 쪽을 본다 = 카이팅 (뒤로 걸으며 쏘기). 쏘는 동안만 AutoRotate 를 끄고,
-	--   마지막 사격 AIM_FACE_HOLD 초 뒤에 이동 방향으로 돌아간다 (예전: 서 있을 때만 돌려서 이동 사격이 어색했다. 그 전의 떨림은 AutoRotate 가 매 프레임 되돌려서였다)
+	-- (11-30 종태 님) 롤 카이팅: 쏘는 순간 몸이 조준점 쪽으로 돌고(AutoRotate 잠깐 끔), 움직이는 중이면 AIM_FACE_MOVING 뒤 달리는 방향으로 다시 돈다.
+	--   서 있으면 AIM_FACE_HOLD 동안 조준 방향 유지 (예전: 서 있을 때만 돌려서 이동 사격이 어색했다. 그 전의 떨림은 AutoRotate 가 매 프레임 되돌려서였다)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not sliding then
 		local flat = Vector3.new(worldPoint.X - root.Position.X, 0, worldPoint.Z - root.Position.Z)
@@ -2034,7 +2037,7 @@ local function fireAt(worldPoint, manual)
 				humanoid.AutoRotate = false
 				aimFacing.Humanoid = humanoid
 			end
-			aimFacing.Until = os.clock() + AIM_FACE_HOLD
+			aimFacing.Shot = os.clock()
 			aimFacing.Dir = flat.Unit
 			root.CFrame = CFrame.lookAt(root.Position, root.Position + flat)
 		end
