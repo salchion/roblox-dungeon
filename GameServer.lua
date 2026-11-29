@@ -523,7 +523,7 @@ local function setupPlayer(player)
 			local boonNoticed = false
 			player:GetAttributeChangedSignal("Zone"):Connect(function() -- 초보자 가호 안내 (필드에 처음 나갔을 때 한 번)
 				if boonNoticed or player:GetAttribute("Zone") ~= "Field" or player:GetAttribute("InDoomArena") then return end
-				if Config.NewbieStrength(player) > 0 then
+				if Config.NewbieStrength(player) > 0 and (Config.Newbie.Damage > 0 or Config.Newbie.Defense > 0) then -- (가호를 꺼 두면 안내도 안 띄운다)
 					boonNoticed = true
 					local N = Config.Newbie
 					Remotes.Notify:FireClient(player, string.format("🌱 Beginner's Boon: +%d%% damage and -%d%% damage taken until you clear Zone %d (it fades by Lv %d)", N.Damage * 100, N.Defense * 100, N.EndZone, N.EndLevel))

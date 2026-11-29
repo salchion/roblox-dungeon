@@ -1469,7 +1469,7 @@ end
 
 -- 초보자 가호: 튜토리얼을 마치고 필드에 나갔을 때 캐릭터가 약하게 느껴지지 않게, 초반(2구역 군주를 잡기 전 / 레벨 20 전)에만 공격력은 올리고 받는 피해는 줄여 준다.
 --   레벨 9 까지는 100%, 레벨 20 에 가까울수록 서서히 0 이 된다. 튜토리얼 첫 군주전에도 적용(그 전투의 따로 보정 위에 더해진다), 첫 던전은 제외.
-Config.Newbie = { EndZone = 2, FullLevel = 9, EndLevel = 20, Damage = 0.6, Defense = 0.25 }
+Config.Newbie = { EndZone = 2, FullLevel = 9, EndLevel = 20, Damage = 0, Defense = 0 } -- (11-30 종태 님: 초보자 가호 끔. +60% 피해 때문에 1구역 군주가 너무 빨리 죽어 박진감이 없었다. 되살리려면 0.6 / 0.25)
 function Config.NewbieStrength(player)
 	local N = Config.Newbie
 	if (player:GetAttribute("ClearedZone") or 0) >= N.EndZone then return 0 end

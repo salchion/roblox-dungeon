@@ -3221,7 +3221,7 @@ local function surviveLoop(run)
 	run.PhaseEnd = nil
 
 	local waves = math.max(1, run.Type.Waves or 5)
-	local duration = run.Tutorial and 30 or D.GetSurviveSeconds(waves)
+	local duration = run.Tutorial and 35 or D.GetSurviveSeconds(waves) -- (11-30: 첫 던전 박진감 · 30 -> 35초)
 	local startedAt = os.clock()
 	run.SurviveEnd = startedAt + duration
 	run.Phase = "Wave"
@@ -3266,7 +3266,7 @@ local function surviveLoop(run)
 		end
 
 		-- 튜토리얼 던전: 몬스터가 빨리 죽어 화면이 비면 템포가 떨어진다. 남은 몬스터가 적으면 정해진 간격을 기다리지 않고 바로 몇 마리 더 채운다
-		if run.Tutorial and run.MonsterCount < 8 and now - (run.LastTopUp or 0) >= 0.7 then
+		if run.Tutorial and run.MonsterCount < 14 and now - (run.LastTopUp or 0) >= 0.7 then
 			run.LastTopUp = now
 			run.SpawnPoints = nearSpawnPoints(run, 22, 75) or run.AllSpawns
 			local topUpLevel = math.max(1, D.GetWaveMonsterLevel(run.Wave) + run.LevelBonus)
@@ -3281,12 +3281,12 @@ local function surviveLoop(run)
 				run.SpawnPoints = nearSpawnPoints(run, 22, 75) or run.AllSpawns
 				local level = math.max(1, D.GetWaveMonsterLevel(run.Wave) + run.LevelBonus)
 				local theme = run.Type.Theme or { Spawn = 1, Burst = 1 }
-				local burst = math.floor(((now - startedAt < 1) and 7 or math.random(3, 4)) * theme.Burst * (run.Tutorial and 0.8 or Config.Horde.Count) + 0.5) -- 시작하자마자 우르르 (던전 성격에 따라 많거나 적다)
+				local burst = math.floor(((now - startedAt < 1) and 7 or math.random(3, 4)) * theme.Burst * (run.Tutorial and 1.5 or Config.Horde.Count) + 0.5) -- 시작하자마자 우르르 (던전 성격에 따라 많거나 적다)
 				for _ = 1, burst do
 					spawnMonster(run, level)
 				end
 			end
-			nextSpawn = now + (2.0 - 0.7 * progress) * (run.Tutorial and 1.1 or Config.Horde.DungeonInterval) / ((run.PenCount or 1) * ((run.Type.Theme and run.Type.Theme.Spawn) or 1))
+			nextSpawn = now + (2.0 - 0.7 * progress) * (run.Tutorial and 0.75 or Config.Horde.DungeonInterval) / ((run.PenCount or 1) * ((run.Type.Theme and run.Type.Theme.Spawn) or 1))
 		end
 
 		if now >= nextBonus then
@@ -3324,7 +3324,7 @@ local function surviveLoop(run)
 	-- 보스: 플레이어 가까이에서 등장
 	run.SurviveEnd = nil
 	run.NextBonusAt, run.MonsterLimit, run.OverrunSince, run.OverrunLeft = nil, nil, nil, nil
-	run.BossHealthScale = (D.BossHealthBase + D.BossHealthPerBonus * bonusCount) * (run.PenHealth or 1) * (run.Tutorial and 0.5 or 1) -- 튜토리얼 던전 보스는 체력 절반
+	run.BossHealthScale = (D.BossHealthBase + D.BossHealthPerBonus * bonusCount) * (run.PenHealth or 1) * (run.Tutorial and 0.9 or 1) -- 튜토리얼 던전 보스 체력 (11-30: 0.5 -> 0.9, 보스전이 16초 만에 끝나 싱거웠다. 받는 피해는 그대로 절반이라 위험은 낮다)
 	run.Phase = "Boss"
 	run.StageText = nil
 	local spots = nearSpawnPoints(run, 35, 90)
