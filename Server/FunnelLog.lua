@@ -24,13 +24,30 @@ local function safe(fn, ...)
 	if not ok and STUDIO then warn("[FUNNEL] " .. tostring(err)) end
 end
 
+-- 🕒 첫 30분 타임라인 (Studio 출력 창에도): "[첫 10분] 이름 · 1:23 · 무엇 · Lv / 골드 / 티켓 / 전투력 / 장소"
+--   새 캐릭터로 10분 해 보고 출력 창을 통째로 복사하면, 단계마다 몇 초 걸렸는지 / 어디서 오래 멈췄는지 분석할 수 있다
+local function stamp(player, text)
+	if not STUDIO then return end -- (Studio 테스트용: 라이브 서버 로그는 기존 [FUNNEL] 줄만)
+	local session = sessions[player]
+	if not session then return end
+	local t = os.clock() - session.Start
+	if t > 1800 then return end
+	local gap = t - (session.LastStamp or 0)
+	session.LastStamp = t
+	print(string.format("[첫 10분] %s · %d:%02d (+%ds) · %s · Lv %d · 💰 %d · 🎫 %d · ⚡ %d · %s", player.Name, math.floor(t / 60), math.floor(t % 60), math.floor(gap + 0.5), text,
+		player:GetAttribute("Level") or 0, player:GetAttribute("Gold") or 0, player:GetAttribute("Tickets") or 0, player:GetAttribute("Power") or 0, tostring(player:GetAttribute("Zone") or "?")))
+end
+FunnelLog.Stamp = stamp
+
 local function custom(player, name, value)
+	stamp(player, name .. (value and value ~= 1 and (" = " .. tostring(value)) or ""))
 	if not STUDIO then print(string.format("[FUNNEL] %s · %s = %s", player.Name, name, tostring(value or 1))) end
 	safe(function() AnalyticsService:LogCustomEvent(player, name, value or 1) end)
 end
 
 -- 튜토리얼: step 1 = 새로 시작, step k+1 = k번째 미션 완료
 function FunnelLog.Onboarding(player, step, name)
+	stamp(player, step == 1 and "튜토리얼 시작" or string.format("✅ 튜토리얼 미션 %d 완료 (%s)", step - 1, tostring(name)))
 	if not STUDIO then print(string.format("[FUNNEL] %s · onboarding %d %s", player.Name, step, name)) end
 	safe(function() AnalyticsService:LogOnboardingFunnelStepEvent(player, step, name) end)
 end
@@ -50,11 +67,24 @@ local function track(player)
 			waited += 0.5
 		end
 		if not player.Parent then return end
+		stamp(player, "데이터 불러옴 (새 캐릭터면 여기서부터 시작)")
+		task.spawn(function() -- 1분마다 한 줄 (첫 15분): 그동안 쌓인 횟수
+			for minute = 1, 15 do
+				task.wait(60)
+				if not player.Parent or sessions[player] ~= session then return end
+				local parts = {}
+				for _, key in ipairs({ "Kills", "FieldDeaths", "Enhances", "Rolls", "DungeonClears", "BossKills" }) do
+					if session.Stats[key] then table.insert(parts, key .. " " .. session.Stats[key]) end
+				end
+				stamp(player, string.format("⏱ %d분 누적: %s", minute, #parts > 0 and table.concat(parts, " · ") or "아직 없음"))
+			end
+		end)
 		local lastLevel = player:GetAttribute("Level") or 1
 		local lastZone = player:GetAttribute("MaxZone") or 0
 		session.Level0 = lastLevel
 		player:GetAttributeChangedSignal("Level"):Connect(function()
 			local level = player:GetAttribute("Level") or 1
+			if level > lastLevel then stamp(player, "레벨 " .. level) end
 			for _, mark in ipairs(LEVEL_MARKS) do
 				if lastLevel < mark and level >= mark then custom(player, "ReachedLevel" .. mark) end
 			end
@@ -63,6 +93,7 @@ local function track(player)
 		player:GetAttributeChangedSignal("MaxZone"):Connect(function()
 			local zone = player:GetAttribute("MaxZone") or 0
 			if zone > lastZone then
+				stamp(player, "처음 도달한 구역 " .. zone)
 				for z = lastZone + 1, zone do
 					if z >= 2 then custom(player, "ReachedZone" .. z) end
 				end
@@ -70,6 +101,7 @@ local function track(player)
 			end
 		end)
 		player:GetAttributeChangedSignal("Zone"):Connect(function()
+			stamp(player, "장소 → " .. tostring(player:GetAttribute("Zone")))
 			if player:GetAttribute("Zone") == "Dungeon" then
 				task.delay(1, function() -- (던전 종류 표시가 정해진 뒤)
 					if player.Parent and player:GetAttribute("Zone") == "Dungeon" then
@@ -85,7 +117,10 @@ function FunnelLog.Start(quest)
 	if quest and quest.Listeners then
 		table.insert(quest.Listeners, function(player, stat, amount)
 			local session = sessions[player]
-			if session then session.Stats[stat] = (session.Stats[stat] or 0) + (amount or 1) end
+			if session then
+				if not session.Stats[stat] then stamp(player, "처음: " .. tostring(stat)) end -- (첫 처치 / 첫 사망 / 첫 강화 / 첫 뽑기 / 첫 던전 클리어 ...)
+				session.Stats[stat] = (session.Stats[stat] or 0) + (amount or 1)
+			end
 		end)
 	end
 	Players.PlayerAdded:Connect(track)

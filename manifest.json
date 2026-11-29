@@ -610,6 +610,13 @@
       "overwrite": true
     },
     {
+      "path": "FirstMinutesClient.lua",
+      "parent": "StarterPlayer/StarterPlayerScripts",
+      "name": "FirstMinutesClient",
+      "class": "LocalScript",
+      "overwrite": true
+    },
+    {
       "path": "LootCardClient.lua",
       "parent": "StarterPlayer/StarterPlayerScripts",
       "name": "LootCardClient",
