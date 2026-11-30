@@ -330,12 +330,20 @@ do
 		if not root or not cam then return end
 		local dir = (payload.Position - root.Position) * Vector3.new(1, 0, 1)
 		if dir.Magnitude < 0.5 then return end
-		local space = cam.CFrame:VectorToObjectSpace(dir.Unit) -- 카메라 앞 = -Z, 화면 위 = +Y
+		-- 카메라의 **수평** 축에 투영해서 판정한다 (11-30 리뷰 수정): 예전에는 카메라 공간 X/Z 를 그대로 비교해서
+		--   카메라를 숙여 내려다볼수록 앞뒤 성분이 작아져 앞/뒤를 좌우로 잘못 판정했다.
+		local flat = dir.Unit
+		local right = cam.CFrame.RightVector * Vector3.new(1, 0, 1)
+		if right.Magnitude < 0.05 then right = Vector3.new(1, 0, 0) end
+		right = right.Unit
+		local forward = cam.CFrame.LookVector * Vector3.new(1, 0, 1)
+		local x = flat:Dot(right)
+		local y = forward.Magnitude > 0.1 and flat:Dot(forward.Unit) or 0 -- (거의 수직으로 내려다보면 앞/뒤 구분이 없어진다 -> 좌/우로만)
 		local side
-		if math.abs(space.X) >= math.abs(space.Z) then
-			side = space.X > 0 and "Right" or "Left"
+		if math.abs(y) >= math.abs(x) then
+			side = y > 0 and "Top" or "Bottom"
 		else
-			side = space.Z < 0 and "Top" or "Bottom"
+			side = x > 0 and "Right" or "Left"
 		end
 		flashColor, flashPulses, flashOnly, flashUntil = Color3.fromRGB(230, 60, 55), 1, side, os.clock() + 0.4
 		flashStart = os.clock()
