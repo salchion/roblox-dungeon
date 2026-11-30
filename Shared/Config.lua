@@ -1648,10 +1648,12 @@ function Config.Sets.DungeonZones(depth, clearedZone)
 end
 -- 도감: 몬스터 / 구역 군주 / 세트 장비 설명 (몬스터 이름은 MonsterTypes.Defs 와 같다)
 Config.Codex = require(game:GetService("ReplicatedStorage"):WaitForChild("ConfigCodex")) -- (표는 Shared/ConfigCodex.lua: Config.lua 크기 한도 200,000자)
--- 도감 완성 보상 (11-30, Pet Sim 99 Index / Fisch Bestiary 참고): 그 구역에 나오는 몬스터를 전부 한 번씩 + 그 구역 군주를 잡으면
---   "그 구역 몬스터에게 주는 피해 +10%" (구역 밖은 0). 벽은 다음 구역이라 이 보너스로는 벽을 넘지 못하고, 이미 깬 구역을 다시 파밍할 때만 빨라진다.
+-- 도감 완성 보상 (11-30, Pet Sim 99 Index / Fisch Bestiary 참고): 그 구역 몬스터를 정해진 마릿수(Config.Codex.ZoneKillsNeeded, 관문 3바퀴) 이상 잡고 +
+--   그 구역 몬스터를 종류별로 한 번씩 만나고 + 그 구역 군주를 잡으면 "그 구역 몬스터에게 주는 피해 +5%" (구역 밖은 0).
+--   벽은 다음 구역이라 이 보너스로는 벽을 넘지 못하고, 이미 깬 구역을 다시 파밍할 때만 빨라진다.
 --   재화(티켓 / 열쇠)로 주지 않는다: 그쪽이 전투력 상승 경로라 벽 우회가 더 크다 (11-30 클로드 합의).
-Config.Codex.ZoneBonus = 0.10
+--   수위: 11-30 종태 님 "약간 보너스 개념 정도만 나와야" -> 0.10 -> 0.05 (클로드: 3%는 무기 x4.9 x 레벨 x1.57 x 장비 x1.41 에 묻혀 체감이 안 된다).
+Config.Codex.ZoneBonus = 0.05
 
 Config.Sets.ZoneKeys = {}
 do

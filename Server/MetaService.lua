@@ -368,6 +368,16 @@ end
 
 -- 도감: 몬스터 처치 수 / 구역별 몬스터 처치 수 / 구역 군주 처치 수 / 세트 장비 획득 수 (키는 문자열: "Slime", "3:Turret", "1", "Zone3")
 --   zone 을 주면 구역별 칸(ZoneKills)도 같이 올린다 (11-30: 같은 Slime 도 1구역과 4구역을 따로 센다 — 구역 도감 완성 조건)
+local function zoneKillTotal(state, zone)
+	local pool = Config.Field.ZonePools and Config.Field.ZonePools[zone]
+	if not pool then return 0 end
+	local total = 0
+	for key in pairs(pool) do
+		total += state.Codex.ZoneKills[zone .. ":" .. key] or 0
+	end
+	return total
+end
+
 local function zoneCodexDone(state, zone)
 	local pool = Config.Field.ZonePools and Config.Field.ZonePools[zone]
 	if not pool then return false end
@@ -376,7 +386,10 @@ local function zoneCodexDone(state, zone)
 		any = true
 		if (state.Codex.ZoneKills[zone .. ":" .. key] or 0) <= 0 then return false end
 	end
-	return any and (state.Codex.Boss[tostring(zone)] or 0) > 0
+	if not any or (state.Codex.Boss[tostring(zone)] or 0) <= 0 then return false end
+	-- 11-30 종태 님: "한 마리씩 잡아서 도감 오픈하는 게 조건이면 너무 쉬워" -> 그 구역에서 정해진 마릿수(관문 3바퀴)를 잡아야 완성
+	local need = Config.Codex.ZoneKillsNeeded and Config.Codex.ZoneKillsNeeded[zone] or 1
+	return zoneKillTotal(state, zone) >= need
 end
 
 function Meta.CodexKill(player, typeKey, bossZone, zone)

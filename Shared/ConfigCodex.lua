@@ -18,4 +18,9 @@ return {
 		Totem = { Name = "Curse Totem", Icon = "🗿", Desc = "Fires ring shots in all directions from a fixed spot." },
 	},
 	Bosses = { "Vine Giant", "Ancient Stag Spirit", "One-Eyed Rock Giant", "Giant Scorpion", "Ice Crystal Lord", "Lava Demon", "Dark Reaper", "Eye of the Abyss" },
+	-- 구역 도감 완성 기준 (11-30 종태 님: "한 마리씩 잡아서 도감 오픈하는 게 조건이면 너무 쉬워" + 클로드 합의):
+	--   [n] = 그 구역에서 잡아야 하는 몬스터 총 마릿수 (그 구역 몬스터 종류별로 1마리씩 만난 것 + 그 구역 군주 1마리는 그대로 조건).
+	--   종류별로 따로 요구하지 않는 이유: 종류별 같은 수를 요구하면 가장 드문 종류가 완성 시간을 정해서 노가다가 된다 (8구역 Spitter 6% = 30마리에 약 500마리 사냥).
+	--   값 = 관문 처치 수(Field.Gate.KillsNeeded 40/55/70/85/100/120/140) x 3바퀴. 8구역은 관문이 없어 7구역 + 60.
+	ZoneKillsNeeded = { 120, 165, 210, 255, 300, 360, 420, 480 },
 }

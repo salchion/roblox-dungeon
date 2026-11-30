@@ -47,7 +47,7 @@ local list = create("ScrollingFrame", {
 }, panel)
 create("UIListLayout", { Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 
-local data = { Kills = {}, Boss = {}, Sets = {}, Items = {} }
+local data = { Kills = {}, Boss = {}, Sets = {}, Items = {}, ZoneKills = {} }
 local tab = "Guide"
 local tabButtons = {}
 local order = 0
@@ -181,6 +181,16 @@ local function rebuild()
 			makeLabel({ Size = UDim2.new(1, -12, 1, 0), Position = UDim2.new(0, 10, 0, 0), Text = string.format("Zone %d · %s", zone, F.ZoneNames[zone]), TextSize = 12, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Left }, head)
 			if done then
 				makeLabel({ Size = UDim2.new(0, 190, 1, 0), Position = UDim2.new(1, -196, 0, 0), Text = string.format("📖 complete · dmg +%d%%", math.floor((Config.Codex.ZoneBonus or 0) * 100 + 0.5)), TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(120, 255, 140), TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd }, head)
+			else
+				-- 11-30: 완성 조건 = 그 구역 몬스터 총 N마리(관문 3바퀴) + 종류별 1마리씩 + 군주. 숫자만 보여서 번역 키를 늘리지 않는다
+				local need = Config.Codex.ZoneKillsNeeded and Config.Codex.ZoneKillsNeeded[zone] or 0
+				if need > 0 then
+					local got = 0
+					for key in pairs(F.ZonePools[zone] or {}) do got += (data.ZoneKills and data.ZoneKills[zone .. ":" .. key]) or 0 end
+					local locked = zone > (player:GetAttribute("MaxZone") or 1)
+					makeLabel({ Size = UDim2.new(0, 190, 1, 0), Position = UDim2.new(1, -196, 0, 0), Text = string.format("📖 %d/%d", math.min(got, need), need), TextSize = 10, Font = Enum.Font.GothamBold,
+						TextColor3 = locked and Color3.fromRGB(150, 150, 170) or Color3.fromRGB(255, 225, 120), TextXAlignment = Enum.TextXAlignment.Right }, head)
+				end
 			end
 			local keys = {}
 			for key in pairs(F.ZonePools[zone] or {}) do table.insert(keys, key) end
@@ -325,7 +335,7 @@ openButton.Activated:Connect(function() toggle() end)
 
 Remotes.Meta.OnClientEvent:Connect(function(action, payload)
 	if action == "Codex" and typeof(payload) == "table" then
-		data = { Kills = payload.Kills or {}, Boss = payload.Boss or {}, Sets = payload.Sets or {}, Items = payload.Items or {} }
+		data = { Kills = payload.Kills or {}, Boss = payload.Boss or {}, Sets = payload.Sets or {}, Items = payload.Items or {}, ZoneKills = payload.ZoneKills or {} }
 		if panel.Visible then rebuild() end
 	end
 end)
