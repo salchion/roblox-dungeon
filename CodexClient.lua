@@ -185,11 +185,21 @@ local function rebuild()
 				-- 11-30: 완성 조건 = 그 구역 몬스터 총 N마리(관문 3바퀴) + 종류별 1마리씩 + 군주. 숫자만 보여서 번역 키를 늘리지 않는다
 				local need = Config.Codex.ZoneKillsNeeded and Config.Codex.ZoneKillsNeeded[zone] or 0
 				if need > 0 then
-					local got = 0
-					for key in pairs(F.ZonePools[zone] or {}) do got += (data.ZoneKills and data.ZoneKills[zone .. ":" .. key]) or 0 end
+					local got, missingType = 0, false
+					for key in pairs(F.ZonePools[zone] or {}) do
+						local zk = (data.ZoneKills and data.ZoneKills[zone .. ":" .. key]) or 0
+						got += zk
+						if zk <= 0 then missingType = true end
+					end
+					local missingLord = (data.Boss[tostring(zone)] or 0) <= 0
+					local tail = "" -- 숫자가 다 찾는데도 미완성인 이유 표시 (❔ = 아직 못 만난 종류 / 👑? = 군주 미처치). 기호만 쓰냐 번역 키는 0개
+					if got >= need then
+						if missingType then tail ..= " ❔" end
+						if missingLord then tail ..= " 👑?" end
+					end
 					local locked = zone > (player:GetAttribute("MaxZone") or 1)
-					makeLabel({ Size = UDim2.new(0, 190, 1, 0), Position = UDim2.new(1, -196, 0, 0), Text = string.format("📖 %d/%d", math.min(got, need), need), TextSize = 10, Font = Enum.Font.GothamBold,
-						TextColor3 = locked and Color3.fromRGB(150, 150, 170) or Color3.fromRGB(255, 225, 120), TextXAlignment = Enum.TextXAlignment.Right }, head)
+					makeLabel({ Size = UDim2.new(0, 190, 1, 0), Position = UDim2.new(1, -196, 0, 0), Text = string.format("📖 %d/%d%s", math.min(got, need), need, tail), TextSize = 10, Font = Enum.Font.GothamBold,
+						TextColor3 = locked and Color3.fromRGB(150, 150, 170) or ((got >= need) and Color3.fromRGB(255, 200, 120) or Color3.fromRGB(255, 225, 120)), TextXAlignment = Enum.TextXAlignment.Right }, head)
 				end
 			end
 			local keys = {}
