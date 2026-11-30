@@ -51,15 +51,18 @@ function FieldWorld.Build(env)
 	local function cliffDecor(cf, side, zone, index, width, height, depth, baseColor)
 		local deco = Random.new(1000 * zone + index * 7 + (side > 0 and 1 or 0))
 
-		-- (a) 윗면 쐐기 1개: 절벽 상단의 일직선을 깬다 (폭의 50~80%, 높이의 8~18%, 50% 확률로 경사 방향을 뒤집는다)
+		-- (a) 윗면 쐐기 1개: 절벽 상단의 일직선을 깬다.
+		--   WedgePart 는 경사가 로컬 Z축으로 나고(위 모서리가 +Z, 경사는 -Z 쪽으로 내려간다). 그대로 두면 필드에서 볼 때
+		--   윗선이 여전히 수평이라 "사각형"이 남는다. 90도 돌려 경사가 절벽을 따라가는 방향(블록 로컬 X)으로 나게 하고,
+		--   축이 바뀐 만큼 크기를 맞바꿔(폭<->깊이) 발자국은 그대로 둔다. 50% 확률로 경사 방향을 뒤집는다.
 		local capW = width * deco:NextNumber(0.5, 0.8)
 		local capH = math.max(4, height * deco:NextNumber(0.08, 0.18))
 		local capD = depth * 0.9
 		local capX = deco:NextNumber(-0.3, 0.3) * width
-		local capFlip = deco:NextNumber() < 0.5 and 180 or 0
+		local capYaw = deco:NextNumber() < 0.5 and 90 or -90
 		decorPart("WedgePart", {
-			Name = "CliffCap", Size = Vector3.new(capW, capH, capD),
-			CFrame = cf * CFrame.new(capX, height / 2 + capH / 2, 0) * CFrame.Angles(0, math.rad(capFlip), 0),
+			Name = "CliffTop", Size = Vector3.new(capD, capH, capW),
+			CFrame = cf * CFrame.new(capX, height / 2 + capH / 2, 0) * CFrame.Angles(0, math.rad(capYaw), 0),
 			Color = baseColor:Lerp(Color3.fromRGB(235, 230, 220), 0.12), Material = Enum.Material.Slate,
 		})
 
