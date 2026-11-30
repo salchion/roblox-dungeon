@@ -35,7 +35,7 @@ function Kit.makePanel(props, parent)
 		base[key] = value
 	end
 	local frame = Kit.create("Frame", base, parent)
-	Kit.rounded(frame, (not props.BackgroundColor3 or (props.Size and props.Size.Y.Offset >= 100)) and 12 or 8)
+	Kit.rounded(frame, (not props.BackgroundColor3 or (props.Size and props.Size.Y.Offset >= 100)) and Theme.RADIUS_WINDOW or Theme.RADIUS_CHIP)
 	if not props.BackgroundColor3 then
 		Theme.panelLook(frame) -- (모든 큰 창 공통: 보라 그라데이션 + 굵은 외곽선)
 	end
@@ -60,7 +60,7 @@ function Kit.makeButton(props, parent, onClick)
 		base[key] = value
 	end
 	local button = Kit.create("TextButton", base, parent)
-	Kit.rounded(button, 10)
+	Kit.rounded(button, Theme.RADIUS_BUTTON)
 	Theme.glossy(button)
 	if base.TextSize < MIN_TEXT then button.TextSize = MIN_TEXT end
 	Kit.hover(button)

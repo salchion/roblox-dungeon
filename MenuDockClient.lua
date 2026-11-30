@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
+local Theme = require(ReplicatedStorage:WaitForChild("UiTheme")) -- (11-30) 메뉴 버튼 색 / 모서리 / 테두리는 공통 팔레트를 따른다
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -18,7 +19,7 @@ local SIZE, GAP = 58, 5 -- (미션 카드 / 던전 상태창과 겹치지 않게
 local PHONE_PC = Config.PhonePcStyle == true and game:GetService("UserInputService").TouchEnabled and not game:GetService("UserInputService").MouseEnabled -- 폰: 메뉴 버튼 줄은 ☰ 하나로 접어 둔다
 local TOP_Y = 226 -- HUD 카드(60 ~ 210, 전투력 / 경험치 줄을 아래로 옮겨 줄였다) 바로 아래
 
--- 색은 진하지만 채도를 낮춰 눈이 편하게 (위쪽이 조금 밝은 그라데이션)
+-- 색은 공통 팔레트(기본 1색 + 강조 2색)만 쓴다: 화면마다 색이 난립하지 않게 (아래 BUTTONS)
 local function attr(name) return player:GetAttribute(name) end
 local function gold() return attr("Gold") or 0 end
 
@@ -117,19 +118,22 @@ local UNLOCK = {
 
 local closeOtherWindows
 local isUnlocked -- (아래에서 정의)
+-- (11-30) 색: 기본 1색 + 강조 2색만 쓴다 (12개 버튼이 각각 다른 고채도 색이라 AI 프로토타입처럼 보이던 것을 정리).
+--   BASE 기본 (차가운 강철 회색) / FORGE 식은 구리 = 돈을 쓰는 곳 (무기 강화 · 상점) / STEEL 푸른 강철 = 모으고 키우는 정보 (성장 · 세트 · 도감)
+local BASE, FORGE, STEEL = Theme.BASE, Theme.FORGE, Theme.STEEL
 local BUTTONS = {
-	{ Icon = "🎒", Text = "Gear",     Color = Color3.fromRGB(70, 110, 190), Tab = "Character:Gear", Window = "HUD", Dot = dotGear },
-	{ Icon = "🔫", Text = "Weapon",   Color = Color3.fromRGB(190, 95, 70),  Tab = "Character:Weapon", Window = "HUD", LobbySignal = "OpenEnhance", Dot = dotWeapon },
-	{ Icon = "📈", Text = "Growth",   Color = Color3.fromRGB(70, 150, 100), Tab = "Growth", Window = "HUD", Dot = dotGrowth },
-	{ Icon = "✨", Text = "Stats",    Color = Color3.fromRGB(120, 95, 190), Signal = "OpenStats", Window = "LevelStatGui", Dot = dotStats },
-	{ Icon = "📜", Text = "Quests",   Color = Color3.fromRGB(175, 130, 60), Tab = "Quest", Window = "HUD", Dot = dotQuest },
-	{ Icon = "🐾", Text = "Pets",     Color = Color3.fromRGB(150, 90, 170), Signal = "OpenPet", Window = "PetGui", Dot = dotPet },
-	{ Icon = "🌟", Text = "Sets",     Color = Color3.fromRGB(60, 130, 160), Signal = "OpenAug", Window = "AugGui", Dot = dotSets },
-	{ Icon = "📖", Text = "Codex",    Color = Color3.fromRGB(110, 100, 170), Signal = "OpenCodex", Window = "CodexGui" },
-	{ Icon = "🎁", Text = "Shop",     Color = Color3.fromRGB(185, 75, 105), Signal = "OpenShop", Window = "ShopGui" },
-	{ Icon = "🏆", Text = "Ranking",  Color = Color3.fromRGB(170, 150, 60), Tab = "Rank", Window = "HUD" },
-	{ Icon = "🗼", Text = "Tower",    Color = Color3.fromRGB(120, 90, 160), Signal = "OpenTower", Window = "TowerGui" },
-	{ Icon = "⚙", Text = "Settings", Color = Color3.fromRGB(95, 105, 130), Signal = "OpenHelp" },
+	{ Icon = "🎒", Text = "Gear",     Color = BASE,  Tab = "Character:Gear", Window = "HUD", Dot = dotGear },
+	{ Icon = "🔫", Text = "Weapon",   Color = FORGE, Tab = "Character:Weapon", Window = "HUD", LobbySignal = "OpenEnhance", Dot = dotWeapon },
+	{ Icon = "📈", Text = "Growth",   Color = STEEL, Tab = "Growth", Window = "HUD", Dot = dotGrowth },
+	{ Icon = "✨", Text = "Stats",    Color = BASE,  Signal = "OpenStats", Window = "LevelStatGui", Dot = dotStats },
+	{ Icon = "📜", Text = "Quests",   Color = BASE,  Tab = "Quest", Window = "HUD", Dot = dotQuest },
+	{ Icon = "🐾", Text = "Pets",     Color = BASE,  Signal = "OpenPet", Window = "PetGui", Dot = dotPet },
+	{ Icon = "🌟", Text = "Sets",     Color = STEEL, Signal = "OpenAug", Window = "AugGui", Dot = dotSets },
+	{ Icon = "📖", Text = "Codex",    Color = STEEL, Signal = "OpenCodex", Window = "CodexGui" },
+	{ Icon = "🎁", Text = "Shop",     Color = FORGE, Signal = "OpenShop", Window = "ShopGui" },
+	{ Icon = "🏆", Text = "Ranking",  Color = BASE,  Tab = "Rank", Window = "HUD" },
+	{ Icon = "🗼", Text = "Tower",    Color = BASE,  Signal = "OpenTower", Window = "TowerGui" },
+	{ Icon = "⚙", Text = "Settings", Color = BASE,  Signal = "OpenHelp" },
 }
 
 local gui = Instance.new("ScreenGui")
@@ -173,11 +177,11 @@ local function build(index, def)
 	button.AutoButtonColor = false
 	button.Parent = gui
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 14)
+	corner.CornerRadius = UDim.new(0, Theme.RADIUS_BUTTON)
 	corner.Parent = button
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = Color3.fromRGB(20, 22, 36)
-	stroke.Thickness = 3
+	stroke.Color = Theme.INK
+	stroke.Thickness = Theme.STROKE_BUTTON
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Parent = button
 	local gradient = Instance.new("UIGradient")
@@ -196,11 +200,11 @@ local function build(index, def)
 	gloss.Active = false
 	gloss.Parent = button
 	local glossCorner = Instance.new("UICorner")
-	glossCorner.CornerRadius = UDim.new(0, 11)
+	glossCorner.CornerRadius = UDim.new(0, Theme.RADIUS_BUTTON - 3)
 	glossCorner.Parent = gloss
 	local glossFade = Instance.new("UIGradient")
 	glossFade.Rotation = 90
-	glossFade.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 1) })
+	glossFade.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.66), NumberSequenceKeypoint.new(1, 1) })
 	glossFade.Parent = gloss
 	local rim = Instance.new("Frame")
 	rim.Name = "Rim"
@@ -210,12 +214,12 @@ local function build(index, def)
 	rim.Active = false
 	rim.Parent = button
 	local rimCorner = Instance.new("UICorner")
-	rimCorner.CornerRadius = UDim.new(0, 11)
+	rimCorner.CornerRadius = UDim.new(0, Theme.RADIUS_BUTTON - 3)
 	rimCorner.Parent = rim
 	local rimStroke = Instance.new("UIStroke")
 	rimStroke.Color = Color3.new(1, 1, 1)
-	rimStroke.Thickness = 1.5
-	rimStroke.Transparency = 0.55
+	rimStroke.Thickness = 1.2
+	rimStroke.Transparency = 0.62
 	rimStroke.Parent = rim
 	-- 이름표는 리본 띠 위에 (칸보다 조금 넓게 튀어나온 짙은 띠 + 굵은 테두리)
 	local ribbon = Instance.new("Frame")
@@ -228,11 +232,11 @@ local function build(index, def)
 	ribbon.Active = false
 	ribbon.Parent = button
 	local ribbonCorner = Instance.new("UICorner")
-	ribbonCorner.CornerRadius = UDim.new(0, 6)
+	ribbonCorner.CornerRadius = UDim.new(0, 5)
 	ribbonCorner.Parent = ribbon
 	local ribbonStroke = Instance.new("UIStroke")
-	ribbonStroke.Color = Color3.fromRGB(20, 18, 40)
-	ribbonStroke.Thickness = 2.5
+	ribbonStroke.Color = Theme.INK
+	ribbonStroke.Thickness = Theme.STROKE_BUTTON
 	ribbonStroke.Parent = ribbon
 	local ribbonShine = Instance.new("UIGradient")
 	ribbonShine.Rotation = 90
@@ -262,7 +266,7 @@ local function build(index, def)
 	label.TextStrokeTransparency = 1
 	label.Parent = button
 	local labelStroke = Instance.new("UIStroke") -- 글자 테두리: 기본 테두리보다 두껍고 부드럽게 (게임 버튼 글자 느낌)
-	labelStroke.Color = Color3.fromRGB(20, 18, 40)
+	labelStroke.Color = Theme.INK
 	labelStroke.Thickness = 1.6
 	labelStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
 	labelStroke.Parent = label
@@ -335,24 +339,24 @@ end
 local toggle = Instance.new("TextButton")
 toggle.Name = "DockToggle"
 toggle.Size = UDim2.new(0, 84, 0, 34)
-toggle.BackgroundColor3 = Color3.fromRGB(120, 86, 200)
+toggle.BackgroundColor3 = Theme.BASE
 toggle.BorderSizePixel = 0
 toggle.AutoButtonColor = true
 toggle.Text = "📋 Menu"
 toggle.TextSize = 14
 toggle.Font = Enum.Font.GothamBlack
 toggle.TextColor3 = Color3.new(1, 1, 1)
-toggle.TextStrokeColor3 = Color3.fromRGB(20, 22, 36)
+toggle.TextStrokeColor3 = Theme.INK
 toggle.TextStrokeTransparency = 0.2
 toggle.Visible = false
 toggle.Parent = gui
 do
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
+	corner.CornerRadius = UDim.new(0, Theme.RADIUS_BUTTON)
 	corner.Parent = toggle
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = Color3.fromRGB(20, 22, 36)
-	stroke.Thickness = 3
+	stroke.Color = Theme.INK
+	stroke.Thickness = Theme.STROKE_BUTTON
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Parent = toggle
 	local gradient = Instance.new("UIGradient")

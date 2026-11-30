@@ -10,6 +10,19 @@ Theme.SLOT = Color3.fromRGB(78, 60, 138)      -- 칸(스킬 / 무기 슬롯)
 Theme.SLOT_OFF = Color3.fromRGB(46, 36, 82)   -- 잠긴 칸
 Theme.SLOT_ON = Color3.fromRGB(48, 128, 92)   -- 켜진 칸(자동 공격 등)
 
+-- (11-30) 다크 포지 팔레트 + 모양 토큰
+--   화면마다 다른 고채도 색(메뉴 버튼 12개가 각각 다른 색)을 쓰지 않고, 기본 1색 + 강조 2색만 쓴다.
+--   기본 = 차가운 강철 회색 (대부분의 버튼) / 강조 1 = 식은 구리 (돈을 쓰는 곳: 무기 강화 · 상점) / 강조 2 = 푸른 강철 (모으고 키우는 정보: 성장 · 세트 · 도감)
+--   새 버튼 / 창을 만들 때는 아래 상수를 쓴다 (크기 / 두께가 파일마다 조금씩 다르던 것 정돈)
+Theme.BASE = Color3.fromRGB(64, 71, 84)
+Theme.FORGE = Color3.fromRGB(150, 88, 46)
+Theme.STEEL = Color3.fromRGB(58, 100, 122)
+Theme.RADIUS_WINDOW = 12
+Theme.RADIUS_BUTTON = 10
+Theme.RADIUS_CHIP = 8
+Theme.STROKE_WINDOW = 3
+Theme.STROKE_BUTTON = 2
+
 local function add(className, props, parent)
 	local instance = Instance.new(className)
 	for key, value in pairs(props) do instance[key] = value end

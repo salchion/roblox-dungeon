@@ -130,6 +130,11 @@ end
 ------------------------------------------------------------
 local okTheme, Theme = pcall(function() return require(ReplicatedStorage:WaitForChild("UiTheme", 10)) end)
 local INK = (okTheme and Theme and Theme.INK) or Color3.fromRGB(16, 12, 34)
+-- (11-30) 모서리 / 테두리 두께는 UiTheme 토큰을 따른다 (없으면 예전 값)
+local RADIUS_CHIP = (okTheme and Theme and Theme.RADIUS_CHIP) or 8
+local RADIUS_WINDOW = (okTheme and Theme and Theme.RADIUS_WINDOW) or 12
+local STROKE_BUTTON = (okTheme and Theme and Theme.STROKE_BUTTON) or 2
+local STROKE_WINDOW = (okTheme and Theme and Theme.STROKE_WINDOW) or 3
 local function hasChild(obj, className)
 	return obj:FindFirstChildOfClass(className) ~= nil
 end
@@ -138,7 +143,7 @@ local function styleButton(button)
 	if button.AbsoluteSize.X > 600 or button.AbsoluteSize.Y > 400 then return end
 	if not hasChild(button, "UICorner") then
 		local corner = Instance.new("UICorner")
-		corner.CornerRadius = UDim.new(0, 8)
+		corner.CornerRadius = UDim.new(0, RADIUS_CHIP)
 		corner.Parent = button
 	end
 	if hasChild(button, "UIStroke") or hasChild(button, "UIGradient") then return end
@@ -149,7 +154,7 @@ local function styleButton(button)
 	if okTheme and Theme and Theme.gameFont and button:IsA("TextButton") then Theme.gameFont(button) end
 	if okTheme and Theme and Theme.shine and button.AbsoluteSize.Y >= 26 then Theme.shine(button) end
 	local stroke = Instance.new("UIStroke")
-	stroke.Color, stroke.Thickness, stroke.ApplyStrokeMode = INK, 2, Enum.ApplyStrokeMode.Border
+	stroke.Color, stroke.Thickness, stroke.ApplyStrokeMode = INK, STROKE_BUTTON, Enum.ApplyStrokeMode.Border
 	stroke.Parent = button
 	if button:IsA("TextButton") and button.TextStrokeTransparency >= 1 then
 		button.TextStrokeColor3 = INK
@@ -162,12 +167,12 @@ local function styleWindow(frame)
 	if frame.AbsoluteSize.X > 1600 then return end -- (화면 전체를 덮는 어두운 막은 창이 아니다)
 	if not hasChild(frame, "UICorner") then
 		local corner = Instance.new("UICorner")
-		corner.CornerRadius = UDim.new(0, 14)
+		corner.CornerRadius = UDim.new(0, RADIUS_WINDOW)
 		corner.Parent = frame
 	end
 	if not hasChild(frame, "UIStroke") then
 		local stroke = Instance.new("UIStroke")
-		stroke.Color, stroke.Thickness = INK, 3
+		stroke.Color, stroke.Thickness = INK, STROKE_WINDOW
 		stroke.Parent = frame
 	end
 end
