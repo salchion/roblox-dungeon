@@ -58,7 +58,7 @@ function FieldWorld.Build(env)
 		local capW = width * deco:NextNumber(0.5, 0.8)
 		local capH = math.max(4, height * deco:NextNumber(0.08, 0.18))
 		local capD = depth * 0.9
-		local capX = deco:NextNumber(-0.3, 0.3) * width
+		local capX = deco:NextNumber(-1, 1) * math.max(0, width / 2 - capW / 2) -- (블록 끝을 넘어 허공에 뜨지 않게: 쐐기 끝을 블록 안으로 제한)
 		local capYaw = deco:NextNumber() < 0.5 and 90 or -90
 		decorPart("WedgePart", {
 			Name = "CliffTop", Size = Vector3.new(capD, capH, capW),
