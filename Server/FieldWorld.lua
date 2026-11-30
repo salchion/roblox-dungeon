@@ -32,6 +32,51 @@ function FieldWorld.Build(env)
 		if not ok then warn("[FieldService] 구역 " .. tostring(zone) .. " 장식 오류: " .. tostring(err)) end
 	end
 
+	-- (11-30) 절벽 윗선 깨기 + 지층 색 띠: 절벽 블록에 붙는 장식만 만든다.
+	--   * 절벽을 만든 공유 rng 는 절대 건드리지 않는다 (블록마다 따로 만든 deco 시드만 쓴다): 뒤에 배치되는 바위 / 나무 / 몬스터 자리가 밀리지 않게
+	--   * 전부 Anchored + CanCollide / CanQuery / CanTouch = false, CastShadow = false: 카이팅 동선 / 총알 레이캐스트 / floorAt(바닥 높이) / 떡벽 판정에 영향이 없다
+	local function decorPart(className, props)
+		local part = Instance.new(className)
+		part.Anchored = true
+		part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = false, false, false, false
+		if className == "Part" then -- (TopSurface / BottomSurface 는 Part 에만 있다: WedgePart 에 넣으면 오류)
+			part.TopSurface, part.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+		end
+		for key, value in pairs(props) do part[key] = value end
+		part.Parent = worldFolder
+		return part
+	end
+
+	-- cf = 그 절벽 블록의 CFrame (중심). 위치는 전부 블록 기준 좌표라 블록이 기울어도 같이 기운다
+	local function cliffDecor(cf, side, zone, index, width, height, depth, baseColor)
+		local deco = Random.new(1000 * zone + index * 7 + (side > 0 and 1 or 0))
+
+		-- (a) 윗면 쐐기 1개: 절벽 상단의 일직선을 깬다 (폭의 50~80%, 높이의 8~18%, 50% 확률로 경사 방향을 뒤집는다)
+		local capW = width * deco:NextNumber(0.5, 0.8)
+		local capH = math.max(4, height * deco:NextNumber(0.08, 0.18))
+		local capD = depth * 0.9
+		local capX = deco:NextNumber(-0.3, 0.3) * width
+		local capFlip = deco:NextNumber() < 0.5 and 180 or 0
+		decorPart("WedgePart", {
+			Name = "CliffCap", Size = Vector3.new(capW, capH, capD),
+			CFrame = cf * CFrame.new(capX, height / 2 + capH / 2, 0) * CFrame.Angles(0, math.rad(capFlip), 0),
+			Color = baseColor:Lerp(Color3.fromRGB(235, 230, 220), 0.12), Material = Enum.Material.Slate,
+		})
+
+		-- (b) 지층 색 띠 1개: 필드 쪽 앞면에 얇은 띠를 붙여 돌의 층을 보여준다 (블록 2개당 1개, 높이의 30~45% 지점)
+		if index % 2 == 0 then
+			local bandH = deco:NextNumber(6, 10)
+			local bandY = -height / 2 + height * deco:NextNumber(0.30, 0.45)
+			decorPart("Part", {
+				Name = "CliffStrata", Size = Vector3.new(width * 1.02, bandH, 1.5),
+				CFrame = cf * CFrame.new(0, bandY, -side * (depth / 2 - 0.15)), -- (앞면에서 0.6 튀어나오게: 띠 두께 1.5의 절반만큼 안으로)
+				Color = baseColor:Lerp(Color3.fromRGB(30, 26, 34), 0.25), Material = Enum.Material.Slate,
+			})
+		end
+	end
+
+	local cliffDecorZones = F.CliffDecorZones or {} -- (Config.Field.CliffDecorZones: 구역별로 켜고 끈다. 지금은 1~2구역만)
+
 	local function buildCanyon(rng, totalLength, half)
 		local endX = F.StartX + totalLength
 
@@ -45,18 +90,26 @@ function FieldWorld.Build(env)
 
 			-- 구역 색을 띤 크고 울퉁불퉁한 절벽 덩어리들
 			local x = F.StartX - 10
+			local blockIndex = 0
 			while x < endX + 20 do
 				local zone = zoneOfX(math.clamp(x, F.StartX, endX - 1))
 				local width = rng:NextNumber(34, 52)
 				local height = rng:NextNumber(120, 200)
 				local depth = rng:NextNumber(18, 30)
 				local inner = half + rng:NextNumber(-4, 4)
+				local yaw = rng:NextNumber(-6, 6) -- (예전과 같은 순서 / 같은 개수로 뽑는다: 이 줄을 옮기면 맵이 바뀐다)
+				blockIndex += 1
+				local cliffCF = CFrame.new(x, height / 2 - 2, side * (inner + depth / 2)) * CFrame.Angles(0, math.rad(yaw), 0)
+				local cliffColor = F.ZoneColors[zone]:Lerp(Color3.fromRGB(70, 65, 72), 0.55)
 				makePart({
 					Name = "Cliff", Size = Vector3.new(width, height, depth),
-					CFrame = CFrame.new(x, height / 2 - 2, side * (inner + depth / 2)) * CFrame.Angles(0, math.rad(rng:NextNumber(-6, 6)), 0),
-					Color = F.ZoneColors[zone]:Lerp(Color3.fromRGB(70, 65, 72), 0.55),
+					CFrame = cliffCF,
+					Color = cliffColor,
 					Material = Enum.Material.Slate,
 				}, worldFolder)
+				if cliffDecorZones[zone] then
+					cliffDecor(cliffCF, side, zone, blockIndex, width, height, depth, cliffColor)
+				end
 				x += width * 0.8
 			end
 		end
