@@ -24,6 +24,36 @@ def convert(x):
         return "{%s%d}" % ("text" if t.endswith("s") else "number", counter[0])
     return SPEC.sub(sub, x)
 
+# (12-01 도꾸 님 · 클로드) 기계 번역 문맥 오류 바로잡기: 표(loc_table.csv)가 먼저 정한 번역은 사전으로 덮어쓸 수 없어서, 마지막에 한 번 더 고친다.
+#   뜻이 바뀌는 오역(field=밭, Execute=실행, Auto-Loot=약탈, Idle=유휴/アイドル, Deadeye 깨짐)과 갈린 표기(Rec.)만 넣는다. 언어별 (정규식, 바꿀 말).
+FIX = {
+    "ko": [
+        (r"밭을 준비", "필드를 준비"), (r"밭 준비", "필드 준비"),
+        (r"유휴 상태", "방치"), (r"유휴", "방치"),
+        (r"자동 약탈", "자동 줍기"),  # (게임 안 표기 "Auto-Loot" = 자동 줍기에 맞춘다)
+        (r"· (?:레코드?|Rec\.) ⚡", "· 권장 ⚡"),
+    ],
+    "ja": [
+        (r"畑の入り口", "フィールドの入り口"), (r"畑を準備中", "フィールドを準備中"), (r"畑の準備中", "フィールドの準備中"),
+        (r"東の畑", "東のフィールド"), (r"畑に入る", "フィールドに入る"), (r"畑の端", "フィールドの端"),
+        (r"アイドル状態", "放置"), (r"アイドル", "放置"),
+        (r"自動略奪", "自動回収"),
+        (r"デイアアイ", "デッドアイ"),
+        (r"· (?:レコメンド|レコード|Rec\.) ⚡", "· 推奨 ⚡"),
+    ],
+}
+# 원문 하나만 콕 집어 고치는 것 (언어별 전체 번역문)
+OVERRIDE = {
+    "Zone {number1} · Execute  ": {"ko": "구역 {number1} · 처형", "ja": "ゾーン {number1} · 処刑"},
+}
+
+def fix(lang, src, tr):
+    if src in OVERRIDE and lang in OVERRIDE[src]:
+        return OVERRIDE[src][lang]
+    for pattern, repl in FIX.get(lang, []):
+        tr = re.sub(pattern, repl, tr)
+    return tr
+
 LANG_COL = {"ja": 1, "de": 2, "fr": 3, "es": 4, "pt": 5, "zh-hans": 6, "ko": 7}
 
 def tr_pairs(lang):
@@ -92,6 +122,8 @@ for lang in LANGS:
         seen.add(src)
         (tmpl if re.search(r"\{(?:number|text)\d+\}", src) else exact).append((src, tr))
     # 덜 막연한 패턴이 먼저: {text} 자리가 적고 고정 글자가 긴 것부터 (아무 글자나 받는 패턴이 먼저 잡아채지 않게)
+    exact = [(a, fix(lang, a, b)) for a, b in exact]
+    tmpl = [(a, fix(lang, a, b)) for a, b in tmpl]
     tmpl.sort(key=lambda pair: (len(re.findall(r"\{text\d+\}", pair[0])), -len(re.sub(r"\{(?:number|text)\d+\}", "", pair[0]))))
     base = "Loc_" + lang.replace("-", "_")
     # Studio 스크립트 한도(약 200KB) 때문에 한 파일이 ~110KB 를 넘지 않게 나눈다: Loc_xx, Loc_xx_2, Loc_xx_3 ... (게임이 차례로 찾아 합친다)

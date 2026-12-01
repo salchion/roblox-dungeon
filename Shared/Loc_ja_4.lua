@@ -4,9 +4,6 @@ return {
 	exact = {
 	},
 	templates = {
-		{ "({number1} lvl · ~{text2} G)", "({number1}レベル · 約{text2} G)" },
-		{ "⚠ Zone {number1} · {text2} ⚠", "⚠ ゾーン{number1} · {text2} ⚠" },
-		{ "[Legendary] {text1}", "[レジェンダリー] {text1}" },
 		{ "Need {text1} G more", "あと {text1} G 必要" },
 		{ "Next era → {text1}", "次の時代 → {text1}" },
 		{ "Activate {text1} G", "{text1} G で有効化" },
