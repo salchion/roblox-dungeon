@@ -2461,11 +2461,14 @@ local function prestream(player, position, wait)
 	while wait and not done and os.clock() - started < wait do task.wait(0.05) end
 end
 
-function Field.RespawnAtCamp(player, character, zone)
+function Field.RespawnAtCamp(player, character, zone, streamWait)
 	local camp = campCFrames[zone]
 	if not camp then return end
 	local root = character:WaitForChild("HumanoidRootPart", 5)
-	prestream(player, camp.Position, 0.8)
+	-- streamWait: 도착지 주변을 미리 불러오는 데 기다려 줄 최대 시간(초).
+	--   기본 0.8초는 전투 중 사망 부활처럼 빨리 돌아와야 하는 경우. 오프닝(새 유저 1구역 캠프 배치)은 로딩 화면 뒤라
+	--   넉넉히 기다려도 체감이 없어서 Tutorial.PlaceInField 가 2.5초를 넘긴다 (그 순간 [일시정지] 가 나던 것).
+	prestream(player, camp.Position, streamWait or 0.8)
 	if root then
 		root.AssemblyLinearVelocity = Vector3.zero -- (대시 / 달리기 잔여 속도로 캠프 밖으로 미끄러지지 않게)
 		root.AssemblyAngularVelocity = Vector3.zero

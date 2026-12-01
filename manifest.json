@@ -911,6 +911,20 @@
       "overwrite": true
     },
     {
+      "path": "NoticeGate.lua",
+      "parent": "StarterPlayer/StarterPlayerScripts",
+      "name": "NoticeGate",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
+      "path": "BootMark.lua",
+      "parent": "StarterPlayer/StarterPlayerScripts",
+      "name": "BootMark",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
       "path": "Shared/GachaReveal.lua",
       "parent": "ReplicatedStorage",
       "name": "GachaReveal",

@@ -56,6 +56,7 @@ local function context()
 	end
 	local text = "장소 " .. tostring(player:GetAttribute("Zone") or "?")
 	if player:GetAttribute("InDoomArena") then text ..= "(둠)" end
+	if playerGui:FindFirstChild("IntroGui") then text ..= "(오프닝)" end -- 첫 접속 멈춤이 오프닝 중인지 가른다 (일시정지 줄에 붙는다)
 	if #opened > 0 then
 		table.sort(opened)
 		text ..= " · 방금 바뀐 화면: " .. table.concat(opened, ", ", 1, math.min(#opened, 4))

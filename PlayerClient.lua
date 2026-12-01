@@ -28,6 +28,11 @@ end
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
+-- (12-01) 첫 접속 끊김: 화면(강화창·뽑기·메뉴)을 한 프레임에 다 만들지 않고 구간 사이에서 프레임을 한 번씩 양보한다.
+--   * 지금까지 이 파일은 처음 몇 프레임에 창을 전부 만들어서, 필드 첫 15초 FPS 가 48~50 까지 떨어졌다.
+--   * 계측은 BootMark 모듈로 남긴다 (이 파일은 지역 변수 한도를 아끼느라 지역 변수를 안 늘린다).
+require(script.Parent:WaitForChild("BootMark")).Mark("스크립트 시작")
+
 task.spawn(function()
 	for _ = 1, 10 do
 		local okBag = pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.Backpack, false)
@@ -172,6 +177,9 @@ do
 	}, toastLabel)
 	rounded(toastCount, 11)
 	toast = function(text)
+		-- 잦은 안내(안전지대·적 없음·덤불)는 쿨다운 안에서 다시 안 띄운다 (NoticeGate: require 는 모듈 표라 매번 불러도 한 번만 읽는다)
+		local allowGate, gateHold = require(script.Parent:WaitForChild("NoticeGate"))(text)
+		if not allowGate then return end
 		-- 같은 알림이 떠 있는 동안 또 오면 새로 띄우지 않고 "x2, x3..." 만 붙인다 (같은 글이 연달아 깜빡이며 화면을 덮던 것)
 		if toastLabel.Visible and text == lastToast then
 			toastRepeat += 1
@@ -211,7 +219,7 @@ do
 			TweenService:Create(toastLabel, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.new(0, tx, 1, y) }):Play()
 		end
 		end)
-		local hold = string.sub(text, 1, 3) == "⚠" and 7 or math.clamp(#text / 14, 4, 7) -- 경고 / 긴 안내는 더 오래 보여 준다
+		local hold = gateHold or (string.sub(text, 1, 3) == "⚠" and 7 or math.clamp(#text / 14, 4, 7)) -- 경고 / 긴 안내는 더 오래 보여 준다
 		task.delay(hold, function()
 			if token == toastToken then
 				toastLabel.Visible = false
@@ -234,6 +242,8 @@ end
 local enhancePanel
 local refreshEnhance
 local resetEnhanceView -- 블록 밖(왼쪽 무기 버튼 신호)에서도 쓰는 "결과 글자 비우기"
+require(script.Parent:WaitForChild("BootMark")).Mark("HUD / 도우미")
+task.wait() -- (부팅 분산 1/3: 강화창부터)
 do
 -- 무기 강화 창: 둥근 다이얼. 위에 무기 구슬(+N), 가운데 성공 확률 링, 아래 재료 칸(필요 골드 / 가진 골드), 맨 아래 강화 버튼.
 local E = {}
@@ -722,6 +732,8 @@ end)
 end -- (강화창 do 블록 끝)
 
 -- 로비 뽑기 기계 창: 뽑기만 크게 보여 준다 (GachaPanel 모듈). 장비 착용 / 강화는 장비 창(캐릭터 탭)에서
+require(script.Parent:WaitForChild("BootMark")).Mark("강화창 / 던전 배너")
+task.wait() -- (부팅 분산 2/3: 뽑기 기계부터)
 local gearPanel, gearMessage, refreshGear, gachaFlash
 do
 	local okG, gacha = pcall(function()
@@ -2305,6 +2317,8 @@ do
 end
 
 
+require(script.Parent:WaitForChild("BootMark")).Mark("뽑기 / 상점 / 던전")
+task.wait() -- (부팅 분산 3/3: 메뉴(가방 포함)는 마지막에)
 -- 퀘스트 / 업적 / 랭킹 카드 그리기는 MenuCardsUI 로 뺐다 (파일 크기 한도)
 local MenuCards = require(script.Parent:WaitForChild("MenuCardsUI")).Init({ player = player, newRow = newRow, GREEN = GREEN, sectionTitle = sectionTitle })
 local buildProgressRows = MenuCards.Progress

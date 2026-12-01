@@ -283,7 +283,7 @@ function Tutorial.PlaceInField(player)
 	if not character or player:GetAttribute("Zone") == "Dungeon" then return false end
 	local okF, Field = pcall(function() return require(script.Parent:WaitForChild("FieldService")) end)
 	if not okF or not Field.RespawnAtCamp then return false end
-	Field.RespawnAtCamp(player, character, 1)
+	Field.RespawnAtCamp(player, character, 1, 2.5) -- (오프닝: 로딩 화면 뒤라 도착지가 다 올 때까지 넉넉히 기다린다 — 그 순간 [일시정지] 가 나던 것)
 	pcall(function() character:PivotTo(character:GetPivot() * CFrame.new(0, 0, -30)) end) -- (캠프에서 30걸음 앞: 착지 카메라가 등 뒤 마을 벽을 비추지 않고 앞쪽 필드가 넓게 보이게)
 	state.FieldPlaced = true
 	return true
