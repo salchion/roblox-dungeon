@@ -177,8 +177,12 @@ do
 	}, toastLabel)
 	rounded(toastCount, 11)
 	toast = function(text)
-		-- 잦은 안내(안전지대·적 없음·덤불)는 쿨다운 안에서 다시 안 띄운다 (NoticeGate: require 는 모듈 표라 매번 불러도 한 번만 읽는다)
-		local allowGate, gateHold = require(script.Parent:WaitForChild("NoticeGate"))(text)
+		-- 잦은 안내(안전지대·적 없음·덤불 등)는 쿨다운 안에서 다시 안 띄운다 (NoticeGate 모듈: require 는 한 번만 읽는다)
+		--   모듈을 못 찾거나(업데이트 누락) 깨져도 알림 자체는 그대로 뜨게 둔다 — 알림이 통째로 멈추는 쪽이 더 나쁘다
+		local gateModule = script.Parent:FindFirstChild("NoticeGate")
+		local okGate, allowGate, gateHold = true, true, nil
+		if gateModule then okGate, allowGate, gateHold = pcall(require(gateModule), text) end
+		if not okGate then allowGate, gateHold = true, nil end
 		if not allowGate then return end
 		-- 같은 알림이 떠 있는 동안 또 오면 새로 띄우지 않고 "x2, x3..." 만 붙인다 (같은 글이 연달아 깜빡이며 화면을 덮던 것)
 		if toastLabel.Visible and text == lastToast then
