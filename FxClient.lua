@@ -2766,3 +2766,62 @@ do
 		TweenService:Create(camera, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { FieldOfView = base }):Play()
 	end)
 end
+
+-- (12-01 종태 님 "몬스터 퀄리티") 등장 연출: 순수 시각, 서버 / 판정 / 스탯과 무관
+--   * 일반 몬스터: 0.25초 동안 서서히 나타난다 (LocalTransparencyModifier: 내 화면에서만, 부품 추가 0개)
+--   * 엘리트 / 군주: 발밑에 먼지 고리 1번 (부품 1개, 0.6초 뒤 사라짐). 일반 몬스터에는 붙이지 않는다
+--   * 한 번에 페이드 중인 몬스터는 최대 24마리, 접속 직후 이미 있던 몬스터는 건너뛴다, 저사양 모드면 끈다
+do
+	local fading = {} -- [body] = { Parts, Start }
+	local fadeCount = 0
+	local FADE = 0.25
+	local joinedAt = os.clock()
+	local function lowSpec() return game:GetService("Players").LocalPlayer:GetAttribute("LowSpec") == true end
+	local function onMonster(body)
+		if not body:IsA("BasePart") or os.clock() - joinedAt < 4 or lowSpec() then return end
+		task.defer(function() -- (장식 부품이 다 붙은 뒤)
+			if not body.Parent then return end
+			local kind = body:GetAttribute("MobKind")
+			if kind == "Elite" or kind == "Boss" then
+				local ring = Instance.new("Part")
+				ring.Anchored, ring.CanCollide, ring.CanQuery, ring.CanTouch, ring.CastShadow = true, false, false, false, false
+				ring.Shape = Enum.PartType.Cylinder
+				ring.Material = Enum.Material.SmoothPlastic
+				ring.Color = kind == "Boss" and Color3.fromRGB(200, 170, 140) or Color3.fromRGB(210, 190, 150)
+				ring.Transparency = 0.35
+				local r = math.max(6, body.Size.X * 1.6)
+				ring.Size = Vector3.new(0.4, r, r)
+				ring.CFrame = CFrame.new(body.Position - Vector3.new(0, body.Size.Y / 2 - 0.3, 0)) * CFrame.Angles(0, 0, math.rad(90))
+				ring.Parent = fxFolder
+				TweenService:Create(ring, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = Vector3.new(0.2, r * 2.6, r * 2.6), Transparency = 1 }):Play()
+				Debris:AddItem(ring, 0.65)
+				burst(body.Position, ring.Color, kind == "Boss" and 14 or 8)
+			end
+			if fadeCount >= 24 then return end
+			local parts = { body }
+			for _, d in ipairs(body:GetDescendants()) do
+				if d:IsA("BasePart") then table.insert(parts, d) end
+			end
+			for _, p in ipairs(parts) do p.LocalTransparencyModifier = 1 end
+			fading[body] = { Parts = parts, Start = os.clock() }
+			fadeCount += 1
+		end)
+	end
+	RunService.Heartbeat:Connect(function()
+		if fadeCount == 0 then return end
+		local now = os.clock()
+		for body, entry in pairs(fading) do
+			local t = (now - entry.Start) / FADE
+			local done = t >= 1 or not body.Parent
+			local m = done and 0 or (1 - t) * (1 - t)
+			for _, p in ipairs(entry.Parts) do
+				if p.Parent then p.LocalTransparencyModifier = m end
+			end
+			if done then fading[body] = nil fadeCount -= 1 end
+		end
+	end)
+	task.spawn(function()
+		local folder = workspace:WaitForChild("FieldMonsters", 60)
+		if folder then folder.ChildAdded:Connect(onMonster) end
+	end)
+end

@@ -14,6 +14,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
+local LOOK_RNG = Random.new() -- (몬스터 겉모양 명암 흔들기 전용: 스폰 / 보상 무작위와 섞이지 않게)
 local Guard = require(script.Parent:WaitForChild("DamageGuard"))
 local SignalService = require(script.Parent:WaitForChild("FieldSignalService")) -- 필드 2축 신호 (군주 경고)
 local Remotes = require(ReplicatedStorage:WaitForChild("Remotes"))
@@ -581,6 +582,10 @@ local function spawnMonster(zone, kind, at, ambush, filler)
 		CollectionService:AddTag(part, "RadarBoss")
 	else
 		local baseColor = def.Color:Lerp(F.ZoneColors[zone], 0.2)
+		do -- (12-01 순수 시각) 같은 종류도 마리마다 명암이 조금씩 다르게: 떼로 몰려와도 복제한 것처럼 보이지 않게. 전용 Random 이라 다른 무작위 순서와 무관
+			local shade = LOOK_RNG:NextNumber(-0.07, 0.07)
+			baseColor = shade >= 0 and baseColor:Lerp(Color3.new(1, 1, 1), shade) or baseColor:Lerp(Color3.new(0, 0, 0), -shade)
+		end
 		if kind == "Elite" then
 			baseColor = def.Color:Lerp(Color3.fromRGB(240, 190, 50), 0.45)
 		end
