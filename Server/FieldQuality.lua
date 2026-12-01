@@ -15,7 +15,7 @@ local F = Config.Field
 
 local Q = {}
 
-local BUDGET = 720 -- (600 + 아래 7번 바닥 얼룩 / 바위 무리 / 랜드마크 몫)
+local BUDGET = 744 -- (600 + 아래 7번 바닥 얼룩 / 바위 무리 / 랜드마크 몫 + 12-01 먼 산 세 번째 겹 몫 24: 뒤의 장식이 예산에 밀려 빠지지 않게)
 local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
 local M = Enum.Material
 
@@ -125,6 +125,21 @@ function Q.Build(parentFolder, helpers)
 						add("FarSnowCap", Vector3.new(w * 0.32, w * 0.32, w * 0.62), CFrame.new(x, peak - w * 0.24, side * (half + dist)) * CFrame.Angles(0, 0, math.rad(45)), rgb(240, 246, 252), M.Snow)
 					end
 					x += w * 0.7
+				end
+			end
+		end
+		-- 1-b) (12-01) 세 번째 겹: 아주 멀고 높은 옅은 실루엣 (안개에 반쯤 묻혀 하늘선만 보인다). 이 겹만 전용 Random 을 써서
+		--   위 R(...) 의 순서(뒤에 놓이는 바위 / 나무 / 덮개 자리)를 바꾸지 않는다. 구역당 약 16~20 부품, 고정 / 충돌 없음
+		do
+			local far = Random.new(7700 + zone)
+			local color = T.RidgeFar:Lerp(Color3.fromRGB(225, 232, 242), 0.35)
+			for _, side in ipairs({ -1, 1 }) do
+				local x = x0 - 80
+				while x < x1 + 80 do
+					local w = far:NextNumber(180, 260)
+					local peak = far:NextNumber(380, 480)
+					add("FarRidge3", Vector3.new(w, w, w * 0.5), CFrame.new(x, peak - w * 0.707, side * (half + far:NextNumber(430, 520))) * CFrame.Angles(0, math.rad(far:NextNumber(-10, 10)), math.rad(45)), color, M.Slate)
+					x += w * 0.8
 				end
 			end
 		end
