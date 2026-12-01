@@ -87,7 +87,9 @@ return {
 	-- 절벽 윗선 깨기 + 지층 색 띠 (FieldWorld 의 buildCanyon): 절벽 블록 위에 쐐기, 앞면에 얇은 띠를 붙인다.
 	--   전부 충돌 / 조준 / 바닥높이 판정이 꺼진 장식이라 카이팅 · 총알 판정 · 떡벽 판정은 그대로다. 부품은 구역당 약 +123개.
 	--   구역 번호로 켜고 끈다: 1~2구역에서 먼저 보고, 괜찮으면 표에 구역을 더한다 (전부 끄려면 {} 로).
-	CliffDecorZones = { [1] = true, [2] = true },
+	CliffDecorZones = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true }, -- (12-01 종태 님: 전 구역)
+	-- 구역별 절벽 윗선 느낌 (순수 시각): Cap = 쐐기 높이 배율 / Lit = 윗면 밝힘 정도 (1구역 순한 언덕 -> 뒤로 갈수록 거칠고 대비 큰 바위)
+	CliffDecorStyle = { { Cap = 0.9, Lit = 0.12 }, { Cap = 1.0, Lit = 0.12 }, { Cap = 1.15, Lit = 0.10 }, { Cap = 1.1, Lit = 0.16 }, { Cap = 1.2, Lit = 0.20 }, { Cap = 1.35, Lit = 0.08 }, { Cap = 1.3, Lit = 0.07 }, { Cap = 1.45, Lit = 0.06 } },
 	-- 구역 군주마다 기본 패턴 비중을 다르게 (slam 내려찍기 / charge 돌진 / spiral 나선). 2~8구역은 여기에 구역 고유 패턴(FieldBossPatterns)이 한 개 더 섞인다.
 	BossStyle = {
 		[1] = { slam = 3, charge = 2, spiral = 2 },

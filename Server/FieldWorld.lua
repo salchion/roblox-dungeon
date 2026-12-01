@@ -56,14 +56,15 @@ function FieldWorld.Build(env)
 		--   윗선이 여전히 수평이라 "사각형"이 남는다. 90도 돌려 경사가 절벽을 따라가는 방향(블록 로컬 X)으로 나게 하고,
 		--   축이 바뀐 만큼 크기를 맞바꿔(폭<->깊이) 발자국은 그대로 둔다. 50% 확률로 경사 방향을 뒤집는다.
 		local capW = width * deco:NextNumber(0.5, 0.8)
-		local capH = math.max(4, height * deco:NextNumber(0.08, 0.18))
+		local style = (F.CliffDecorStyle and F.CliffDecorStyle[zone]) or { Cap = 1, Lit = 0.12 } -- (구역별 거칠기 / 윗면 밝기: deco 를 더 뽑지 않는다)
+		local capH = math.max(4, height * deco:NextNumber(0.08, 0.18) * style.Cap)
 		local capD = depth * 0.9
 		local capX = deco:NextNumber(-1, 1) * math.max(0, width / 2 - capW / 2) -- (블록 끝을 넘어 허공에 뜨지 않게: 쐐기 끝을 블록 안으로 제한)
 		local capYaw = deco:NextNumber() < 0.5 and 90 or -90
 		decorPart("WedgePart", {
 			Name = "CliffTop", Size = Vector3.new(capD, capH, capW),
 			CFrame = cf * CFrame.new(capX, height / 2 + capH / 2, 0) * CFrame.Angles(0, math.rad(capYaw), 0),
-			Color = baseColor:Lerp(Color3.fromRGB(235, 230, 220), 0.12), Material = Enum.Material.Slate,
+			Color = baseColor:Lerp(Color3.fromRGB(235, 230, 220), style.Lit), Material = Enum.Material.Slate,
 		})
 
 		-- (b) 지층 색 띠 1개: 필드 쪽 앞면에 얇은 띠를 붙여 돌의 층을 보여준다 (블록 2개당 1개, 높이의 30~45% 지점)
@@ -78,7 +79,7 @@ function FieldWorld.Build(env)
 		end
 	end
 
-	local cliffDecorZones = F.CliffDecorZones or {} -- (Config.Field.CliffDecorZones: 구역별로 켜고 끈다. 지금은 1~2구역만)
+	local cliffDecorZones = F.CliffDecorZones or {} -- (Config.Field.CliffDecorZones: 구역별로 켜고 끈다. 12-01 전 구역)
 
 	local function buildCanyon(rng, totalLength, half)
 		local endX = F.StartX + totalLength
