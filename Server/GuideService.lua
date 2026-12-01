@@ -72,9 +72,18 @@ local function run(player, state)
 	if state.Running or state.Done then return end
 	state.Running = true
 	player:SetAttribute("GuideActive", true)
+	-- (12-01 출시 전 감사) 스탯 포인트는 레벨당 0.25라 Lv9 가 되어야 2점이 된다: 튜토리얼을 Lv8 이하로 끝낸 유저는 1단계를 아무리 기다려도 못 채운다.
+	--   채울 수 없는 목표로 길 안내를 막지 않게, 받을 수 있는 포인트가 2점보다 적으면 1단계를 건너뛰고 2단계(휴식 구역)로 간다.
+	--   (스탯 배분은 일일 퀘스트 "Allocate Stats" 와 메뉴의 ✨ Stats 가 그대로 알려 준다)
+	local function canFinishStatStep(player)
+		return math.floor(tonumber(player:GetAttribute("LvTotal")) or 0) >= STAT_GOAL
+	end
 	if state.Step == 1 then -- (재접속 / 이미 찍은 상태: 첫 카드부터 실제로 찍힌 포인트를 보여 준다. 이미 2점이면 1단계를 스쳐 지나가지 않는다)
 		state.Progress = math.min(STAT_GOAL, statPoints(player))
-		if state.Progress >= STAT_GOAL then state.Step = 2 end
+		if state.Progress >= STAT_GOAL or not canFinishStatStep(player) then
+			state.Progress = 0
+			state.Step = 2
+		end
 	end
 	enterStep(player, state, math.clamp(state.Step, 1, #STEPS))
 	task.delay(5, function() -- (화면 스크립트가 늦게 시작해 첫 신호를 놓쳤을 때를 위해 한 번 더)
@@ -86,8 +95,10 @@ local function run(player, state)
 			if not (player.Parent and states[player] == state and state.Running) then break end
 			if state.Step == 1 then
 				state.Progress = math.min(STAT_GOAL, statPoints(player)) -- (지금 찍혀 있는 포인트: 저장 / 재접속 / 초기화에 안전)
-				if state.Progress >= STAT_GOAL then
-					Remotes.Notify:FireClient(player, "✨ Next goal 1/2 done — now step into the Rest Zone")
+				if state.Progress >= STAT_GOAL or not canFinishStatStep(player) then -- (Lv8 이하: 2점을 받을 수 없으니 2단계로)
+					if state.Progress >= STAT_GOAL then
+						Remotes.Notify:FireClient(player, "✨ Next goal 1/2 done — now step into the Rest Zone")
+					end
 					state.Progress = 0
 					enterStep(player, state, 2)
 				elseif math.floor(state.Progress) ~= state.Sent then
