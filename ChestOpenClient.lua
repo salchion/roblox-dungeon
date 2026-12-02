@@ -169,7 +169,7 @@ local function play(loot, data)
 		end
 		makeLabel({ Size = UDim2.new(1, -8, 0, 16), Position = UDim2.new(0, 4, 0, 150), Text = tag, TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = tagColor, ZIndex = 35 }, card)
 		-- 상태 배지: 장착 / 가방 / 분해 (12-03: 정수는 그림이 있으면 14px 그림 + 글자)
-		local badgeText, badgeColor, badgeIcon, badgeStrip
+		local badgeText, badgeColor, badgeIcon
 		if entry.Status == "Equipped" then
 			badgeText, badgeColor = "⚔ Equipped", Color3.fromRGB(46, 150, 96)
 		elseif entry.Status == "Bag" then

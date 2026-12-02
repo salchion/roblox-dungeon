@@ -1369,7 +1369,7 @@
 ],
 [
 "You are the new party leader.",
-"당신이 새 파티장이에요."
+"이제 파티장이에요."
 ],
 [
 "You can only invite players who are in the lobby.",
@@ -6969,7 +6969,7 @@
 ],
 [
 "⚠⚠ An overwhelming presence... something is calling you!!",
-"⚠⚠ 압도적인 기운... 무언가가 당신을 부르고 있어요!!"
+"⚠ 압도적인 기운... 무언가가 부르고 있어요!"
 ],
 [
 "⚠⚠ Cross beams! Watch them reverse!",
@@ -6985,7 +6985,7 @@
 ],
 [
 "⚠⚠ The portal pulls you in... the Final Lord awaits!!",
-"⚠⚠ 포탈이 당신을 끌어당겨요... 최후의 군주가 기다려요!!"
+"⚠ 포탈이 끌어당겨요... 최후의 군주가 기다려요!"
 ],
 [
 "⚠⚠ Walls of fire! Reach the one safe lane!",
@@ -7001,7 +7001,7 @@
 ],
 [
 "🌀 The dungeon gate opened — it pulls you in!",
-"🌀 던전 문이 열렸어요 — 당신을 끌어당겨요!"
+"🌀 던전 문이 열렸어요. 빨려 들어가요!"
 ],
 [
 "🎁 Dungeon loot: ",
@@ -7661,7 +7661,7 @@
 ],
 [
 "🛡 Danger! A shield wrapped around you. Now is your chance!",
-"🛡 위험! 방패가 당신을 감쌌어요. 지금이 기회예요!"
+"🛡 위험! 방패가 나를 감쌌어요. 지금이 기회예요!"
 ],
 [
 "🛡 Safe Zone Edge (no shooting inside)",
