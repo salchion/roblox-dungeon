@@ -10,6 +10,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
 local Remotes = require(ReplicatedStorage:WaitForChild("Remotes"))
 local Kit = require(ReplicatedStorage:WaitForChild("ClientKit"))
+local okIcon, Icon = pcall(function() return require(ReplicatedStorage:WaitForChild("IconTable", 5)) end) -- (12-02) 손그림 아이콘 표: 없거나 깨지면 이모지 그대로
+if not okIcon or type(Icon) ~= "table" then Icon = nil end
 
 local InventoryTab = {}
 local upgradeAnchor -- 지금 화면의 장비 강화 블록 (결과 연출 위치)
@@ -542,7 +544,8 @@ local function buildInventoryTab(state)
 		create("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(200, 200, 214)) }, box)
 		if filterSlot == slotKey then create("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, box) end
 		local function iconDisc(color, icon, tier)
-			Kit.medal(box, { Size = 30, Position = UDim2.new(0.5, -15, 0, 4), Color = color, Icon = icon, TextSize = 17, Tier = tier or 0, ZIndex = 10 })
+			local _, label = Kit.medal(box, { Size = 30, Position = UDim2.new(0.5, -15, 0, 4), Color = color, Icon = icon, TextSize = 17, Tier = tier or 0, ZIndex = 10 })
+			if Icon and label then pcall(Icon.Cover, label, "Slot_" .. tostring(slotKey)) end -- (12-02) 장비 칸: 그림이 있으면 그림으로
 		end
 		if slotKey == "Weapon" then
 			local weaponLevel = player:GetAttribute("WeaponLevel") or 0

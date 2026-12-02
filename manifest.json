@@ -449,6 +449,13 @@
       "overwrite": true
     },
     {
+      "path": "Shared/IconTable.lua",
+      "parent": "ReplicatedStorage",
+      "name": "IconTable",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
       "path": "Shared/UiTheme.lua",
       "parent": "ReplicatedStorage",
       "name": "UiTheme",

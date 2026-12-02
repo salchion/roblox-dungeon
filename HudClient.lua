@@ -4,6 +4,8 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local okIcon, Icon = pcall(function() return require(ReplicatedStorage:WaitForChild("IconTable", 5)) end) -- (12-02) 손그림 아이콘 표: 없거나 깨지면 이모지 그대로
+if not okIcon or type(Icon) ~= "table" then Icon = nil end
 local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
@@ -79,15 +81,24 @@ local xpText = text({ Size = UDim2.new(1, 0, 1, 0), Text = "", TextSize = 11, Te
 xpText.TextStrokeTransparency = 0.2
 
 -- 자원 칩 3개: 골드 / 티켓 / 열쇠
-local function chip(x, width, color)
+-- (12-02) 손그림 아이콘이 있으면 칩 왼쪽에 16px 그림 + 숫자 (RichText 안에는 그림을 넣을 수 없어서 따로 둔다). 없으면 예전처럼 이모지 + 숫자
+local iconOn = {}
+local function chip(x, width, color, iconKey)
 	local frame = make("Frame", { Size = UDim2.new(0, width, 0, 26), Position = UDim2.new(0, x, 0, 88), BackgroundColor3 = Color3.fromRGB(56, 42, 104), BorderSizePixel = 0 }, card)
 	round(frame, 8)
 	make("UIStroke", { Color = color, Thickness = 1, Transparency = 0.55, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, frame)
+	local image = Icon and iconKey and Icon.Id(iconKey)
+	if image then
+		make("ImageLabel", { Size = UDim2.new(0, 16, 0, 16), Position = UDim2.new(0, 5, 0.5, -8), BackgroundTransparency = 1, Image = image, ScaleType = Enum.ScaleType.Fit }, frame)
+		iconOn[iconKey] = true
+		return text({ Size = UDim2.new(1, -26, 1, 0), Position = UDim2.new(0, 23, 0, 0), Text = "", TextSize = 11, RichText = true }, frame)
+	end
 	return text({ Size = UDim2.new(1, -8, 1, 0), Position = UDim2.new(0, 6, 0, 0), Text = "", TextSize = 11, RichText = true }, frame)
 end
-local goldText = chip(10, 106, Color3.fromRGB(255, 215, 90))
-local ticketText = chip(120, 54, Color3.fromRGB(215, 160, 255))
-local keyText = chip(178, 56, Color3.fromRGB(150, 240, 200))
+local function lead(iconKey, emoji) return iconOn[iconKey] and "" or (emoji .. " ") end
+local goldText = chip(10, 106, Color3.fromRGB(255, 215, 90), "Cur_Gold")
+local ticketText = chip(120, 54, Color3.fromRGB(215, 160, 255), "Cur_Ticket")
+local keyText = chip(178, 56, Color3.fromRGB(150, 240, 200), "Cur_Key")
 
 -- 무기 / 위치
 local weaponText = text({ Name = "HudWeaponRow", Size = UDim2.new(1, -20, 0, 18), Position = UDim2.new(0, 10, 0, 122), Text = "", TextSize = 10, RichText = true, TextTruncate = Enum.TextTruncate.AtEnd }, card)
@@ -114,10 +125,10 @@ local function refresh()
 		xpText.Text = blocked and "Breakthrough needed!" or string.format("%s / %s XP", comma(xp), comma(needed))
 	end
 	powerText.Text = "⚡ " .. comma(player:GetAttribute("Power") or 0) .. " <font size='9' color='#9aa4cc'>Power</font>"
-	goldText.Text = "💰 <font color='#ffd966'>" .. comma(player:GetAttribute("Gold") or 0) .. "</font>"
-	ticketText.Text = "🎫 <font color='#d9a6ff'>" .. comma(player:GetAttribute("Tickets") or 0) .. "</font>"
+	goldText.Text = lead("Cur_Gold", "💰") .. "<font color='#ffd966'>" .. comma(player:GetAttribute("Gold") or 0) .. "</font>"
+	ticketText.Text = lead("Cur_Ticket", "🎫") .. "<font color='#d9a6ff'>" .. comma(player:GetAttribute("Tickets") or 0) .. "</font>"
 	local keys = (player:GetAttribute("Keys") or 0) + (player:GetAttribute("KeysNormal") or 0) + (player:GetAttribute("KeysHard") or 0)
-	keyText.Text = "🗝 <font color='#a6f0c8'>" .. keys .. "</font>"
+	keyText.Text = lead("Cur_Key", "🗝") .. "<font color='#a6f0c8'>" .. keys .. "</font>"
 
 	local weaponLevel = player:GetAttribute("WeaponLevel") or 0
 	local tier = Config.GetWeaponTier(weaponLevel)

@@ -2904,7 +2904,8 @@ for index, skillKey in ipairs(Config.Skills.Order) do
 	}, skillBar)
 	rounded(slot)
 	local slotStroke = create("UIStroke", { Color = skillKey == "Ult" and Color3.fromRGB(255, 90, 90) or Color3.fromRGB(110, 150, 220), Thickness = 3 }, slot)
-	makeLabel({ Size = UDim2.new(1, 0, 0, 30), Position = UDim2.new(0, 0, 0, 4), Text = cfg.Icon, TextSize = 20 }, slot)
+	local skillIcon = makeLabel({ Size = UDim2.new(1, 0, 0, 30), Position = UDim2.new(0, 0, 0, 4), Text = cfg.Icon, TextSize = 20 }, slot)
+	pcall(function() require(ReplicatedStorage:FindFirstChild("IconTable")).Cover(skillIcon, "Skill_" .. skillKey) end) -- (12-02) 손그림 스킬 아이콘 (없으면 이모지)
 	makeLabel({ Size = UDim2.new(1, 0, 0, 14), Position = UDim2.new(0, 0, 0, 34), Text = cfg.Name, TextSize = 9 }, slot)
 	makeLabel({ Size = UDim2.new(0, 18, 0, 16), Position = UDim2.new(0, 3, 0, 3), Text = cfg.Key, TextSize = 10, Font = Enum.Font.GothamBlack,
 		TextColor3 = Color3.fromRGB(255, 220, 90) }, slot)
@@ -2950,7 +2951,8 @@ do
 	rounded(slot)
 	create("UIStroke", { Color = Color3.fromRGB(120, 210, 255), Thickness = 2 }, slot)
 	settings.DashUi = { Slot = slot }
-	makeLabel({ Size = UDim2.new(1, 0, 0, 30), Position = UDim2.new(0, 0, 0, 4), Text = "💨", TextSize = 20 }, slot)
+	local dashIcon = makeLabel({ Size = UDim2.new(1, 0, 0, 30), Position = UDim2.new(0, 0, 0, 4), Text = "💨", TextSize = 20 }, slot)
+	pcall(function() require(ReplicatedStorage:FindFirstChild("IconTable")).Cover(dashIcon, "Skill_Dash") end) -- (12-02) 손그림 대시 아이콘 (표가 없거나 깨지면 이모지 그대로)
 	makeLabel({ Size = UDim2.new(1, 0, 0, 14), Position = UDim2.new(0, 0, 0, 34), Text = "Dash", TextSize = 9 }, slot)
 	makeLabel({ Size = UDim2.new(0, 18, 0, 16), Position = UDim2.new(0, 3, 0, 3), Text = "Q", TextSize = 10, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(255, 220, 90) }, slot)
 	local cover = create("Frame", { Size = UDim2.new(1, 0, 0, 0), AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 0, 1, 0), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45, BorderSizePixel = 0 }, slot)

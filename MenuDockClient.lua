@@ -11,6 +11,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
 local Theme = require(ReplicatedStorage:WaitForChild("UiTheme")) -- (11-30) 메뉴 버튼 색 / 모서리 / 테두리는 공통 팔레트를 따른다
+local okIcon, Icon = pcall(function() return require(ReplicatedStorage:WaitForChild("IconTable", 5)) end) -- (12-02) 손그림 아이콘 표: 없거나 깨지면 이모지 그대로
+if not okIcon or type(Icon) ~= "table" then Icon = nil end
+local MENU_ICON = { Gear = "Menu_Gear", Weapon = "Menu_Weapon", Growth = "Menu_Growth", Stats = "Menu_Stats", Quests = "Menu_Quests", Pets = "Menu_Pets",
+	Sets = "Menu_Sets", Codex = "Menu_Codex", Shop = "Menu_Shop", Ranking = "Menu_Ranking", Tower = "Menu_Tower", Settings = "Menu_Settings" }
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -251,6 +255,7 @@ local function build(index, def)
 	icon.TextSize = 30
 	icon.Font = Enum.Font.GothamBold
 	icon.Parent = button
+	if Icon and MENU_ICON[def.Text] then pcall(Icon.Cover, icon, MENU_ICON[def.Text]) end -- (12-02) 그림이 있으면 이모지 대신 그림
 
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
