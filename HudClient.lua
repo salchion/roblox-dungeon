@@ -68,7 +68,12 @@ local levelText = text({ Size = UDim2.new(1, 0, 0, 30), Position = UDim2.new(0, 
 
 -- 이름 + 전투력
 local nameText = text({ Size = UDim2.new(1, -76, 0, 16), Position = UDim2.new(0, 68, 0, 9), Text = player.DisplayName, TextSize = 10, TextColor3 = Color3.fromRGB(175, 185, 220), TextTruncate = Enum.TextTruncate.AtEnd }, card)
-local powerText = text({ Size = UDim2.new(1, -76, 0, 26), Position = UDim2.new(0, 68, 0, 24), Text = "⚡ 0", TextSize = 22, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(255, 225, 110), RichText = true }, card)
+-- (12-03) 전투력도 그림이 있으면 칩처럼 20px 그림 + 숫자 (RichText 안에는 그림을 넣을 수 없다). 없으면 예전처럼 ⚡ + 숫자
+local powerImage = Icon and Icon.Id("Cur_Power")
+if powerImage then
+	make("ImageLabel", { Size = UDim2.new(0, 20, 0, 20), Position = UDim2.new(0, 66, 0, 27), BackgroundTransparency = 1, Image = powerImage, ScaleType = Enum.ScaleType.Fit }, card)
+end
+local powerText = text({ Size = UDim2.new(1, powerImage and -100 or -76, 0, 26), Position = UDim2.new(0, powerImage and 90 or 68, 0, 24), Text = "⚡ 0", TextSize = 22, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(255, 225, 110), RichText = true }, card)
 
 -- 경험치 막대 (글자를 막대 안에)
 local xpBack = make("Frame", { Size = UDim2.new(1, -20, 0, 16), Position = UDim2.new(0, 10, 0, 66), BackgroundColor3 = Color3.fromRGB(34, 38, 58), BorderSizePixel = 0 }, card)
@@ -124,7 +129,7 @@ local function refresh()
 		xpFill.BackgroundColor3 = blocked and Color3.fromRGB(255, 170, 60) or Color3.fromRGB(110, 200, 255)
 		xpText.Text = blocked and "Breakthrough needed!" or string.format("%s / %s XP", comma(xp), comma(needed))
 	end
-	powerText.Text = "⚡ " .. comma(player:GetAttribute("Power") or 0) .. " <font size='9' color='#9aa4cc'>Power</font>"
+	powerText.Text = (powerImage and "" or "⚡ ") .. comma(player:GetAttribute("Power") or 0) .. " <font size='9' color='#9aa4cc'>Power</font>"
 	goldText.Text = lead("Cur_Gold", "💰") .. "<font color='#ffd966'>" .. comma(player:GetAttribute("Gold") or 0) .. "</font>"
 	ticketText.Text = lead("Cur_Ticket", "🎫") .. "<font color='#d9a6ff'>" .. comma(player:GetAttribute("Tickets") or 0) .. "</font>"
 	local keys = (player:GetAttribute("Keys") or 0) + (player:GetAttribute("KeysNormal") or 0) + (player:GetAttribute("KeysHard") or 0)

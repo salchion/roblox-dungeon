@@ -427,11 +427,13 @@ local function showPrompt(data)
 	local small = compact() -- 작은 화면: 아래 가운데(스킬 바 위)에 줄여서 띄운다 (왼쪽 아래는 조이스틱 자리)
 	local promptY = pgui:GetAttribute("UiPromptY") or -sideBase
 	local card = create("Frame", { Size = UDim2.new(0, 268, 0, 96), AnchorPoint = small and Vector2.new(0.5, 1) or Vector2.new(0, 1),
-		Position = small and UDim2.new(0.5, 0, 1, 140) or UDim2.new(0, -320, 1, -sideBase),
+		Position = small and UDim2.new(0.5, 0, 1, 140) or UDim2.new(0, 172, 1, -sideBase + 26),
 		BackgroundColor3 = Color3.fromRGB(18, 20, 34), BackgroundTransparency = 0.1, BorderSizePixel = 0, ZIndex = 70 }, gui)
 	activePrompt = card
 	rounded(card, 12)
-	TweenService:Create(card, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = small and UDim2.new(0.5, 0, 1, promptY) or UDim2.new(0, 172, 1, -sideBase) }):Play() -- 왼쪽에서 스르륵 들어온다
+	-- (12-03) 카드는 아래에서 살짝 올라온다. 예전엔 화면 밖(x=-320)에서 옆으로 미끄러져 들어와 왼쪽 메뉴 독을 지나갔다
+	--   (Studio 로그: TutorialHUD/Frame (-146,511) ↔ DockSettings). 가로로는 처음부터 제자리라 독과 겹치지 않는다.
+	TweenService:Create(card, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = small and UDim2.new(0.5, 0, 1, promptY) or UDim2.new(0, 172, 1, -sideBase) }):Play()
 	if small then create("UIScale", { Scale = 0.8 }, card) end
 	create("UIStroke", { Color = Color3.fromRGB(190, 168, 110), Thickness = 1.5, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, card)
 	local keycap = create("Frame", { Size = UDim2.new(0, 46, 0, 46), Position = UDim2.new(0, 12, 0, 12), BackgroundColor3 = Color3.fromRGB(232, 232, 240), BorderSizePixel = 0, ZIndex = 71 }, card)

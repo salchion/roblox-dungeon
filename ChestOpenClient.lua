@@ -14,6 +14,8 @@ local Remotes = require(ReplicatedStorage:WaitForChild("Remotes"))
 local SoundBank = require(ReplicatedStorage:WaitForChild("SoundBank"))
 local Kit = require(ReplicatedStorage:WaitForChild("ClientKit"))
 local create, rounded, makeLabel, makeButton = Kit.create, Kit.rounded, Kit.makeLabel, Kit.makeButton
+local okIcon, Icon = pcall(function() return require(ReplicatedStorage:WaitForChild("IconTable", 5)) end) -- (12-03) 손그림 아이콘 표: 없거나 깨지면 이모지 그대로
+if not okIcon or type(Icon) ~= "table" then Icon = nil end
 
 local player = Players.LocalPlayer
 
@@ -166,18 +168,25 @@ local function play(loot, data)
 			tag, tagColor = (setDef.Icon or "★") .. " " .. setDef.Name, setDef.Color
 		end
 		makeLabel({ Size = UDim2.new(1, -8, 0, 16), Position = UDim2.new(0, 4, 0, 150), Text = tag, TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = tagColor, ZIndex = 35 }, card)
-		-- 상태 배지: 장착 / 가방 / 분해
-		local badgeText, badgeColor
+		-- 상태 배지: 장착 / 가방 / 분해 (12-03: 정수는 그림이 있으면 14px 그림 + 글자)
+		local badgeText, badgeColor, badgeIcon, badgeStrip
 		if entry.Status == "Equipped" then
 			badgeText, badgeColor = "⚔ Equipped", Color3.fromRGB(46, 150, 96)
 		elseif entry.Status == "Bag" then
 			badgeText, badgeColor = "🎒 In bag", Color3.fromRGB(60, 110, 200)
 		else
-			badgeText, badgeColor = string.format("♻ Essence +%d", entry.Essence or 0), Color3.fromRGB(88, 90, 112)
+			badgeText, badgeColor = string.format("%sEssence +%d", Icon and Icon.Id("Cur_Essence") and "" or "♻ ", entry.Essence or 0), Color3.fromRGB(88, 90, 112)
+			badgeIcon = Icon and Icon.Id("Cur_Essence")
 		end
-		local badge = makeLabel({ Size = UDim2.new(1, -20, 0, 24), AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -10), Text = badgeText, TextSize = 12, Font = Enum.Font.GothamBold,
+		local badge = makeLabel({ Size = UDim2.new(1, -20, 0, 24), AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -10), Text = badgeIcon and "" or badgeText, TextSize = 12, Font = Enum.Font.GothamBold,
 			TextColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0, BackgroundColor3 = badgeColor, ZIndex = 35 }, card)
 		rounded(badge, 12)
+		if badgeIcon then
+			local strip = create("Frame", { Size = UDim2.new(1, -12, 1, 0), Position = UDim2.new(0, 6, 0, 0), BackgroundTransparency = 1, ZIndex = 36 }, badge)
+			create("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 4) }, strip)
+			create("ImageLabel", { Size = UDim2.new(0, 14, 0, 14), BackgroundTransparency = 1, Image = badgeIcon, ScaleType = Enum.ScaleType.Fit, ZIndex = 36 }, strip)
+			create("TextLabel", { Size = UDim2.new(0, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.X, BackgroundTransparency = 1, Text = badgeText, TextSize = 12, Font = Enum.Font.GothamBold, TextColor3 = Color3.new(1, 1, 1), ZIndex = 36 }, strip)
+		end
 		tween(card, 0.3, { Size = UDim2.new(0, cardWidth, 0, cardHeight) }, Enum.EasingStyle.Back)
 		tween(iconLabel, 0.35, { TextSize = 42 }, Enum.EasingStyle.Back)
 		if rarity >= 4 then

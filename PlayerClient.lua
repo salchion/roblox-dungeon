@@ -912,6 +912,7 @@ local partyPanel = makePanel({
 }, lobbyFrame)
 
 local partyTitle = makeLabel({
+	Name = "PartyTitle", Text = "Party (1/1)", -- (12-03) 처음부터 제목 글자를 넣는다: 파티 정보가 안 오면 기본값 "Label" 이 폰 파티 버튼에 그대로 보였다
 	Size = UDim2.new(1, -20, 0, 28), Position = UDim2.new(0, 10, 0, 8),
 	Font = Enum.Font.GothamBlack, TextSize = 15, TextXAlignment = Enum.TextXAlignment.Left,
 }, partyPanel)

@@ -118,6 +118,20 @@ function UI.Build(panel)
 
 	text({ Size = UDim2.new(0, 260, 0, 34), Position = UDim2.new(0, 20, 0, 10), Text = "🌟 Set Effects", TextSize = 22, Font = Enum.Font.GothamBlack, TextColor3 = CREAM, TextXAlignment = Enum.TextXAlignment.Left }, panel)
 	local resLabel = badge(panel, { Size = UDim2.new(0, 210, 0, 26), Position = UDim2.new(0, 196, 0, 14), Text = "", TextSize = 13, TextColor3 = Color3.fromRGB(143, 224, 255), BackgroundColor3 = Color3.fromRGB(16, 12, 22), Stroke = Color3.fromRGB(70, 60, 90) })
+	-- (12-03) 수호석 / 골드: 그림이 있으면 14px 그림 + 숫자 (RichText 안에 그림을 못 넣어 칸을 나눈다). 없으면 예전처럼 🔷 / 💰
+	local resStone, resGold, stoneIcon, goldIcon
+	do
+		local okIcon, Icon = pcall(function() return require(ReplicatedStorage:WaitForChild("IconTable", 5)) end)
+		if not okIcon or type(Icon) ~= "table" then Icon = nil end
+		stoneIcon, goldIcon = Icon and Icon.Id("Cur_Stone"), Icon and Icon.Id("Cur_Gold")
+		local row = make("Frame", { Size = UDim2.new(1, -16, 1, 0), Position = UDim2.new(0, 8, 0, 0), BackgroundTransparency = 1, ZIndex = 5 }, resLabel)
+		make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 4) }, row)
+		if stoneIcon then make("ImageLabel", { Size = UDim2.new(0, 14, 0, 14), BackgroundTransparency = 1, Image = stoneIcon, ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, row) end
+		resStone = text({ Size = UDim2.new(0, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.X, Text = "0", TextSize = 13, TextColor3 = Color3.fromRGB(143, 224, 255), ZIndex = 6 }, row)
+		text({ Size = UDim2.new(0, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.X, Text = "·", TextSize = 13, TextColor3 = Color3.fromRGB(120, 110, 140), ZIndex = 6 }, row)
+		if goldIcon then make("ImageLabel", { Size = UDim2.new(0, 14, 0, 14), BackgroundTransparency = 1, Image = goldIcon, ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, row) end
+		resGold = text({ Size = UDim2.new(0, 0, 1, 0), AutomaticSize = Enum.AutomaticSize.X, Text = "0", TextSize = 13, TextColor3 = CREAM, ZIndex = 6 }, row)
+	end
 	local close = make("TextButton", { Size = UDim2.new(0, 76, 0, 32), Position = UDim2.new(1, -92, 0, 12), BackgroundColor3 = Color3.fromRGB(58, 42, 18), Text = "Close", TextSize = 13, Font = Enum.Font.GothamBold, TextColor3 = CREAM, ZIndex = 6 }, panel)
 	round(close, 12)
 	make("UIStroke", { Color = GOLD, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, close)
@@ -392,7 +406,8 @@ function UI.Build(panel)
 
 	function UI.Refresh()
 		gemStrokes = {} -- (아래에서 보석을 다시 만들며 새로 담는다: 지워진 보석의 테두리가 남지 않게)
-		resLabel.Text = string.format("🔷 %d · 💰 %s", attr("GuardStones") or 0, commas(attr("Gold") or 0))
+		resStone.Text = (stoneIcon and "" or "🔷 ") .. tostring(attr("GuardStones") or 0)
+		resGold.Text = (goldIcon and "" or "💰 ") .. commas(attr("Gold") or 0)
 		for i, s in ipairs(sockets) do
 			local z = slotZone(i)
 			local lv = attr("AugSlotLv_" .. i) or 0

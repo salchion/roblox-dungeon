@@ -378,8 +378,13 @@ function layoutCompact(viewport)
 	pillShop.Position = UDim2.new(1, -(12 + 116 + 6 + 92 + 6), 0, PILL_Y) -- 랭킹 버튼 왼쪽 (위 줄)
 	pillShop.Visible = lobbyOn and player:GetAttribute("UnlockShop") == true -- (11-29) 상점은 뽑기 미션(4번째)이 시작되는 순간부터 (메뉴 버튼 줄과 같은 규칙: TutorialService 가 UnlockShop 을 켠다)
 	zoomIn.Visible, zoomOut.Visible = true, true
-	local partyTitle = partyPanel and partyPanel:FindFirstChildOfClass("TextLabel")
-	pillParty.Text = partyTitle and partyTitle.Text ~= "" and ("👥 " .. partyTitle.Text) or "👥 Party"
+	-- (12-03) 파티 버튼 글자: 파티 창 제목을 이름으로 찾고, 아직 글자가 안 들어간 기본값("Label")이면 "Party" 로.
+	--   예전엔 첫 번째 TextLabel 을 그대로 썼는데, 파티 정보가 한 번도 안 오면(혼자 놀 때) 그 칸이 기본값 "Label" 이라
+	--   폰에서 "👥 Label" 이 보이고 [번역 누락] 줄까지 찍혔다.
+	local partyTitle = partyPanel and (partyPanel:FindFirstChild("PartyTitle") or partyPanel:FindFirstChildOfClass("TextLabel"))
+	local partyName = partyTitle and partyTitle.Text or ""
+	if partyName == "" or partyName == "Label" then partyName = "Party" end
+	pillParty.Text = "👥 " .. partyName
 	local function tint(button, on)
 		button.BackgroundColor3 = on and Color3.fromRGB(62, 96, 196) or Color3.fromRGB(34, 40, 70)
 	end

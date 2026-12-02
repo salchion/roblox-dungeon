@@ -8,6 +8,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
+local okIcon, Icon = pcall(function() return require(ReplicatedStorage:WaitForChild("IconTable", 5)) end) -- (12-03) 손그림 아이콘 표: 없거나 깨지면 이모지 그대로
+if not okIcon or type(Icon) ~= "table" then Icon = nil end
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -44,9 +46,17 @@ local root = make("Frame", {
 }, gui)
 local rootScale = make("UIScale", {}, root)
 
-local powerText = label({
-	Size = UDim2.new(1, 0, 0, 30), Text = "", TextSize = 28, RichText = true, TextXAlignment = Enum.TextXAlignment.Center,
-}, root)
+local powerText -- (아래에서 만든다: 그림이 있으면 [20px 그림][숫자] 한 줄로, 없으면 예전처럼 한 줄 글자)
+local powerImage = Icon and Icon.Id("Cur_Power")
+do
+	local row = make("Frame", { Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 1 }, root)
+	make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6) }, row)
+	if powerImage then
+		make("ImageLabel", { Size = UDim2.new(0, 24, 0, 24), BackgroundTransparency = 1, Image = powerImage, ScaleType = Enum.ScaleType.Fit }, row)
+	end
+	powerText = label({ Size = powerImage and UDim2.new(0, 0, 0, 30) or UDim2.new(1, 0, 0, 30), AutomaticSize = powerImage and Enum.AutomaticSize.X or Enum.AutomaticSize.None,
+		Text = "", TextSize = 28, RichText = true, TextXAlignment = powerImage and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center }, row)
+end
 
 local barBack = make("Frame", {
 	Size = UDim2.new(1, 0, 0, 20), Position = UDim2.new(0, 0, 0, 32), BackgroundColor3 = Color3.fromRGB(46, 36, 28), BorderSizePixel = 0,
@@ -72,7 +82,7 @@ local function refresh()
 	local maxed = level >= Config.Level.Max
 	local blocked = not maxed and level >= Config.GetLevelCap(player:GetAttribute("GatePassed") or 0)
 	local power = player:GetAttribute("Power") or 0
-	powerText.Text = string.format("⚡ <font color='#ffe16e'>%s</font> <font size='15' color='#cfd6f0'>Power</font>", comma(power))
+	powerText.Text = (powerImage and "" or "⚡ ") .. string.format("<font color='#ffe16e'>%s</font> <font size='15' color='#cfd6f0'>Power</font>", comma(power))
 	if maxed then
 		-- 최대 레벨 이후: 경험치 막대가 "패러건 막대"로 바뀐다 (디아블로 3 처럼 파란빛 막대가 차서 포인트가 쌓인다). 막대가 다 차면 포인트 +1 이고 다시 0 부터.
 		local pxp, pneed = player:GetAttribute("ParagonXp") or 0, math.max(1, player:GetAttribute("ParagonXpNeeded") or 1)

@@ -182,7 +182,7 @@ local function rebuild()
 			if done then
 				makeLabel({ Size = UDim2.new(0, 190, 1, 0), Position = UDim2.new(1, -196, 0, 0), Text = string.format("📖 complete · dmg +%d%%", math.floor((Config.Codex.ZoneBonus or 0) * 100 + 0.5)), TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(120, 255, 140), TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd }, head)
 			else
-				-- 11-30: 완성 조건 = 그 구역 몬스터 총 N마리(관문 3바퀴) + 종류별 1마리씩 + 군주. 숫자만 보여서 번역 키를 늘리지 않는다
+				-- 11-30: 완성 조건 = 그 구역 몬스터 총 N마리(Config.Codex.ZoneKillsNeeded) + 종류별 1마리씩 + 군주. 숫자만 보여서 번역 키를 늘리지 않는다
 				local need = Config.Codex.ZoneKillsNeeded and Config.Codex.ZoneKillsNeeded[zone] or 0
 				if need > 0 then
 					local got, missingType = 0, false

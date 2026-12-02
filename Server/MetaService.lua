@@ -387,7 +387,7 @@ local function zoneCodexDone(state, zone)
 		if (state.Codex.ZoneKills[zone .. ":" .. key] or 0) <= 0 then return false end
 	end
 	if not any or (state.Codex.Boss[tostring(zone)] or 0) <= 0 then return false end
-	-- 11-30 종태 님: "한 마리씩 잡아서 도감 오픈하는 게 조건이면 너무 쉬워" -> 그 구역에서 정해진 마릿수(관문 3바퀴)를 잡아야 완성
+	-- 11-30 종태 님: "한 마리씩 잡아서 도감 오픈하는 게 조건이면 너무 쉬워" -> 그 구역에서 정해진 마릿수를 잡아야 완성 (12-03: 1구역 120 -> 400, 관문 3바퀴 + 처치 속도 보정)
 	local need = Config.Codex.ZoneKillsNeeded and Config.Codex.ZoneKillsNeeded[zone] or 1
 	return zoneKillTotal(state, zone) >= need
 end

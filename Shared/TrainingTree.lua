@@ -9,6 +9,8 @@
 -- PlayerClient 가 BuildAll(env) 을 부른다 (PlayerClient 가 용량 / 지역 변수 한도에 가까워서 따로 뺐다).
 
 local M = {}
+local okIcon, Icon = pcall(function() return require(script.Parent:WaitForChild("IconTable", 5)) end) -- (12-03) 스킬 칸 손그림 아이콘: 없거나 깨지면 이모지 그대로
+if not okIcon or type(Icon) ~= "table" then Icon = nil end
 -- 남은 시간 글자만 매초 바꾼다 (예전: 메뉴가 열린 채 성장 탭이면 1초마다 탭 전체를 지우고 다시 그려 0.2~0.4초 끊김)
 --   M.Live = { { Object, Fn } }: Fn() -> 새 글자, 끝났으면 (글자, true)
 M.Live = {}
@@ -281,8 +283,13 @@ local function drawSkills(env, C)
 		local level = meta and meta.Skills and meta.Skills[key] or 1
 		local remaining = env.UpgradeRemaining(key)
 		local state = level >= U.MaxLevel and "done" or (remaining and "active" or "open")
-		C.node(colX("Skill", 0.5), 52 + (index - 1) * 46, cfg.Icon, skillColor(key), state, level / U.MaxLevel, string.format("<b>%s</b>", cfg.Name),
+		local socket = C.node(colX("Skill", 0.5), 52 + (index - 1) * 46, cfg.Icon, skillColor(key), state, level / U.MaxLevel, string.format("<b>%s</b>", cfg.Name),
 			remaining and function() local r = env.UpgradeRemaining(key) or 0 return "⏳ " .. Config.FormatDuration(r), r <= 0 end or string.format("%sLv.%d / %d", (not cfg.Passive and cfg.Key) and ("[" .. cfg.Key .. "] ") or "", level, U.MaxLevel), isSel("Skill", key), COLS.Skill[2] - COLS.Skill[1], pick(env, "Skill", key))
+		-- (12-03) 그림이 있으면 칸 안 이모지를 그림으로 덮는다 (블레이드 블룸 / 응급 치료 / 데드아이 / 기운 집중)
+		if Icon and socket then
+			local glyph = socket:FindFirstChildOfClass("TextLabel")
+			if glyph then pcall(Icon.Cover, glyph, "Skill_" .. key) end
+		end
 	end
 end
 
