@@ -3018,7 +3018,13 @@ function useSkill(skillKey)
 			return
 		end
 	end
-	Remotes.Skill:FireServer("Use", skillKey, getAimPoint(UserInputService:GetMouseLocation()))
+	-- (12-04) 마우스가 없으면 스킬 조준점 = 화면 가운데
+	local screenPoint = UserInputService:GetMouseLocation()
+	if not UserInputService.MouseEnabled then
+		local view = camera and camera.ViewportSize or Vector2.new(1280, 720)
+		screenPoint = Vector2.new(view.X * 0.5, view.Y * 0.5)
+	end
+	Remotes.Skill:FireServer("Use", skillKey, getAimPoint(screenPoint))
 end
 
 Remotes.Skill.OnClientEvent:Connect(function(action, skillKey, cooldown)
@@ -3194,6 +3200,12 @@ RunService.Heartbeat:Connect(function()
 			nextAttack = now + attackCooldown()
 			fireAt(lockTarget.Part.Position)
 		end
+	elseif settings.PadFiring and not player:GetAttribute("ModalOpen") then
+		-- (12-04) 게임패드 R2 사격: 화면 가운데(카메라 정면), 마우스가 있으면 마우스 자리
+		nextAttack = now + attackCooldown()
+		local view = camera and camera.ViewportSize or Vector2.new(1280, 720)
+		local point = UserInputService.MouseEnabled and UserInputService:GetMouseLocation() or Vector2.new(view.X * 0.5, view.Y * 0.5)
+		attack(point)
 	end
 end)
 
@@ -3266,6 +3278,12 @@ RunService.RenderStepped:Connect(function(dt)
 	if player:GetAttribute("ModalOpen") ~= modalOpen then player:SetAttribute("ModalOpen", modalOpen) end -- (무기 슬롯 바 같은 다른 화면이 큰 창이 열렸는지 알 수 있게)
 	local position = UserInputService:GetMouseLocation()
 	local show = hasMouse and not modalOpen and player.Character ~= nil and not isMouseOverButton(position)
+	if not hasMouse and UserInputService.GamepadEnabled and not modalOpen and player.Character ~= nil then
+		-- (12-04) 콘솔: 마우스가 없어도 조준점이 보이게 화면 가운데에 십자선
+		show = true
+		local view = camera and camera.ViewportSize or Vector2.new(1280, 720)
+		position = Vector2.new(view.X * 0.5, view.Y * 0.5)
+	end
 
 	UserInputService.MouseIconEnabled = not show
 	crosshair.Visible = show
@@ -3616,4 +3634,9 @@ do
 		end
 	end)
 end
+
+-- (12-04) 게임패드 / 콘솔 조작 (배치표 = Shared/PadBind.lua · Docs/PAD_CONTROLS.md)
+require(ReplicatedStorage:WaitForChild("PadBind")).Attach({
+	Settings = settings, Attack = attack, ToggleAuto = toggleAuto, Dash = slide, UseSkill = useSkill, Menu = toggleMenu,
+})
 end

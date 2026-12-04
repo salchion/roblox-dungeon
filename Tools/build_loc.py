@@ -32,6 +32,10 @@ FIX = {
         (r"유휴 상태", "방치"), (r"유휴", "방치"),
         (r"자동 약탈", "자동 줍기"),  # (게임 안 표기 "Auto-Loot" = 자동 줍기에 맞춘다)
         (r"· (?:레코드?|Rec\.) ⚡", "· 권장 ⚡"),
+        # (12-04 코드 전수점검) 용어 / 표기 통일: 같은 대상을 두 이름으로 부르던 줄
+        (r"최종 군주", "최후의 군주"),          # 배너 · 포탈 2줄만 남아 있던 표기
+        (r"레벨\.(?=\{number\d+\})", "Lv."),   # "레벨.{n}" (Lv. 를 바꾸면서 마침표가 남은 5줄)
+        (r"최적: 구역", "가장 먼 구역"),        # "Field (best: Zone 11)" = 가장 먼 구역이 자연스럽다 (4줄)
     ],
     "ja": [
         (r"畑の入り口", "フィールドの入り口"), (r"畑を準備中", "フィールドを準備中"), (r"畑の準備中", "フィールドの準備中"),
@@ -45,6 +49,15 @@ FIX = {
 # 원문 하나만 콕 집어 고치는 것 (언어별 전체 번역문)
 OVERRIDE = {
     "Zone {number1} · Execute  ": {"ko": "구역 {number1} · 처형", "ja": "ゾーン {number1} · 処刑"},
+    # (12-04 코드 전수점검) 한국어 톤 통일: 높임말(~습니다)이 섞여 있던 자주 뜨는 알림을 나머지 문장과 같은 해요체로
+    "💰 A Golden Goblin appeared in Zone {number1} · Meadow! Catch it for a jackpot! ({number2}s)": {
+        "ko": "💰 골든 고블린이 구역 {number1} · 초원에 나타났어요! 잡으면 대박을 얻을 수 있어요! ({number2}초)"},
+    "A new dungeon theme can now appear (Ice Fortress, Level {number1}+). Pick a depth: deeper means better drop odds and tougher bosses. A marker now points to the gate.": {
+        "ko": "새로운 던전 테마가 나타날 수 있어요 (얼음 요새, 레벨 {number1}+). 깊이를 골라요: 더 깊을수록 더 좋은 드롭 확률과 더 강한 보스를 만날 수 있어요. 이제 마커가 게이트를 가리켜요."},
+    "Loading the world...  ·  Press Q to dash. Narrowly dodging enemy shots gives a bonus.": {
+        "ko": "세계 로딩 중... · Q를 눌러 대시해요. 적의 공격을 간발의 차로 피하면 보너스를 받아요."},
+    "Good to know for the field: press Q to burst forward in your moving direction ({number1} in a row, recharges every {number2}s). Narrowly dodge enemy shots for a bonus!": {
+        "ko": "필드에서 유용해요: Q를 누르면 이동 방향으로 돌진해요 ({number1}회 연속 사용 가능, {number2}초마다 재충전). 적의 공격을 간발의 차로 피하면 보너스를 받아요!"},
 }
 
 def fix(lang, src, tr):

@@ -171,6 +171,19 @@ function closeOtherWindows(keep)
 	end
 end
 
+-- 버튼을 누른 것과 같은 일 (게임패드 버튼도 이 함수를 부른다: MenuDockClient 맨 아래 PadBind)
+local function openDef(def)
+	closeOtherWindows(def.Window)
+	menuOpen = false -- (폰: 고르면 메뉴가 접힌다)
+	if def.LobbySignal and player:GetAttribute("Zone") == "Lobby" then
+		player:SetAttribute(def.LobbySignal, os.clock()) -- 마을에서는 무기 버튼이 곧바로 강화 창을 연다 (메뉴의 무기 탭은 고르기만 되고 강화는 못 한다)
+	elseif def.Tab then
+		player:SetAttribute("OpenMenuTab", def.Tab .. "|" .. tostring(os.clock())) -- (뒤에 시각을 붙여 매번 값이 달라지게: 같은 값을 다시 넣으면 변화 신호가 안 와서 "껐다 바로 다시 켜기"가 안 됐다)
+	else
+		player:SetAttribute(def.Signal, os.clock())
+	end
+end
+
 local function build(index, def)
 	local button = Instance.new("TextButton")
 	button.Name = "Dock" .. def.Text
@@ -315,21 +328,24 @@ local function build(index, def)
 		TweenService:Create(scale, TweenInfo.new(0.1), { Scale = 1 }):Play()
 	end)
 	button.Activated:Connect(function()
-		closeOtherWindows(def.Window)
 		scale.Scale = 0.92
 		TweenService:Create(scale, TweenInfo.new(0.15, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
-		menuOpen = false -- (폰: 고르면 메뉴가 접힌다)
-		if def.LobbySignal and player:GetAttribute("Zone") == "Lobby" then
-			player:SetAttribute(def.LobbySignal, os.clock()) -- 마을에서는 무기 버튼이 곧바로 강화 창을 연다 (메뉴의 무기 탭은 고르기만 되고 강화는 못 한다)
-		elseif def.Tab then
-			player:SetAttribute("OpenMenuTab", def.Tab .. "|" .. tostring(os.clock())) -- (뒤에 시각을 붙여 매번 값이 달라지게: 같은 값을 다시 넣으면 변화 신호가 안 와서 "껐다 바로 다시 켜기"가 안 됐다)
-		else
-			player:SetAttribute(def.Signal, os.clock())
-		end
+		openDef(def)
 	end)
 end
 
 for index, def in ipairs(BUTTONS) do build(index, def) end
+
+-- (12-04 @PennyMcDev 피드백) 게임패드 / 콘솔: 창을 패드 버튼으로도 연다 (버튼을 누른 것과 같은 길)
+--   DPadDown = Stats · ButtonL2 = Sets · ButtonR3 = Codex · ButtonL3 = Pets (키보드 T / Y / J / P 와 같음)
+for signal, key in pairs({ OpenStats = Enum.KeyCode.DPadDown, OpenAug = Enum.KeyCode.ButtonL2, OpenCodex = Enum.KeyCode.ButtonR3, OpenPet = Enum.KeyCode.ButtonL3 }) do
+	for _, def in ipairs(BUTTONS) do
+		if def.Signal == signal then
+			require(ReplicatedStorage:WaitForChild("PadBind")).Bind("Pad" .. signal, key, function() openDef(def) end)
+			break
+		end
+	end
+end
 
 -- 할 일이 생겼는지 0.5초마다 확인해서 빨간 점을 켜고 끈다 (골드는 자주 바뀌어서 이벤트 대신 주기 확인)
 local function refreshDots()

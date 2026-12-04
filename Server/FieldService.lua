@@ -2547,7 +2547,16 @@ local function warp(player, zone)
 	shield.Parent = player.Character
 	game:GetService("Debris"):AddItem(shield, 1.6)
 	task.delay(1, function()
-		if not player.Parent or not getAliveParts(player) or player:GetAttribute("Zone") == "Dungeon" then return end
+		-- 워프가 실제로 실행되지 않았으면(던전에 들어갔거나 몸이 사라짐) 낸 요금을 돌려준다: 예전엔 골드만 나가고 이동은 안 됐다 (12-04)
+		local cancel = not player.Parent or not getAliveParts(player) or player:GetAttribute("Zone") == "Dungeon"
+		if cancel then
+			if cost > 0 and player.Parent then
+				player:SetAttribute("Gold", (player:GetAttribute("Gold") or 0) + cost)
+				notify(player, string.format("💰 Warp canceled -%d G refunded", cost))
+			end
+			lastWarp[player] = nil -- (요금만 나가고 못 갔으니 바로 다시 시도할 수 있게)
+			return
+		end
 		local before = getAliveParts(player) -- (워프 직전의 대시 잔여 속도를 지우다: 새 위치에서 그 방향으로 계속 밀린다)
 		if before then
 			before.AssemblyLinearVelocity = Vector3.zero

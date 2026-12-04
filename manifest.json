@@ -428,6 +428,13 @@
       "overwrite": true
     },
     {
+      "path": "Shared/PadBind.lua",
+      "parent": "ReplicatedStorage",
+      "name": "PadBind",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
       "path": "Shared/FireDemo.lua",
       "parent": "ReplicatedStorage",
       "name": "FireDemo",
@@ -550,6 +557,20 @@
       "path": "Server/DungeonRushGimmicks.lua",
       "parent": "ServerScriptService/Modules",
       "name": "DungeonRushGimmicks",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
+      "path": "Server/DungeonBossPatterns.lua",
+      "parent": "ServerScriptService/Modules",
+      "name": "DungeonBossPatterns",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
+      "path": "Server/DungeonFinish.lua",
+      "parent": "ServerScriptService/Modules",
+      "name": "DungeonFinish",
       "class": "ModuleScript",
       "overwrite": true
     },

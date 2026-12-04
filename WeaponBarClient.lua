@@ -305,3 +305,26 @@ task.spawn(function()
 		place(false) -- 지금 자리가 다른 UI 와 겹치게 되었으면 다시 찾는다
 	end
 end)
+
+-- (12-04 @PennyMcDev 피드백) 게임패드 / 콘솔: 십자키 좌 · 우로 무기를 바꾼다 (키보드 1~0 과 같은 equip)
+do
+	local PadBind = require(ReplicatedStorage:WaitForChild("PadBind"))
+	local function cycle(step)
+		local level = player:GetAttribute("WeaponLevel") or 0
+		local count = math.min(#ORDER, Config.GetUnlockedCount(level))
+		if count < 1 then return end
+		local current = player:GetAttribute("WeaponType") or "Pistol"
+		local at = 1
+		for index = 1, count do
+			if ORDER[index] == current then at = index break end
+		end
+		for _ = 1, count do -- 열린 것 중에서만 한 칸씩 (잠긴 무기는 건너뛴다)
+			at += step
+			if at > count then at = 1 elseif at < 1 then at = count end
+			if ORDER[at] ~= current then break end
+		end
+		equip(at)
+	end
+	PadBind.Bind("PadWeaponPrev", Enum.KeyCode.DPadLeft, function() cycle(-1) end)
+	PadBind.Bind("PadWeaponNext", Enum.KeyCode.DPadRight, function() cycle(1) end)
+end
