@@ -727,12 +727,16 @@ local function layoutPhoneSkills(viewport)
 	end
 
 	local slotPx = 62 * ds
-	local radius = jr + slotPx / 2 + 12
-	local step = math.deg(2 * math.asin(math.min(1, (slotPx + 8) / (2 * radius))))
 	local items = {}
 	for _, slot in ipairs(slots) do table.insert(items, slot) end
 	table.insert(items, auto)
-	local angle = 195 -- 왼쪽 약간 아래에서 시작해 위쪽으로 (점프 버튼의 왼쪽 위를 감싼다)
+	-- (12-04) 칸은 네모라서 원 기준 간격(slotPx + 8)으로는 45도 근처에서 모서리끼리 겹쳤고, 호가 점프 버튼 오른쪽(약 40도)까지 돌아
+	--   마지막 칸(자동 공격)이 화면 오른쪽 끝에 밀려 점프 버튼과 겹쳤다 (640x360: 겹친 넓이 126px², 896x414: 194px²).
+	--   호를 195도(왼쪽 아래) ~ 90도(바로 위)로 고정하고, 칸 대각선(√2) 기준 간격과 점프 버튼 네모 모서리를 피하는 반지름 중 큰 값을 쓴다.
+	local ARC_START, ARC_END = 195, 90
+	local step = (ARC_START - ARC_END) / math.max(1, #items - 1)
+	local radius = math.max((slotPx * 1.4142 + 6) / (2 * math.sin(math.rad(step / 2))), (jr + slotPx / 2) * 1.4142 + 6)
+	local angle = ARC_START -- 왼쪽 약간 아래에서 시작해 위쪽으로 (점프 버튼의 왼쪽 위를 감싼다)
 	local firstPx, firstPy
 	for _, item in ipairs(items) do
 		local rad = math.rad(angle)
