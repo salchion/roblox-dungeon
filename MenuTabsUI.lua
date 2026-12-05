@@ -145,9 +145,14 @@ function MenuTabs.Init(env)
 			local inLobby = player:GetAttribute("Zone") == "Lobby"
 			local maxed = level >= Config.Weapon.MaxLevel
 			local okCost, upCost = pcall(Config.GetEnhanceCost, level)
+			-- 튜토리얼: 서버(WeaponService.Enhance)와 같은 규칙으로 실제로 내는 값을 보여 준다 (처음 +3까지 무료, 진화 미션은 할인가)
+			local freeNow = player:GetAttribute("TutorialFree") == true and level < 3
+			local tutorialCost = player:GetAttribute("TutorialEnhanceCost")
+			if okCost and not freeNow and tutorialCost then upCost = math.min(upCost, tutorialCost) end
+			local costText = freeNow and "<font color='#78ff8c'>Free</font>" or string.format("<font color='#ffd966'>💰 %s G</font>", okCost and tostring(upCost) or "?")
 			makeLabel({ Size = UDim2.new(1, -230, 1, 0), Position = UDim2.new(0, 14, 0, 0), RichText = true, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left,
 				Text = maxed and "🔨 <b>Weapon Upgrade</b>  <font color='#ffd966'>MAX</font>"
-					or string.format("🔨 <b>Weapon Upgrade</b>  <font color='#bbbbcc'>+%d → +%d</font>  <font color='#ffd966'>💰 %s G</font>", level, level + 1, okCost and tostring(upCost) or "?") }, row)
+					or (string.format("🔨 <b>Weapon Upgrade</b>  <font color='#bbbbcc'>+%d → +%d</font>  ", level, level + 1) .. costText) }, row)
 			local go = makeButton({
 				Size = UDim2.new(0, 190, 0, 34), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), TextSize = 12, Font = Enum.Font.GothamBlack,
 				Text = maxed and "MAX" or (inLobby and (can and "🔨 Upgrade now!" or "🔨 Open Upgrade") or "Upgrade in town"),
