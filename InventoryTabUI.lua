@@ -314,10 +314,11 @@ local function buildInventoryTab(state)
 		if not def then return end
 		local active = (pieces or 0) >= 2
 		local z = math.max(6, (tile.ZIndex or 1) + 5) -- (칸보다 위에: 장착 칸은 ZIndex 9 + 메달 10~13 이라 예전 고정값 6 이면 배지가 칸 뒤로 숨어 초록 귀퉁이만 보였다)
-		local badge = create("Frame", { Size = UDim2.new(0, 20, 0, 20), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -3, 0, 3), BackgroundColor3 = def.Color, BorderSizePixel = 0, ZIndex = z, Active = false }, tile)
+		-- (12-05 시안 ③ 조정) 세트 표시는 남기되 작게: 2개 미만이면 흐리게
+		local badge = create("Frame", { Size = UDim2.new(0, 15, 0, 15), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -4, 0, 4), BackgroundTransparency = active and 0 or 0.45, BackgroundColor3 = def.Color, BorderSizePixel = 0, ZIndex = z, Active = false }, tile)
 		create("UICorner", { CornerRadius = UDim.new(1, 0) }, badge)
 		local stroke = create("UIStroke", { Color = active and Color3.new(1, 1, 1) or Color3.fromRGB(22, 18, 44), Thickness = active and 2 or 1.8, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, badge)
-		makeLabel({ Size = UDim2.new(1, 0, 1, 0), Text = def.Icon or "★", TextSize = 12, TextWrapped = false, AutoLocalize = false, ZIndex = z + 1 }, badge)
+		makeLabel({ Size = UDim2.new(1, 0, 1, 0), Text = def.Icon or "★", TextSize = 9, TextWrapped = false, AutoLocalize = false, ZIndex = z + 1 }, badge)
 	end
 
 	local SLOT_ICONS = { Armor = "🛡", Gloves = "🧤", Boots = "👢", Weapon = "🔫", Helmet = "⛑", Ring = "💍", Necklace = "📿" }
@@ -384,10 +385,15 @@ local function buildInventoryTab(state)
 			buildIcon, buildColor = first.Icon or "★", first.Color
 		end
 		local setsLine = {}
-		for _, r in ipairs(ranked) do
+		for index, r in ipairs(ranked) do -- (12-05 시안 ④) 장착한 세트를 짧은 칩으로: 3개까지, 나머지는 "+N", 끝에 자세히 (Y)
 			local def = Config.Sets[r[1]]
-			table.insert(setsLine, string.format("%s <font color='#%s'><b>%d/6</b></font>", def.Icon or "★", r[2] >= 2 and "78ff8c" or "aab0cc", math.min(6, r[2])))
+			if index <= 3 then
+				table.insert(setsLine, string.format("%s <font color='#%s'><b>%d/6</b></font>", def.Icon or "★", r[2] >= 2 and "78ff8c" or "aab0cc", math.min(6, r[2])))
+			elseif index == 4 then
+				table.insert(setsLine, string.format("<font color='#aab0cc'>+%d</font>", #ranked - 3))
+			end
 		end
+		if #setsLine > 0 then table.insert(setsLine, "<font color='#8a90b0'>(Y)</font>") end
 		-- 한 줄로 합친 위 띠: 빌드 이름 + 세트 + 추천 한 가지 | ⚡ 전투력 · [⚡ 최강 장착] · [🧹 정리 ▼]
 		--   (예전: "장착 방식" 줄(칩 3개 + 분해 버튼 3개)과 이 띠가 두 줄로 따로 있어 글자가 작고 눈이 갈 곳이 많았다)
 		-- 다크 포지 띠 (높이 54): 빌드 이름 + 세트 | [배지] [끼기] | ⚡ 전투력 상자 · [⚡ 최강 장착] · [🧹 정리 ▼]
@@ -399,19 +405,10 @@ local function buildInventoryTab(state)
 		create("UIStroke", { Color = buildColor, Thickness = 2 }, disc)
 		makeLabel({ Size = UDim2.new(1, 0, 1, 0), Text = buildIcon, TextSize = 20 }, disc)
 		makeLabel({ Size = UDim2.new(0, 200, 0, 22), Position = UDim2.new(0, 56, 0, 6), RichText = true, Text = buildName, TextSize = 17, Font = Enum.Font.GothamBlack, TextXAlignment = Enum.TextXAlignment.Left }, guide)
-		makeLabel({ Size = UDim2.new(0, 200, 0, 18), Position = UDim2.new(0, 56, 0, 29), RichText = true, Text = #setsLine > 0 and table.concat(setsLine, " · ") or "", TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(205, 225, 240) }, guide)
-		do -- 배지 + [끼기]
-			local holder = create("Frame", { Size = UDim2.new(0, 220, 0, 30), Position = UDim2.new(0, 262, 0.5, -15), BackgroundTransparency = 1 }, guide)
-			create("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, holder)
-			local color = tipColor or Color3.fromRGB(150, 210, 160)
-			local badge = makeLabel({ Size = UDim2.new(0, 0, 0, 26), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 1, RichText = true, Text = tip or "✔ Currently worn", TextSize = 13, Font = Enum.Font.GothamBlack,
-				TextColor3 = color, BackgroundTransparency = 0, BackgroundColor3 = color:Lerp(Color3.fromRGB(16, 18, 30), 0.8) }, holder)
-			rounded(badge, 13)
-			create("UIStroke", { Color = color, Thickness = 1.5, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, badge)
-			create("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }, badge)
-		end
+		makeLabel({ Size = UDim2.new(0, 236, 0, 18), Position = UDim2.new(0, 56, 0, 29), RichText = true, Text = #setsLine > 0 and table.concat(setsLine, " · ") or "", TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, TextWrapped = false, TextColor3 = Color3.fromRGB(205, 225, 240) }, guide)
+		-- (12-05 시안 ②) "더 좋은 장비" 배지는 없앴다: [⚡ 자동 장착] 버튼 옆 +N 하나로 합쳤다 (예전엔 배지 · 상세 창 아래 줄 · 버튼 빛 3곳이 같은 말을 했다)
 		do -- ⚡ 전투력 상자 (금테)
-			local box = create("Frame", { Size = UDim2.new(0, 150, 0, 40), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -216, 0.5, 0), BackgroundColor3 = Color3.fromRGB(34, 30, 22), BorderSizePixel = 0 }, guide)
+			local box = create("Frame", { Size = UDim2.new(0, 150, 0, 40), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -252, 0.5, 0), BackgroundColor3 = Color3.fromRGB(34, 30, 22), BorderSizePixel = 0 }, guide)
 			rounded(box, 10)
 			create("UIStroke", { Color = Color3.fromRGB(225, 180, 80), Thickness = 1.5 }, box)
 			makeLabel({ Size = UDim2.new(1, -54, 1, 0), Position = UDim2.new(0, 8, 0, 0), Text = "⚡ " .. commas(player:GetAttribute("Power") or 0), TextSize = 20, Font = Enum.Font.GothamBlack, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(255, 217, 102) }, box)
@@ -434,6 +431,14 @@ local function buildInventoryTab(state)
 				Remotes.Inventory:FireServer("AutoEquip")
 			end)
 			rounded(b, 12)
+			if bestGain and bestGain > 0 then -- (12-05 시안 ②) 끼면 오르는 ⚡ 를 버튼 오른쪽에 작은 초록 칩 하나로
+				b.Size = UDim2.new(0, 146, 0, 34)
+				create("UIPadding", { PaddingRight = UDim.new(0, 44) }, b) -- (번역 키는 그대로 "⚡ Auto-equip": 칩 자리만 비운다)
+				local gainChip = makeLabel({ Size = UDim2.new(0, 0, 0, 20), AutomaticSize = Enum.AutomaticSize.X, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 38, 0.5, 0), Text = "+" .. commas(bestGain), -- (UIPadding 44 만큼 안쪽이라 +38 = 버튼 끝에서 6)
+					TextSize = 12, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(20, 60, 30), BackgroundTransparency = 0, BackgroundColor3 = Color3.fromRGB(200, 255, 215), AutoLocalize = false, ZIndex = (b.ZIndex or 1) + 1 }, b)
+				rounded(gainChip, 10)
+				create("UIPadding", { PaddingLeft = UDim.new(0, 5), PaddingRight = UDim.new(0, 5) }, gainChip)
+			end
 			if better then
 				local glow = create("UIStroke", { Color = Color3.fromRGB(200, 255, 215), Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
 				TweenService:Create(glow, TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Transparency = 0.7 }):Play()
@@ -522,7 +527,7 @@ local function buildInventoryTab(state)
 				cam.CFrame = CFrame.lookAt(pivot.Position + Vector3.new(0, 1.2, 12.5), pivot.Position + Vector3.new(0, 0.4, 0))
 			end)
 		end
-		makeLabel({ Size = UDim2.new(1, 0, 0, 20), Position = UDim2.new(0, 0, 0, 4), Text = "⚡ " .. commas(player:GetAttribute("Power") or 0), TextSize = 14, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(255, 225, 110), ZIndex = 5 }, left)
+		-- (12-05 시안 ①) 전투력은 위 금색 상자 하나만 (여기 있던 같은 숫자는 지웠다)
 	end
 	local function slotBox(slotKey, x, y)
 		local item = equipped[slotKey]
@@ -558,7 +563,7 @@ local function buildInventoryTab(state)
 			iconDisc(Config.Gear.RarityColors[rarity], SLOT_ICONS[slotKey], rarity)
 			local canUp = item.Level < Config.Gear.MaxLevel and (player:GetAttribute("Gold") or 0) >= Config.GetGearCost(item.Slot, item.Rarity, item.Level)
 			makeLabel({ Size = UDim2.new(1, -6, 0, 14), Position = UDim2.new(0, 3, 1, -17), RichText = true, TextSize = 11, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(255, 220, 120), ZIndex = 10,
-				Text = canUp and string.format("+%d <font color='#78ff8c'>▲</font>", item.Level) or (item.Level > 0 and string.format("+%d", item.Level) or "") }, box) -- (+0 은 강화할 수 있을 때만 적는다)
+				Text = item.Level > 0 and (canUp and string.format("+%d <font color='#78ff8c'>▲</font>", item.Level) or string.format("+%d", item.Level)) or "" }, box) -- (12-05 시안 ⑤) 강화 안 된 칸은 숫자를 숨긴다 -- (+0 은 강화할 수 있을 때만 적는다)
 			if item.Set then setDecor(box, item.Set, setCounts[item.Set]) end
 			if item.Unique then
 				makeLabel({ Size = UDim2.new(0, 14, 0, 14), Position = UDim2.new(0, 3, 0, 3), Text = "★", TextSize = 11, TextColor3 = Color3.fromRGB(255, 184, 77), ZIndex = 11 }, box)
@@ -590,89 +595,7 @@ local function buildInventoryTab(state)
 			TextColor3 = petLevel > 0 and Color3.fromRGB(255, 225, 110) or Color3.fromRGB(150, 150, 175), ZIndex = 10 }, box)
 	end
 
-	-- ---------- 왼쪽 아래: 내 세트 (모으는 중) ----------
-	do
-		makeLabel({ Size = UDim2.new(1, -16, 0, 18), Position = UDim2.new(0, 10, 0, 262), Text = "🧩 My sets", TextSize = 13, Font = Enum.Font.GothamBlack, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(255, 217, 102) }, left)
-		local list = create("ScrollingFrame", { Size = UDim2.new(1, -12, 1, -288), Position = UDim2.new(0, 6, 0, 282), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
-			CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y }, left)
-		create("UIListLayout", { Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, list)
-		-- 가진 세트 (착용 + 가방): 어느 부위를 가졌는지
-		local ownedSlots = {}
-		for _, item in ipairs(state.Items) do
-			if item.Set and Config.Sets[item.Set] then
-				ownedSlots[item.Set] = ownedSlots[item.Set] or {}
-				ownedSlots[item.Set][item.Slot] = true
-			end
-		end
-		local keys = {}
-		for _, key in ipairs(Config.Sets.ZoneKeys) do if ownedSlots[key] then table.insert(keys, key) end end
-		table.sort(keys, function(a, b)
-			local ca, cb = setCounts[a] or 0, setCounts[b] or 0
-			if ca ~= cb then return ca > cb end
-			return (Config.Sets[a].Zone or 0) > (Config.Sets[b].Zone or 0)
-		end)
-		if #keys == 0 then
-			makeLabel({ Size = UDim2.new(1, -8, 0, 54), Text = "Set gear drops in the field (each zone has its own set). 2 pieces = set effect Lv.3 · 3 pieces = Lv.6 · a +1 gear option boosts an effect that's already on.", TextSize = 12, TextWrapped = true, TextColor3 = Color3.fromRGB(140, 144, 170) }, list)
-		end
-		for order, key in ipairs(keys) do
-			local def = Config.Sets[key]
-			local worn = math.min(3, setCounts[key] or 0) -- (세트 스탯 보너스는 2 / 3부위 그대로)
-			local wornAll = math.min(6, setCounts[key] or 0) -- (부위 수 0~6: 6 = 👑 각성)
-			local card = create("Frame", { Size = UDim2.new(1, -4, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = Color3.fromRGB(32, 34, 52), BorderSizePixel = 0, LayoutOrder = order }, list)
-			rounded(card, 10)
-			create("UIStroke", { Color = def.Color, Thickness = worn >= 2 and 1.8 or 1, Transparency = worn >= 2 and 0.1 or 0.55 }, card)
-			create("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 6), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 6) }, card)
-			create("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }, card)
-			local pips = {}
-			for i = 1, 6 do pips[i] = string.format("<font color='#%s'>●</font>", i <= wornAll and hex(def.Color) or "3a3c52") end
-			local aug = def.Aug and Config.AugInfo[def.Aug]
-			local effectOn = def.Zone and player:GetAttribute("AugOnZ_" .. def.Zone) == true
-			local setButton = makeButton({ Size = UDim2.new(1, 0, 0, 18), Text = "", BackgroundTransparency = 1, AutoButtonColor = false, LayoutOrder = 1 }, card, function()
-				setFilter(nil, key) -- 세트 이름을 누르면 가방이 이 세트만
-			end)
-			if def.Zone then -- ✨: 세트 효과 창에서 이 효과 보기 (메뉴를 닫고 연다)
-				local jump = makeButton({ Size = UDim2.new(0, 24, 0, 18), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Text = "✨", TextSize = 11, BackgroundColor3 = Color3.fromRGB(70, 60, 110), ZIndex = 4 }, setButton, function()
-					player:SetAttribute("OpenMenuTab", "Character:Gear|" .. tostring(os.clock())) -- (같은 탭 신호 = 메뉴 닫기)
-					player:SetAttribute("AugFocusZone", def.Zone)
-				end)
-				rounded(jump, 9)
-			end
-			makeLabel({ Size = UDim2.new(1, -72, 1, 0), RichText = true, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextTruncate = Enum.TextTruncate.AtEnd,
-				Text = string.format("%s %s  %s%s", def.Icon or "★", def.Name, table.concat(pips, ""), worn >= 2 and "  <font color='#78ff8c' size='11'>ON</font>" or "") }, setButton)
-			for _, tier in ipairs({ 2, 3 }) do
-				local parts = {}
-				for _, b in ipairs(def.Bonuses[tier] or {}) do table.insert(parts, "<font>" .. Config.FormatBonus(b.Stat, b.Value) .. "</font>") end
-				makeLabel({ Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, RichText = true, TextWrapped = true, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = 1 + tier,
-					TextColor3 = worn >= tier and Color3.fromRGB(200, 240, 210) or Color3.fromRGB(130, 134, 160),
-					Text = string.format("%s %d · %s", worn >= tier and "✔" or "○", tier, table.concat(parts, " · ")) }, card)
-			end
-			if aug then
-				makeLabel({ Size = UDim2.new(1, 0, 0, 14), RichText = true, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = 5, TextColor3 = effectOn and Color3.fromRGB(150, 230, 255) or Color3.fromRGB(130, 134, 160),
-					Text = string.format("%s %s %s", aug.Icon, aug.Name, effectOn and string.format("<font color='#78ff8c'>Lv.%d ON</font>", player:GetAttribute(def.Aug) or 0) or "<font color='#9aa'>2 pieces Lv.3 / 3 pieces Lv.6 / 6 pieces 👑 · put it in a slot (Y)</font>") }, card)
-			end
-			-- 빠진 부위: 가방에 그 세트 부위가 있으면 눌러서 바로 찾는다
-			local missing = create("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 6 }, card)
-			create("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Wraps = true, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, missing)
-			local any = false
-			for slotOrder, slot in ipairs(Config.Gear.Slots) do
-				local wornThis = equipped[slot.Key] and equipped[slot.Key].Set == key
-				if not wornThis and ownedSlots[key][slot.Key] and worn < 3 then
-					any = true
-					local chip = makeButton({ Size = UDim2.new(0, 0, 0, 20), AutomaticSize = Enum.AutomaticSize.X, Text = string.format("+ %s", SLOT_ICONS[slot.Key] or "?"), TextSize = 11, LayoutOrder = slotOrder,
-						BackgroundColor3 = Color3.fromRGB(46, 70, 52) }, missing, function()
-						setFilter(slot.Key, key) -- 가방: 이 세트의 이 부위만
-					end)
-					rounded(chip, 10)
-					create("UIPadding", { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 7) }, chip)
-				end
-			end
-			if not any then missing:Destroy() end
-			if worn < 3 and def.Zone then -- 빠진 부위가 어디서 나오는지
-				makeLabel({ Size = UDim2.new(1, 0, 0, 14), RichText = true, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = 7, TextColor3 = Color3.fromRGB(154, 215, 255),
-					Text = string.format("📍 <font>Zone %d</font> · <font>drops from field monsters and bosses</font>", def.Zone) }, card)
-			end
-		end
-	end
+	-- (12-05 시안 ④) 왼쪽 아래 "내 세트" 카드는 지웠다: 위 띠의 세트 칩 한 줄 + 세트 효과 창(Y)으로 본다. 세트로 거르기는 가방 위 세트 칩에 그대로 있다
 
 	-- ---------- 가운데: 가방 ----------
 	do
@@ -1094,13 +1017,13 @@ local function buildInventoryTab(state)
 					Text = string.format("<font color='#cfd6f0'>+%d</font>  <font color='#ffd966'>▶</font>  <font color='#78ff8c'>+%d</font>", selected.Level, selected.Level + 1) }, block)
 				makeLabel({ Size = UDim2.new(1, -16, 0, 14), Position = UDim2.new(0, 8, 0, 29), RichText = true, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left,
 					Text = string.format("%s  <font color='#78ff8c'>→ %s</font>", Config.FormatGearStat(selected.Slot, Config.GetGearStat(selected.Slot, selected.Rarity, selected.Level)), Config.FormatGearStat(selected.Slot, Config.GetGearStat(selected.Slot, selected.Rarity, selected.Level + 1))) }, block)
-				local barBack = create("Frame", { Size = UDim2.new(1, -16, 0, 16), Position = UDim2.new(0, 8, 0, 48), BackgroundColor3 = Color3.fromRGB(18, 18, 28), BorderSizePixel = 0 }, block)
+				local barBack = create("Frame", { Size = UDim2.new(1, -16, 0, 12), Position = UDim2.new(0, 8, 0, 50), BackgroundColor3 = Color3.fromRGB(18, 18, 28), BorderSizePixel = 0 }, block)
 				rounded(barBack, 8)
 				local barFill = create("Frame", { Size = UDim2.new(0, 0, 1, 0), BackgroundColor3 = Color3.fromRGB(255, 90, 80):Lerp(Color3.fromRGB(110, 230, 120), math.clamp((chanceRaw - 0.35) / 0.65, 0, 1)), BorderSizePixel = 0 }, barBack)
 				rounded(barFill, 8)
 				TweenService:Create(barFill, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = UDim2.new(chanceRaw, 0, 1, 0) }):Play()
-				makeLabel({ Size = UDim2.new(1, 0, 1, 0), Text = string.format("Success %d%%", math.floor(chanceRaw * 100 + 0.5)), TextSize = 12, Font = Enum.Font.GothamBlack, TextStrokeTransparency = 0.4, ZIndex = 3 }, barBack)
-				local upgradeButton = makeButton({ Size = UDim2.new(0.62, -10, 0, 40), Position = UDim2.new(0, 8, 0, 70), Text = string.format("🔨 Upgrade\n💰 %s G", commas(cost)), TextSize = 13, Font = Enum.Font.GothamBlack,
+				makeLabel({ Size = UDim2.new(1, 0, 1, 0), Text = string.format("Success %d%%", math.floor(chanceRaw * 100 + 0.5)), TextSize = 10, Font = Enum.Font.GothamBlack, TextStrokeTransparency = 0.4, ZIndex = 3 }, barBack)
+				local upgradeButton = makeButton({ Size = UDim2.new(0.62, -10, 0, 40), Position = UDim2.new(0, 8, 0, 70), Text = string.format("🔨 Upgrade\n💰 %s G", commas(cost)), TextSize = 15, Font = Enum.Font.GothamBlack,
 					BackgroundColor3 = gold >= cost and GREEN or Color3.fromRGB(95, 60, 62) }, block, function()
 					Remotes.Gear:FireServer("Enhance", selected.Slot)
 				end)
@@ -1109,7 +1032,7 @@ local function buildInventoryTab(state)
 					local glow = create("UIStroke", { Color = Color3.fromRGB(200, 255, 215), Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, upgradeButton)
 					TweenService:Create(glow, TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Transparency = 0.75 }):Play()
 				end
-				local tenButton = makeButton({ Size = UDim2.new(0.38, -6, 0, 40), Position = UDim2.new(0.62, 0, 0, 70), Text = "x10", TextSize = 13, Font = Enum.Font.GothamBlack, BackgroundColor3 = Color3.fromRGB(60, 120, 200) }, block, function()
+				local tenButton = makeButton({ Size = UDim2.new(0.38, -6, 0, 40), Position = UDim2.new(0.62, 0, 0, 70), Text = "x10", TextSize = 16, Font = Enum.Font.GothamBlack, BackgroundColor3 = Color3.fromRGB(60, 120, 200) }, block, function()
 					Remotes.Gear:FireServer("Enhance", selected.Slot, 10)
 				end)
 				rounded(tenButton, 20)
