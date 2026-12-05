@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 {number1} kostenlose Einträge heute · 🗝 {number2} Schlüssel!\nFordere den Kerker am Nordtor heraus" },
 		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "Gefundene einzigartige Effekte {number1} / {number2}  ·  Mythische Ausrüstung kann einen tragen (ca. {number3}% Chance)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 Tasche voll: {number1} schwächere Ausrüstung zerlegt (Essenz +{number2}, {number3} G)" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "Fähigkeitsmeister-Titel 『Fähigkeitsmeister』\nVerwende Fähigkeiten {number1} Mal\n{number2} / {number3} Belohnung: 🎫 {number4}" },
@@ -208,7 +209,7 @@ return {
 		{ "👑 Lord of Desert (Zone {number1}) · Rec. ⚡{number2}", "👑 Herr der Wüste (Zone {number1}) · Rekord ⚡{number2}" },
 		{ "🏜 Desert Temple Entrance · Rec. ⚡{number2}", "🏜 Eingang des Wühentempels · Empfohlen ⚡{number2}" },
 		{ "<font color='#ffe{number1}e'>⚡ {number2}</font> Lv.{number3}", "<font color='#ffe{number1}e'>⚡ {number2}</font> Stufe {number3}" },
-		{ "Survive {number1} seconds in the Boss Rush", "Überlebe {number1} Sekunden im Boss-Angriff" },
+		{ "Survive {number1} seconds in the Boss Rush", "Überlebe {number1} Sekunden im Boss Rush" },
 		{ "👑 Lord of Meadow (Zone {number1}) · Rec. ⚡{number2}", "👑 Herr der Wiese (Zone {number1}) · Empfehlung ⚡{number2}" },
 		{ "Railgun  ·  keys {number1}-{number2} switch weapons", "Schienenwaffe · Tasten {number1}-{number2} wechseln Waffen" },
 		{ "📋 Daily Quests {number1}/{number2}  ✅ tap to claim!", "📋 Tägliche Missionen {number1}/{number2} ✅ Tippe, um sie zu beanspruchen!" },
@@ -734,6 +735,7 @@ return {
 		{ "1 in {number1}", "1 von {number1}" },
 		{ "Slot {number1}", "Slot {number1}" },
 		{ "★ Lv.{number1}", "★ Lv.{number1}" },
+		{ "Zone {number1}", "Zone {number1}" },
 		{ "{number1}K  {number2}%", "{number1}K {number2}%" },
 		{ "+{number1} XP", "+{number1} Erfahrungspunkte" },
 		{ "{number1} key", "{number1} Schlüssel" },

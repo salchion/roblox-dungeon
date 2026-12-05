@@ -1286,6 +1286,11 @@ return {
 		["Press LB to heal."] = "LBで回復。",
 		["Press X to dash through bullets. Close shaves give a bonus!"] = "Xで弾をすり抜けよう。ギリギリ回避でボーナス！",
 		["Surrounded? Press Y!"] = "囲まれた？Yを押そう！",
+		["Bow"] = "弓",
+		["Mortar"] = "迫撃砲",
+		["Crossbow"] = "クロスボウ",
+		["Bomb"] = "爆弾",
+		["Volcano"] = "火山",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 デイリークエスト\n{number1}のダンジョンをクリア ✅ タップして獲得しよう！\n{number2}回のアップグレードに成功 ✅ タップして受け取る！\n{number3}ステータスポイント（Tキー/ステータスボタン）を消費 ✅ タップして獲得！\nペットウィンドウを開く（Pキー/成長>ペット）✅タップして受け取る！" },
@@ -1302,6 +1307,5 @@ return {
 		{ "🔒 Zone {number1} · Wasteland Sealed\nZone {number2} monsters {number3} / {number4} defeated · Lord 👑 Not defeated\nOpen to earn the 🏚 Will of the Ruins set!", "🔒 ゾーン {number1} · 荒地が封鎖されました\nゾーン{number2}のモンスター{number3}/{number4}を倒した · ロード👑は倒されていない\nオープンして、🏚 廃墟の意志セットを獲得しましょう！" },
 		{ "Legendary Blacksmith   Title 『Legendary Blacksmith』\nUpgrade all the way to the last weapon (level {number1})\n{number2} / {number3}   Reward: 🎫 {number4}", "伝説の鍛冶屋　タイトル『伝説の鍛冶屋』\n最後の武器（レベル{number1}）まですべてアップグレードする\n{number2} / {number3}　報酬：🎫 {number4}" },
 		{ "Stand in the Rest Zone and gold piles up by itself. It keeps piling up even while you are away (up to {number1} hours).", "休憩エリアに立つとゴールドが自動でたまる。離れている間もたまり続ける（最大 {number1} 時間）。" },
-		{ "🔒 Zone {number1} · Desert Sealed\nZone {number2} monsters {number3} / {number4} defeated · Lord 👑 Not defeated\nOpen to earn the 🏜 Desert Sun set!", "🔒 ゾーン {number1} · 砂漠が封鎖されています\nゾーン{number2}のモンスター{number3}/{number4}を倒した · ロード👑は倒されていない\n開けて🏜砂漠の太陽セットを獲得しよう！" },
 	},
 }

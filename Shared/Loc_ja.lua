@@ -7,7 +7,7 @@ return {
 		["Danger ☠☠"] = "危険 ☠☠",
 		["🌲 New set from here: Forest's Blessing Set"] = "🌲 ここから新しいセット：森の祝福セット",
 		["✨ Level Stats"] = "✨ レベル統計",
-		["🎯 Deadeye!"] = "🎯 デイアイト！",
+		["🎯 Deadeye!"] = "🎯 デッドアイ！",
 		["❔ Other"] = "❔ その他",
 		["Gold Pack M"] = "ゴールドパックM",
 		["Meteor Shower"] = "流星群",

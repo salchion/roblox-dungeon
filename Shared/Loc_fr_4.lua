@@ -4,6 +4,9 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "[{text1}] {text2}", "[{text1}] {text2}" },
+		{ "{text1} — {text2}", "{text1} — {text2}" },
+		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 Récompense hebdomadaire du Seigneur final : {text1} mythique · set {text2} · ★ {text3} !" },
 		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "Set {text1} équipé ({number1} pièce(s) changée(s)) → {text2} {text3} dans l'emplacement {number2}" },
 		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} Effet d'épreuve pour ce donjon : [{text2}] (niv.3) — {text3}" },
 		{ "Depth {number1} (total {text2}, Unique {text3}, keys {number4}): {text5}", "Profondeur {number1} (total {text2}, unique {text3}, clés {number4}) : {text5}" },

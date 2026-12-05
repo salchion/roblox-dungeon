@@ -1159,6 +1159,11 @@ return {
 		["Press LB to heal."] = "Appuie sur LB pour te soigner.",
 		["Press X to dash through bullets. Close shaves give a bonus!"] = "Appuie sur X pour traverser les tirs. Les esquives de justesse donnent un bonus !",
 		["Surrounded? Press Y!"] = "Encerclé ? Appuie sur Y !",
+		["Bow"] = "Arc",
+		["Mortar"] = "Mortier",
+		["Crossbow"] = "Arbalète",
+		["Bomb"] = "Bombe",
+		["Volcano"] = "Volcan",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Quêtes quotidiennes\nTerminez {number1} donjon(s) ✅ appuyez pour réclamer !\nRéussissez {number2} améliorations ✅, appuyez pour réclamer !\nUtilisez {number3} points de statistiques (touche T / bouton Statistiques) ✅ cliquez pour réclamer !\nOuvrez la fenêtre des animaux de compagnie (touche P / Croissance > Animaux de compagnie) ✅ appuyez pour réclamer !" },
@@ -1201,6 +1206,5 @@ return {
 		{ "⏰ Time's up! The boss escaped — you got {number1}% of the clear gold (no chest, tickets or depth record)", "⏰ Temps écoulé ! Le boss s'est enfui — tu reçois {number1}% de l'or de victoire (pas de coffre, tickets ni record de profondeur)" },
 		{ "💰 Not enough Gold. ({number1} needed) Earn Gold from field hunting / dungeons / Boss Rush / idle income", "💰 Pas assez d'or. ({number1} requis) Or via chasse / donjons / Boss Rush / revenus passifs" },
 		{ "Time's up! The boss escaped — you got {number1}% of the clear gold (no chest, tickets or depth record)", "Temps écoulé ! Le boss s'est enfui — tu reçois {number1}% de l'or de victoire (pas de coffre, tickets ni record de profondeur)" },
-		{ "Zone {number1} · Meadow\n🌾 Adventure Begins · Rec. ⚡{number2}\nDanger ☠\n🌾 New set from here: Meadow's Guard Set", "Zone {number1} · Prairie\n🌾 L'aventure commence · Rec. ⚡{number2}\nDanger ☠\n🌾 Nouveau ensemble à partir d'ici : Ensemble de garde des prés" },
 	},
 }

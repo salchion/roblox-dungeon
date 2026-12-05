@@ -1039,6 +1039,11 @@ return {
 		["Press LB to heal."] = "按LB进行治疗。",
 		["Press X to dash through bullets. Close shaves give a bonus!"] = "按X穿过子弹。惊险躲避可获得加成！",
 		["Surrounded? Press Y!"] = "被包围了？按Y！",
+		["Bow"] = "弓",
+		["Mortar"] = "迫击炮",
+		["Crossbow"] = "弩",
+		["Bomb"] = "炸弹",
+		["Volcano"] = "火山",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 每日任务\n通关{number1}个地下城 ✅ 点击领取！\n成功升级{number2}次 ✅ 点击领取！\n花费{number3}属性点（T键/属性按钮）✅点击领取！\n打开宠物窗口（按P键/成长>宠物）✅点击领取！" },
@@ -1204,6 +1209,5 @@ return {
 		{ "💢 Boss #{number1} is AWAKENED — it attacks twice in a row!", "💢 首领 #{number1} 觉醒了——它会连续攻击两次!" },
 		{ "one hit can take at most {number1}% of your max HP (was {number2}%)", "单次最多扣除最大生命的 {number1}%（原 {number2}%）" },
 		{ "🌪 Mob hunter  ·  ✔ 🔫 Railgun / Sniper Rifle (+{number1}%)", "🌪 怪物猎手 · ✔ 🔫 电磁炮/狙击步枪（+{number1}%）" },
-		{ "<font color='#{number1}fffb{number2}'><b>Auto-Attack</b>\nON</font>", "<font color='#{number1}fffb{number2}'><b>自动攻击</b>\n开启</font>" },
 	},
 }

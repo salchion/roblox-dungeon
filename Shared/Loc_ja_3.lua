@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🔒 Zone {number1} · Desert Sealed\nZone {number2} monsters {number3} / {number4} defeated · Lord 👑 Not defeated\nOpen to earn the 🏜 Desert Sun set!", "🔒 ゾーン {number1} · 砂漠が封鎖されています\nゾーン{number2}のモンスター{number3}/{number4}を倒した · ロード👑は倒されていない\n開けて🏜砂漠の太陽セットを獲得しよう！" },
 		{ "💰 Not enough Gold. ({number1} needed) Earn Gold at the Training Dummy / field hunting / dungeons / Boss Rush rewards", "💰 ゴールドが足りません。({number1}必要)ゴールドはトレーニング用ダミー/フィールド狩り/ダンジョン/ボスラッシュの報酬で稼げます" },
 		{ "Legend Wielder   Title 『Legend Wielder』\nReach weapon upgrade level {number1} (about the {number2}th weapon)\n{number3} / {number4}   Reward: 🎫 {number5}", "レジェンドの持ち主　タイトル『レジェンドの持ち主』\n武器のアップグレードレベル{number1}（{number2}番目の武器）に到達する\n{number3} / {number4}　報酬：🎫 {number5}" },
 		{ "Tier rewards by total damage dealt (gold · tickets · time skip):\n🥉 {number1}+   🥈 {number2}M+   🥇 {number3}M+   💠 {number4}M+   💎 {number5}M+   👑 {number6}M+", "与えた総ダメージによるティア報酬（ゴールド・チケット・タイムスキップ）：\n🥉 {number1}+ 🥈 {number2}M+ 🥇 {number3}M+ 💠 {number4}M+ 💎 {number5}M+ 👑 {number6}M+" },
@@ -790,6 +791,7 @@ return {
 		{ "1 in {number1}", "{number1}回に1回" },
 		{ "Slot {number1}", "枠{number1}" },
 		{ "★ Lv.{number1}", "★ Lv.{number1}" },
+		{ "Zone {number1}", "ゾーン {number1}" },
 		{ "{number1}K  {number2}%", "{number1}K {number2}%" },
 		{ "{number1} key", "鍵{number1}個" },
 		{ "💰 {number1} G", "💰 {number1}G" },
@@ -910,10 +912,5 @@ return {
 		{ "💰 Buy Point {text1} G ({number2}/{number3})", "💰 ポイント購入 {text1} G ({number2}/{number3})" },
 		{ "🐾 Unlock Pet  💰 {text1} G", "🐾 ペットを解放  💰 {text1} G" },
 		{ "🎁 You received +{number1} {text2}!", "🎁 +{number1} {text2}を受け取りました！" },
-		{ "👑 Lord of {text1} (Zone {number1})", "👑 {text1}の領主（ゾーン{number1}）" },
-		{ "👋 Welcome back, {text1}!", "👋 おかえりなさい、{text1}！" },
-		{ "🔒 Zone {number1} · {text2} Sealed", "🔒 ゾーン{number1} · {text2} 封印中" },
-		{ "Weekly best: {text1} pts", "週間最高: {text1}点" },
-		{ "⬆ Level Up  💰 {text1} G", "⬆ レベルアップ  💰 {text1} G" },
 	},
 }

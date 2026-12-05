@@ -3295,5 +3295,11 @@
 "Press X to dash forward. Dodge shots at the last second for a bonus!",
 "Press LB to heal.",
 "Press X to dash through bullets. Close shaves give a bonus!",
-"Surrounded? Press Y!"
+"Surrounded? Press Y!",
+"Zone {number1}",
+"Bow",
+"Mortar",
+"Crossbow",
+"Bomb",
+"Volcano"
 ]

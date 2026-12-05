@@ -4,6 +4,11 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "👑 Lord of {text1} (Zone {number1})", "👑 {text1}の領主（ゾーン{number1}）" },
+		{ "👋 Welcome back, {text1}!", "👋 おかえりなさい、{text1}！" },
+		{ "🔒 Zone {number1} · {text2} Sealed", "🔒 ゾーン{number1} · {text2} 封印中" },
+		{ "Weekly best: {text1} pts", "週間最高: {text1}点" },
+		{ "⬆ Level Up  💰 {text1} G", "⬆ レベルアップ  💰 {text1} G" },
 		{ "{text1} will be removed", "{text1}が外れます" },
 		{ "Invite sent to {text1}", "{text1}に招待を送りました" },
 		{ "Switch path: {text1} G", "道を変更：{text1} G" },

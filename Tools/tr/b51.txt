@@ -1,0 +1,6 @@
+3297¦ゾーン {number1}¦Zone {number1}¦Zone {number1}¦Zona {number1}¦Zona {number1}¦区域 {number1}¦구역 {number1}
+3298¦弓¦Bogen¦Arc¦Arco¦Arco¦弓¦활
+3299¦迫撃砲¦Mörser¦Mortier¦Mortero¦Morteiro¦迫击炮¦박격포
+3300¦クロスボウ¦Armbrust¦Arbalète¦Ballesta¦Besta¦弩¦석궁
+3301¦爆弾¦Bombe¦Bombe¦Bomba¦Bomba¦炸弹¦폭탄
+3302¦火山¦Vulkan¦Volcan¦Volcán¦Vulcão¦火山¦화산

@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "{text1}  ▲ +{number2}% better than your current gear! (I → Bag", "{text1}  ▲ 지금 장비보다 +{number2}% 좋아요! (I → 가방" },
 		{ "[{text1}] Starts in {number2}s! Survive the incoming monsters", "[{text1}] {number2}초 뒤 시작! 몰려오는 몬스터에서 살아남으세요" },
 		{ "⏱ Skip gauge {text1}  (shared with training · pets)", "⏱ 단축 게이지 {text1}  (훈련·펫과 공유)" },
 		{ "{text1} can now appear (Lv {number2}+). Deeper = better loot", "{text1} 등장 가능 (Lv {number2}+). 깊을수록 좋은 보상" },

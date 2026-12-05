@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Zone {number1} · Meadow\n🌾 Adventure Begins · Rec. ⚡{number2}\nDanger ☠\n🌾 New set from here: Meadow's Guard Set", "Zone {number1} · Prairie\n🌾 L'aventure commence · Rec. ⚡{number2}\nDanger ☠\n🌾 Nouveau ensemble à partir d'ici : Ensemble de garde des prés" },
 		{ "Limit Breaker   Title 『Limit Breaker』\nDefeat {number1} bosses in one Boss Rush run\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre « Briseur de limites »\nVainquez {number1} boss lors d'une course de boss\n{number2} / {number3} Récompense : 🎫 {number4}" },
 		{ "Deadeye: an enemy must be within {number1} range to lock on! (Camps are safe zones with no enemies", "Œil de mort : un ennemi doit être à portée {number1} pour le verrouiller ! (Les camps sont des zones sûres sans ennemis" },
 		{ "🎖 Lv.{number1}  {number2} / {number3} XP\n💰 {number4} G   🎫 {number5}\n🔑{number6} (Free today {number7}/{number8})\n⚡ Power {number9}\n⚔ Sniper Rifle · Rusty Era +{number10}\n📍 Dungeon", "🎖 Niveau {number1} {number2} / {number3} EXP\n💰 {number4} G 🎫 {number5}\n🔑{number6} (Gratuit aujourd'hui {number7}/{number8})\n⚡ Puissance {number9}\n⚔ Fusil de sniper · Ère rouillée +{number10}\n📍 Donjon" },
@@ -761,6 +762,7 @@ return {
 		{ "1 in {number1}", "1 sur {number1}" },
 		{ "Slot {number1}", "Emplacement {number1}" },
 		{ "★ Lv.{number1}", "★ Lv.{number1}" },
+		{ "Zone {number1}", "Zone {number1}" },
 		{ "{number1}K  {number2}%", "{number1}K {number2}%" },
 		{ "{number1}x XP", "{number1}x d'EXP" },
 		{ "+{number1} XP", "+{number1} d'EXP" },
@@ -1042,8 +1044,5 @@ return {
 		{ "Zone {number1} {text2}{text3}", "Zone {number1} {text2}{text3}" },
 		{ "{text1} x{number2} → {text3}", "{text1} x{number2} → {text3}" },
 		{ "{text1} {text2} Set", "{text1} Set {text2}" },
-		{ "[{text1}] {text2}", "[{text1}] {text2}" },
-		{ "{text1} — {text2}", "{text1} — {text2}" },
-		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 Récompense hebdomadaire du Seigneur final : {text1} mythique · set {text2} · ★ {text3} !" },
 	},
 }

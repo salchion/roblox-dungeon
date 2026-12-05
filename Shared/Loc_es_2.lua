@@ -1157,6 +1157,11 @@ return {
 		["Press LB to heal."] = "Pulsa LB para curarte.",
 		["Press X to dash through bullets. Close shaves give a bonus!"] = "Pulsa X para atravesar las balas. ¡Los esquives justos dan bonus!",
 		["Surrounded? Press Y!"] = "¿Rodeado? ¡Pulsa Y!",
+		["Bow"] = "Arco",
+		["Mortar"] = "Mortero",
+		["Crossbow"] = "Ballesta",
+		["Bomb"] = "Bomba",
+		["Volcano"] = "Volcán",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Misiones diarias\nCompleta {number1} mazmorras ✅ ¡toca para reclamar!\n¡Ten éxito al mejorar {number2} veces ✅ toca para reclamar!\nGasta {number3} puntos de estadísticas (tecla T / botón de estadísticas) ✅ ¡toca para reclamar!\nAbre la ventana de mascotas (tecla P / Crecimiento > Mascota) ✅ ¡toca para reclamar!" },
@@ -1211,6 +1216,5 @@ return {
 		{ "🌟 A golden FEVER portal opened where the Colossus fell! Step in within {number1} seconds!", "🌟 ¡Se abrió un portal dorado de FIEBRE donde cayó el Coloso! ¡Entra en {number1} segundos!" },
 		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Título de sobreviviente 『Sobreviviente』\nSobrevive {number1} segundos en la Oleada de Jefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "First Dungeon   Title 『Dungeon Newbie』\nClear {number1} dungeon(s)\n{number2} / {number3}   Reward: {number4} G + 🎫 {number5}", "Primer calabozo - Título: \"Novato de mazmorras\"\nCompleta {number1} mazmorras\n{number2} / {number3} Recompensa: {number4} G + 🎫 {number5}" },
-		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Título del cazador dorado: \"Cazador afortunado\"\nDerrota a {number1} duendes dorados\n{number2} / {number3} Recompensa: {number4} G" },
 	},
 }

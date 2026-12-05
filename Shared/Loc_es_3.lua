@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Título del cazador dorado: \"Cazador afortunado\"\nDerrota a {number1} duendes dorados\n{number2} / {number3} Recompensa: {number4} G" },
 		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 ¡Te quedan {number1} G! Mejora tu arma en el yunque de la ciudad para hacerte mucho más fuerte" },
 		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Efecto de set de la zona {number1} · Prueba Nv.3 — solo en esta mazmorra. ¡Fíjate en combate!" },
 		{ "Golden Thief   Title 『Golden Thief』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: 🎫 {number4}", "Título del ladrón dorado\nDerrota a {number1} duendes dorados\n{number2} / {number3} Recompensa: 🎫 {number4}" },
@@ -748,6 +749,7 @@ return {
 		{ "1 in {number1}", "1 de cada {number1}" },
 		{ "Slot {number1}", "Ranura {number1}" },
 		{ "★ Lv.{number1}", "★ Lv.{number1}" },
+		{ "Zone {number1}", "Zona {number1}" },
 		{ "{number1}K  {number2}%", "{number1}K {number2}%" },
 		{ "{number1}x XP", "{number1}x EXP" },
 		{ "+{number1} XP", "+{number1} EXP" },

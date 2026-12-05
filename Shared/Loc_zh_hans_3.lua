@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "<font color='#{number1}fffb{number2}'><b>Auto-Attack</b>\nON</font>", "<font color='#{number1}fffb{number2}'><b>自动攻击</b>\n开启</font>" },
 		{ "🥈 LeeGoAll_TV\n⚡ {number1} Lv.{number2}\nSniper Rifle · Arcane Era +{number3}", "🥈 李戈全电视\n⚡ {number1} 等级{number2}\n狙击步枪 · 秘法时代 +{number3}" },
 		{ "below 50% HP take {number1}% less · below 25% take {number2}% less", "生命低于50%减伤{number1}% · 低于25%减伤{number2}%" },
 		{ "Recommended: Depth {number1} (deepest you can clear in {number2}s)", "推荐：深度 {number1}（{number2}秒内能通关的最深处）" },
@@ -642,6 +643,7 @@ return {
 		{ "1 in {number1}", "每{number1}次1次" },
 		{ "Slot {number1}", "槽位{number1}" },
 		{ "★ Lv.{number1}", "★ Lv.{number1}" },
+		{ "Zone {number1}", "区域 {number1}" },
 		{ "{number1}K  {number2}%", "{number1}千 {number2}%" },
 		{ "{number1} DPS", "{number1} 每秒伤害量" },
 		{ "{number1}x XP", "{number1}倍经验值" },

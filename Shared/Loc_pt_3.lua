@@ -741,6 +741,7 @@ return {
 		{ "1 in {number1}", "1 a cada {number1}" },
 		{ "Slot {number1}", "Espaço {number1}" },
 		{ "★ Lv.{number1}", "★ Lv.{number1}" },
+		{ "Zone {number1}", "Zona {number1}" },
 		{ "{number1}K  {number2}%", "{number1}K {number2}%" },
 		{ "{number1} key", "{number1} chave" },
 		{ "💰 {number1} G", "💰 {number1} G" },
