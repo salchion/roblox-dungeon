@@ -2854,6 +2854,17 @@ end)
 local touchTaps = {} -- 터치 시작점: 손을 뗄 때 짧은 탭이었는지 보고 나서 사격한다 (드래그로 시점을 돌리거나 조이스틱을 만지면 사격이 아니다)
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	if gameProcessed then return end
+	-- (12-05 4차 감사) 큰 창이 열려 있을 때 창의 빈 바탕(버튼이 아닌 판)을 클릭 / 탭하면 입력이 게임으로 넘어와 창 뒤 월드로 총이 나갔다.
+	--   창 판 위의 클릭 / 탭만 막는다 (창 밖 월드를 누르는 것과 키보드 · 패드 조작은 그대로)
+	if (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) and player:GetAttribute("ModalOpen") == true then
+		local inset = GuiService:GetGuiInset()
+		local pos = Vector2.new(input.Position.X, input.Position.Y)
+		for _, point in ipairs({ pos, pos + inset }) do
+			for _, object in ipairs(player:WaitForChild("PlayerGui"):GetGuiObjectsAtPosition(point.X, point.Y)) do -- (playerGui 지역 변수는 이 아래에서 정의된다)
+				if object.Visible and object:IsA("Frame") and object.BackgroundTransparency < 0.6 and object.AbsoluteSize.X >= 100 and object.AbsoluteSize.Y >= 60 then return end
+			end
+		end
+	end
 
 	if input.UserInputType == Enum.UserInputType.MouseButton1 then
 		holding = true
