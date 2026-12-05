@@ -953,6 +953,7 @@ return {
 		{ "{text1} {text2} Set", "{text1} {text2}套装" },
 		{ "[{text1}] {text2}", "[{text1}] {text2}" },
 		{ "{text1} — {text2}", "{text1} — {text2}" },
+		{ "🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · New set from here: {text5} {text6} Set", "🔓 区域{number1}的大门已开启!奖励 💰{number2} 金币 · 🎫{number3}  — {text4} · 从这里开始的新套装:{text5} {text6} 套装" },
 		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 每周最终领主奖励:神话 {text1} · {text2} 套装 · ★ {text3}!" },
 		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "已穿上{text1}套装（更换{number1}件）→ {text2} {text3} 放入槽位{number2}" },
 		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} 本地下城的试炼效果:[{text2}](Lv.3)— {text3}" },

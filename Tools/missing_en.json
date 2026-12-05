@@ -3321,5 +3321,6 @@
 "Open the pet window (🐾 Pets button)",
 "Invite already sent to {text1}",
 "✨ Stats button: tap + on a stat",
-"D-pad ▼ → ✨ Stats: select + on a stat"
+"D-pad ▼ → ✨ Stats: select + on a stat",
+"🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · New set from here: {text5} {text6} Set"
 ]

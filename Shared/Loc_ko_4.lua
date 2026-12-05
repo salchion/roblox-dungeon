@@ -323,6 +323,7 @@ return {
 		{ "<font color='#9affc0'>Next era → {text1} <b>{text2}</b></font> <font color='#aeb4cc'>{text3}</font>", "<font color='#9affc0'>다음 시대 → {text1} <b>{text2}</b></font> <font color='#aeb4cc'>{text3}</font>" },
 		{ "{text1} {text2}\n<font color='#ffe16e'>⚡ {number3}</font> Lv.{number4}\n<font color='#9ad7ff'>{text5}</font>", "{text1} {text2}\n<font color='#ffe16e'>⚡ {number3}</font> Lv.{number4}\n<font color='#9ad7ff'>{text5}</font>" },
 		{ "Your Luck without the booster: <b>{text1}</b> · with the booster: <b>{text2}</b>{text3}", "부스터 없이 내 행운: <b>{text1}</b> · 부스터 사용 시: <b>{text2}</b>{text3}" },
+		{ "🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · New set from here: {text5} {text6} Set", "🔓 {number1}구역 문이 열렸어요! 보상 💰{number2} G · 🎫{number3}  — {text4} · 여기서 얻는 새 세트: {text5} {text6} 세트" },
 		{ "Your best tier: {text1} {text2}  <font color='#aab0d0'>({text3} damage)</font>", "내 최고 등급: {text1} {text2}  <font color='#aab0d0'>(피해 {text3})</font>" },
 		{ "{text1} <font color='#{text2}'>{text3}</font>  <font color='#ffe16e'>⚡{number4}</font>", "{text1} <font color='#{text2}'>{text3}</font>  <font color='#ffe16e'>⚡{number4}</font>" },
 		{ "<font color='{text1}'>{number2}. {text3}</font>  <font color='#ffe16e'>{text4}</font>", "<font color='{text1}'>{number2}. {text3}</font>  <font color='#ffe16e'>{text4}</font>" },

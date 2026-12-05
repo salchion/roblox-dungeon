@@ -778,7 +778,7 @@ local function gateProgress(player, data)
 	player:SetAttribute("Gold", (player:GetAttribute("Gold") or 0) + math.floor(gold * Config.GoldBonus(player) + 0.5))
 	player:SetAttribute("Tickets", (player:GetAttribute("Tickets") or 0) + tickets)
 	local nextSet = Config.Sets[Config.Sets.ZoneKeys[frontier + 1]]
-	notify(player, string.format("🔓 Zone %d gate opened! Reward 💰%d G · 🎫%d  — %s · %s-only drops: %s %s Set", frontier + 1, gold, tickets, F.ZoneNames[frontier + 1], F.ZoneNames[frontier + 1], nextSet.Icon, nextSet.Name))
+	notify(player, string.format("🔓 Zone %d gate opened! Reward 💰%d G · 🎫%d  — %s · New set from here: %s %s Set", frontier + 1, gold, tickets, F.ZoneNames[frontier + 1], nextSet.Icon, nextSet.Name))
 	local root = getAliveParts(player)
 	if root then
 		Effects.Burst(root.Position, Color3.fromRGB(255, 225, 100), 60)

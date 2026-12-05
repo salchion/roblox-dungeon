@@ -1036,6 +1036,7 @@ return {
 		{ "{text1} {text2} Set", "{text1} {text2}-Set" },
 		{ "[{text1}] {text2}", "[{text1}] {text2}" },
 		{ "{text1} — {text2}", "{text1} — {text2}" },
+		{ "🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · New set from here: {text5} {text6} Set", "🔓 Das Tor von Zone {number1} hat sich geöffnet! Belohnung 💰{number2} G · 🎫{number3}  — {text4} · Neues Set ab hier: {text5} {text6}-Set" },
 		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 Wöchentliche Belohnung des Letzten Lords: Mythisch {text1} · {text2}-Set · ★ {text3}!" },
 		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "{text1}-Set angelegt ({number1} Teile getauscht) → {text2} {text3} in Slot {number2}" },
 		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} Prüfungseffekt für diesen Dungeon: [{text2}] (Lv.3) — {text3}" },

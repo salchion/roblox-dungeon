@@ -1051,10 +1051,9 @@ return {
 		{ "{text1} {text2} Set", "{text1} Set {text2}" },
 		{ "[{text1}] {text2}", "[{text1}] {text2}" },
 		{ "{text1} — {text2}", "{text1} — {text2}" },
+		{ "🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · New set from here: {text5} {text6} Set", "🔓 ¡La puerta de la zona {number1} se abrió! Recompensa 💰{number2} G · 🎫{number3}  — {text4} · nuevo set desde aquí: {text5} set {text6}" },
 		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 Recompensa semanal del Señor Final: {text1} mítico · set {text2} · ★ {text3}!" },
 		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "Set {text1} equipado ({number1} pieza(s) cambiada(s)) → {text2} {text3} en la ranura {number2}" },
 		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} Efecto de prueba de esta mazmorra: [{text2}] (Nv.3) — {text3}" },
-		{ "Depth {number1} (total {text2}, Unique {text3}, keys {number4}): {text5}", "Profundidad {number1} (total {text2}, único {text3}, llaves {number4}): {text5}" },
-		{ "{text1} Set synergy activated! 『{text2}』 - {text3}", "¡Sinergia de set {text1} activada! 『{text2}』 - {text3}" },
 	},
 }

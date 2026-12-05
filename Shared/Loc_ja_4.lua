@@ -205,6 +205,7 @@ return {
 		{ "{text1} {text2} Set", "{text1} {text2}セット" },
 		{ "[{text1}] {text2}", "[{text1}] {text2}" },
 		{ "{text1} — {text2}", "{text1} — {text2}" },
+		{ "🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · New set from here: {text5} {text6} Set", "🔓 ゾーン{number1}のゲートが開いた！報酬 💰{number2} G · 🎫{number3}  — {text4} · ここから新しいセット：{text5} {text6}セット" },
 		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 週間ファイナルロード報酬: ミシック{text1} · {text2}セット · ★ {text3}！" },
 		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "{text1}セットを装備（{number1}部位変更）→ {text2} {text3} を枠{number2}に" },
 		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} このダンジョンの試練効果: [{text2}](Lv.3)— {text3}" },

@@ -4,6 +4,8 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Depth {number1} (total {text2}, Unique {text3}, keys {number4}): {text5}", "Profundidad {number1} (total {text2}, único {text3}, llaves {number4}): {text5}" },
+		{ "{text1} Set synergy activated! 『{text2}』 - {text3}", "¡Sinergia de set {text1} activada! 『{text2}』 - {text3}" },
 		{ "🐾 Pet Lv.{number1}! New ability {text2} {text3} — {text4}", "🐾 ¡Mascota Nv.{number1}! Nueva habilidad {text2} {text3} — {text4}" },
 		{ "{text1} Dungeon mutation: {text2} — {text3}", "{text1} Mutación de la mazmorra: {text2} — {text3}" },
 		{ "▶ Next feature: Lv.{number1} {text2} {text3}{text4}", "▶ Siguiente función: Nv.{number1} {text2} {text3}{text4}" },

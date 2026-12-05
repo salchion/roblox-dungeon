@@ -46,6 +46,7 @@ return {
 		{ "{text1} {text2} Set", "{text1} Set {text2}" },
 		{ "[{text1}] {text2}", "[{text1}] {text2}" },
 		{ "{text1} — {text2}", "{text1} — {text2}" },
+		{ "🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · New set from here: {text5} {text6} Set", "🔓 La porte de la zone {number1} est ouverte ! Récompense 💰{number2} or · 🎫{number3}  — {text4} · nouveau set à partir d'ici : {text5} set {text6}" },
 		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 Récompense hebdomadaire du Seigneur final : {text1} mythique · set {text2} · ★ {text3} !" },
 		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "Set {text1} équipé ({number1} pièce(s) changée(s)) → {text2} {text3} dans l'emplacement {number2}" },
 		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} Effet d'épreuve pour ce donjon : [{text2}] (niv.3) — {text3}" },

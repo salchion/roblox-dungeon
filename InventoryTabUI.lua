@@ -12,6 +12,8 @@ local Remotes = require(ReplicatedStorage:WaitForChild("Remotes"))
 local Kit = require(ReplicatedStorage:WaitForChild("ClientKit"))
 local okIcon, Icon = pcall(function() return require(ReplicatedStorage:WaitForChild("IconTable", 5)) end) -- (12-02) 손그림 아이콘 표: 없거나 깨지면 이모지 그대로
 if not okIcon or type(Icon) ~= "table" then Icon = nil end
+local okHints, Hints = pcall(function() return require(ReplicatedStorage:FindFirstChild("InputHints")) end) -- (Y) 힌트를 폰 / 패드 키 표시로
+if not okHints or type(Hints) ~= "table" then Hints = nil end
 
 local InventoryTab = {}
 local upgradeAnchor -- 지금 화면의 장비 강화 블록 (결과 연출 위치)
@@ -366,7 +368,7 @@ local function buildInventoryTab(state)
 				table.insert(setsLine, string.format("<font color='#aab0cc'>+%d</font>", #ranked - 3))
 			end
 		end
-		if #setsLine > 0 then table.insert(setsLine, "<font color='#8a90b0'>(Y)</font>") end
+		if #setsLine > 0 then table.insert(setsLine, string.format("<font color='#8a90b0'>(%s)</font>", Hints and Hints.Cap("Y") or "Y")) end
 		-- 한 줄로 합친 위 띠: 빌드 이름 + 세트 + 추천 한 가지 | ⚡ 전투력 · [⚡ 최강 장착] · [🧹 정리 ▼]
 		--   (예전: "장착 방식" 줄(칩 3개 + 분해 버튼 3개)과 이 띠가 두 줄로 따로 있어 글자가 작고 눈이 갈 곳이 많았다)
 		-- 다크 포지 띠 (높이 54): 빌드 이름 + 세트 | [배지] [끼기] | ⚡ 전투력 상자 · [⚡ 최강 장착] · [🧹 정리 ▼]
