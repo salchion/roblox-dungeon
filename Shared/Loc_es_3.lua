@@ -4,6 +4,13 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🐾 Pet Lv.{number1}! New ability 🧲 Auto-Loot — Loot within a {number2} radius gets pulled in automatically", "🐾 ¡Mascota de nivel {number1}! Nueva habilidad 🧲 Recogida automática: el botín dentro de un radio de {number2} se recoge automáticamente" },
+		{ "Boss Hunter   Title 『Boss Hunter』\nDefeat {number1} bosses in one Boss Rush run\n{number2} / {number3}   Reward: 🎫 {number4}", "Título de cazador de jefes\nDerrota a {number1} jefes en una partida de carrera de jefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
+		{ "Unbreakable   Title 『Unbreakable』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Título \"Inquebrantable\"\nSobrevive {number1} segundos en la Oleada de Jefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
+		{ "Reduces training / breakthrough wait time by {number1} min (the skip bar fills instantly)", "Reduce el tiempo de espera de entrenamiento/avance en {number1} minutos (la barra de salto se llena instantáneamente)" },
+		{ "🌟 A golden FEVER portal opened where the Colossus fell! Step in within {number1} seconds!", "🌟 ¡Se abrió un portal dorado de FIEBRE donde cayó el Coloso! ¡Entra en {number1} segundos!" },
+		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Título de sobreviviente 『Sobreviviente』\nSobrevive {number1} segundos en la Oleada de Jefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
+		{ "First Dungeon   Title 『Dungeon Newbie』\nClear {number1} dungeon(s)\n{number2} / {number3}   Reward: {number4} G + 🎫 {number5}", "Primer calabozo - Título: \"Novato de mazmorras\"\nCompleta {number1} mazmorras\n{number2} / {number3} Recompensa: {number4} G + 🎫 {number5}" },
 		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Título del cazador dorado: \"Cazador afortunado\"\nDerrota a {number1} duendes dorados\n{number2} / {number3} Recompensa: {number4} G" },
 		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 ¡Te quedan {number1} G! Mejora tu arma en el yunque de la ciudad para hacerte mucho más fuerte" },
 		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Efecto de set de la zona {number1} · Prueba Nv.3 — solo en esta mazmorra. ¡Fíjate en combate!" },
@@ -210,6 +217,7 @@ return {
 		{ "🎟 Free entry used! ({number1} / {number2} left today)", "🎟 ¡Entrada gratis usada! (quedan {number1} / {number2} hoy)" },
 		{ "A big blast when it ends (attack x{number1})", "Una gran explosión al terminar (ataque x{number1})" },
 		{ "{number1}s invincible, but healing is halved", "{number1} s de invencibilidad, pero la curación se reduce a la mitad" },
+		{ "Spend {number1} stat points (✨ Stats button)", "Gasta {number1} puntos de estadística (botón ✨ Estadísticas)" },
 		{ "🆕 New weapon: Spell Tome - press {number1}!", "🆕 Nueva arma: Tomo de hechizos - ¡presiona {number1}!" },
 		{ "Gacha_Pop{number1}  Gacha result: Legendary", "Gacha_Pop{number1} Resultado de Gacha: Legendario" },
 		{ "{number1} hours of idle gold ({number2} G) piled up!", "¡{number1} horas de oro inactivo ({number2} G) acumulado!" },
@@ -972,7 +980,9 @@ return {
 		{ "+{number1} {text1}", "+{number1} {text1}" },
 		{ "{text1} {number2}", "{text1} {number2}" },
 		{ "🗿 [World Boss] Zone {number1} · {text2}: {text3} appeared! Follow the orange light pillar and defeat it together for gear + tickets!", "🗿 [Jefe mundial] Zona {number1} · {text2}: ¡{text3} ha aparecido! Sigue el pilar de luz naranja y derrótenlo juntos para conseguir equipo + boletos." },
+		{ "{text1} {text2} (defense) also unlocked! Level it up with 🔷 Guard Stones in town, then put it in a slot (🌟 Sets button)", "{text1} ¡{text2} (defensa) también desbloqueado! Súbelo en el pueblo con 🔷 Piedras guardianas y ponlo en una ranura (botón 🌟 Sets)" },
 		{ "{text1} {text2} (defense) also unlocked! Level it up with 🔷 Guard Stones in town, then put it in a slot (Y key)", "¡{text1} {text2} (defensa) también desbloqueado! Mejóralo en el pueblo con 🔷 Piedras guardianas y ponlo en una ranura (tecla Y)" },
+		{ "{text1} Set effect 『{text2}』 unlocked! Wear 2+ pieces of its set gear, then put it in a slot (🌟 Sets button)", "{text1} ¡Efecto de set 『{text2}』 desbloqueado! Equipa 2+ piezas del set y ponlo en una ranura (botón 🌟 Sets)" },
 		{ "{text1} Set effect 『{text2}』 unlocked! Equip its set gear to turn it on, or upgrade it with gold (Y key)", "{text1} ¡Efecto de set 『{text2}』 desbloqueado! Equipa su set para activarlo o mejóralo con oro (tecla Y)" },
 		{ "{text1} Set effect 『{text2}』 unlocked! Wear 2+ pieces of its set gear, then put it in a slot (Y key)", "{text1} ¡Efecto de set 『{text2}』 desbloqueado! Equipa 2+ piezas de su set y ponlo en una ranura (tecla Y)" },
 		{ "{text1} Set effect 『{text2}』 unlocked! Wear 2+ pieces of its set gear to turn it on (Y key)", "{text1} ¡Efecto de set 『{text2}』 desbloqueado! Equipa 2+ piezas de su set para activarlo (tecla Y)" },
@@ -1051,6 +1061,5 @@ return {
 		{ "{text1}Zone {number2} · {text3}  {text4}", "{text1}Zona {number2} · {text3}  {text4}" },
 		{ "{text1} {text2} got {text3}!", "¡{text1} {text2} consiguió {text3}!" },
 		{ "🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · {text5}-only drops: {text6} {text7} Set", "🔓 ¡La puerta de la zona {number1} se abrió! Recompensa 💰{number2} G · 🎫{number3}  — {text4} · botín exclusivo de {text5}: {text6} set {text7}" },
-		{ "{text1} Zone {number2} · {text3}   (Rec. ⚡{number4})  {text5} {text6} Set", "{text1} Zona {number2} · {text3}   (Rec. ⚡{number4})  Set {text5} {text6}" },
 	},
 }

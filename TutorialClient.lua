@@ -1015,7 +1015,7 @@ do
 	label({ Size = UDim2.new(1, 0, 1, 0), Text = "Q", TextSize = 27, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(30, 34, 50), TextStrokeTransparency = 1, ZIndex = 70 }, cap)
 	label({ Size = UDim2.new(1, -72, 0, 24), Position = UDim2.new(0, 66, 0, 8), Text = "Dash to get there fast!", TextSize = 17, Font = Enum.Font.GothamBlack,
 		TextColor3 = Color3.fromRGB(150, 230, 255), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 69 }, tip)
-	label({ Size = UDim2.new(1, -72, 0, 22), Position = UDim2.new(0, 66, 0, 34), Text = "Press Q to burst forward", TextSize = 12, Font = Enum.Font.GothamBold,
+	label({ Size = UDim2.new(1, -72, 0, 22), Position = UDim2.new(0, 66, 0, 34), Text = (function(t) local ok, H = pcall(function() return require(game:GetService("ReplicatedStorage"):FindFirstChild("InputHints")) end) return (ok and type(H) == "table") and H.Safe(t) or t end)("Press Q to burst forward"), TextSize = 12, Font = Enum.Font.GothamBold,
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 69 }, tip)
 	local shown = false
 	local movingSince = nil

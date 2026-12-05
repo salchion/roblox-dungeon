@@ -65,7 +65,7 @@ local function show()
 		first and string.format("🎮 Welcome to the world of adventure, %s!", player.DisplayName) or string.format("👋 Welcome back, %s!", player.DisplayName))
 	local sub = label(40, 20, 15, Color3.fromRGB(190, 200, 240), Enum.Font.GothamBold,
 		first and "Start by shooting the dummy. Click to fire" or string.format("📅 %d-day login streak · Get stronger today!", streak))
-	local tip = label(62, 24, 13, Color3.fromRGB(150, 160, 200), Enum.Font.GothamMedium, "💡 " .. TIPS[math.random(#TIPS)])
+	local tip = label(62, 24, 13, Color3.fromRGB(150, 160, 200), Enum.Font.GothamMedium, "💡 " .. (function(t) local ok, H = pcall(function() return require(game:GetService("ReplicatedStorage"):FindFirstChild("InputHints")) end) return (ok and type(H) == "table") and H.Safe(t) or t end)(TIPS[math.random(#TIPS)])) -- (12-05 터치 / 패드 안내)
 
 	local fadeIn = TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	TweenService:Create(panel, fadeIn, { BackgroundTransparency = 0.12 }):Play()

@@ -177,6 +177,7 @@ do
 	}, toastLabel)
 	rounded(toastCount, 11)
 	toast = function(text)
+		text = (function(t) local ok, H = pcall(function() return require(game:GetService("ReplicatedStorage"):FindFirstChild("InputHints")) end) return (ok and type(H) == "table") and H.Safe(t) or t end)(text) -- (12-05) 서버 알림 속 PC 키 괄호 "(Y key)" 등을 터치 / 패드 버튼 이름으로
 		-- 잦은 안내(안전지대·적 없음·덤불 등)는 쿨다운 안에서 다시 안 띄운다 (NoticeGate 모듈: require 는 한 번만 읽는다)
 		--   모듈을 못 찾거나(업데이트 누락) 깨져도 알림 자체는 그대로 뜨게 둔다 — 알림이 통째로 멈추는 쪽이 더 나쁘다
 		local gateModule = script.Parent:FindFirstChild("NoticeGate")
@@ -3071,7 +3072,7 @@ RunService.RenderStepped:Connect(function()
 				local cue = create("TextLabel", {
 					Name = "UltCue", Size = UDim2.new(0, 96, 0, 26), AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0, -8),
 					BackgroundColor3 = Color3.fromRGB(46, 38, 20), BackgroundTransparency = 0.05, BorderSizePixel = 0, Font = Enum.Font.GothamBlack, TextSize = 13,
-					TextColor3 = Color3.fromRGB(255, 225, 120), Text = UserInputService.TouchEnabled and "▼ Tap Deadeye!" or "▼ Press V!", ZIndex = 20,
+					TextColor3 = Color3.fromRGB(255, 225, 120), Text = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled and "▼ Tap Deadeye!" or (function(t) local ok, H = pcall(function() return require(game:GetService("ReplicatedStorage"):FindFirstChild("InputHints")) end) return (ok and type(H) == "table") and H.Safe(t) or t end)("▼ Press V!"), ZIndex = 20,
 				}, slot.Slot)
 				rounded(cue, 8)
 				create("UIStroke", { Color = Color3.fromRGB(255, 217, 102), Thickness = 1.5 }, cue)

@@ -548,6 +548,7 @@ local function play()
 			"Tip · Set effects stack: mix gear from different zones to build your style.",
 			"Tip · Mythic gear can carry a Unique effect. Dungeons are the best place to find them.",
 		}
+		for i, t in ipairs(tips) do tips[i] = (function(t) local ok, H = pcall(function() return require(game:GetService("ReplicatedStorage"):FindFirstChild("InputHints")) end) return (ok and type(H) == "table") and H.Safe(t) or t end)(t) end -- (12-05 터치 / 패드 안내)
 		local tipLabel = pageText({ Size = UDim2.new(1, -60, 0, 20), Position = UDim2.new(0.5, 0, 0.82, 0), TextSize = 13, Font = Enum.Font.GothamMedium, TextColor3 = Color3.fromRGB(190, 182, 160), Text = tips[math.random(#tips)] })
 
 		local pageStart = os.clock()
@@ -688,6 +689,7 @@ local function play()
 			"Set effects stack: mix gear from different zones to build your style.",
 			"Mythic gear can carry a Unique effect. Dungeons are the best place to find them.",
 		}
+		for i, t in ipairs(captionTips) do captionTips[i] = (function(t) local ok, H = pcall(function() return require(game:GetService("ReplicatedStorage"):FindFirstChild("InputHints")) end) return (ok and type(H) == "table") and H.Safe(t) or t end)(t) end -- (12-05 터치 / 패드 안내)
 		task.spawn(function()
 			-- "Loading the world..." 는 처음 한 번만 (예전: 팁이 바뀔 때마다 3.5초마다 다시 붙어서 로딩 중이라는 글이 계속 떴다). 그 뒤로는 팁만 천천히 바꾼다
 			caption.Text = "Loading the world..."

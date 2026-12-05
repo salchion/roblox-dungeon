@@ -1219,6 +1219,13 @@
       "overwrite": true
     },
     {
+      "path": "Shared/Loc_es_4.lua",
+      "parent": "ReplicatedStorage",
+      "name": "Loc_es_4",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
       "path": "Shared/Loc_fr.lua",
       "parent": "ReplicatedStorage",
       "name": "Loc_fr",

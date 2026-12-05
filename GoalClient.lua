@@ -5,6 +5,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HintQ = (function(t) local ok, H = pcall(function() return require(game:GetService("ReplicatedStorage"):FindFirstChild("InputHints")) end) return (ok and type(H) == "table") and H.Safe(t) or t end) -- (12-05) 퀘스트 설명의 "(T key / Stats button)" 등을 터치 / 패드용으로
 local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Config"))
@@ -175,11 +176,11 @@ function refreshQuests()
 	for _, quest in ipairs(dailyList) do
 		local done = quest.Progress >= quest.Goal
 		if quest.Claimed then
-			table.insert(lines, string.format("<font color='#7a7f95'>✔</font> <font color='#7a7f95'>%s</font>", quest.Desc))
+			table.insert(lines, string.format("<font color='#7a7f95'>✔</font> <font color='#7a7f95'>%s</font>", HintQ(quest.Desc)))
 		elseif done then
-			table.insert(lines, string.format("<font color='#78ff8c'>%s</font>  <font color='#78ff8c'>✅ tap to claim!</font>", quest.Desc))
+			table.insert(lines, string.format("<font color='#78ff8c'>%s</font>  <font color='#78ff8c'>✅ tap to claim!</font>", HintQ(quest.Desc)))
 		else
-			table.insert(lines, string.format("• <font color='#ffffff'>%s</font> <font color='#ffd966'>%d/%d</font>", quest.Desc, quest.Progress, quest.Goal))
+			table.insert(lines, string.format("• <font color='#ffffff'>%s</font> <font color='#ffd966'>%d/%d</font>", HintQ(quest.Desc), quest.Progress, quest.Goal))
 		end
 	end
 	questLabel.Text = table.concat(lines, "\n")

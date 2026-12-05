@@ -32,6 +32,12 @@ local TEXT = {
 		["Press C to heal."] = "Tap the 💚 button to heal.",
 		["Press Q to dash through bullets. Close shaves give a bonus!"] = "Tap the 💨 button to dash through bullets. Close shaves give a bonus!",
 		["Surrounded? Press F!"] = "Surrounded? Tap 🌸!",
+		["Press Q to dash! Narrowly dodge enemy bullets to stack attack power"] = "Tap 💨 to dash! Narrowly dodge enemy bullets to stack attack power",
+		["Press R to auto-aim at the nearest enemy"] = "Tap AUTO to auto-aim at the nearest enemy",
+		["When you level up, press T to spend stat points (respec for free anytime)"] = "When you level up, open ✨ Stats to spend stat points (respec for free anytime)",
+		["Tip · Press Q to dash. Narrowly dodging enemy shots gives a bonus."] = "Tip · Tap 💨 to dash. Narrowly dodging enemy shots gives a bonus.",
+		["Press Q to dash. Narrowly dodging enemy shots gives a bonus."] = "Tap 💨 to dash. Narrowly dodging enemy shots gives a bonus.",
+		["Press Q to burst forward"] = "Tap 💨 to burst forward",
 	},
 	pad = {
 		["⚔ Defeat 5 monsters! (R = auto-attack)"] = "⚔ Defeat 5 monsters! (RB = auto-attack)",
@@ -40,12 +46,39 @@ local TEXT = {
 		["Press C to heal."] = "Press LB to heal.",
 		["Press Q to dash through bullets. Close shaves give a bonus!"] = "Press X to dash through bullets. Close shaves give a bonus!",
 		["Surrounded? Press F!"] = "Surrounded? Press Y!",
+		["Press Q to dash! Narrowly dodge enemy bullets to stack attack power"] = "Press X to dash! Narrowly dodge enemy bullets to stack attack power",
+		["Press R to auto-aim at the nearest enemy"] = "Press RB to auto-aim at the nearest enemy",
+		["When you level up, press T to spend stat points (respec for free anytime)"] = "When you level up, open ✨ Stats to spend stat points (respec for free anytime)",
+		["Tip · Press Q to dash. Narrowly dodging enemy shots gives a bonus."] = "Tip · Press X to dash. Narrowly dodging enemy shots gives a bonus.",
+		["Press Q to dash. Narrowly dodging enemy shots gives a bonus."] = "Press X to dash. Narrowly dodging enemy shots gives a bonus.",
+		["Press Q to burst forward"] = "Press X to burst forward",
+		["▼ Press V!"] = "▼ Press B!",
 	},
+}
+-- 문장 끝의 PC 키 괄호 (서버 알림 / 퀘스트 / 팁): 터치·패드 모두 메뉴 버튼 이름으로 바꾼다
+local SUFFIX = {
+	{ "%(Y key%)$", "(🌟 Sets button)" },
+	{ "%(T key / Stats button%)$", "(✨ Stats button)" },
+	{ "%(P key / Growth > Pet%)$", "(🐾 Pets button)" },
 }
 function Hints.Text(text)
 	if type(text) ~= "string" then return text end
-	local map = TEXT[Hints.Mode()]
-	return (map and map[text]) or text
+	local mode = Hints.Mode()
+	local map = TEXT[mode]
+	if map and map[text] then return map[text] end
+	if mode ~= "kb" then
+		for _, rule in ipairs(SUFFIX) do
+			local swapped, n = string.gsub(text, rule[1], rule[2])
+			if n > 0 then return swapped end
+		end
+	end
+	return text
+end
+
+-- 다른 스크립트에서 한 줄로 쓰기: InputHints 가 없거나 깨져도 원문 그대로
+function Hints.Safe(text)
+	local ok, result = pcall(Hints.Text, text)
+	return ok and result or text
 end
 
 return Hints

@@ -3301,5 +3301,22 @@
 "Mortar",
 "Crossbow",
 "Bomb",
-"Volcano"
+"Volcano",
+"Tap 💨 to dash! Narrowly dodge enemy bullets to stack attack power",
+"Press X to dash! Narrowly dodge enemy bullets to stack attack power",
+"Tap AUTO to auto-aim at the nearest enemy",
+"Press RB to auto-aim at the nearest enemy",
+"When you level up, open ✨ Stats to spend stat points (respec for free anytime)",
+"Tip · Tap 💨 to dash. Narrowly dodging enemy shots gives a bonus.",
+"Tip · Press X to dash. Narrowly dodging enemy shots gives a bonus.",
+"Tap 💨 to dash. Narrowly dodging enemy shots gives a bonus.",
+"Press X to dash. Narrowly dodging enemy shots gives a bonus.",
+"Tap 💨 to burst forward",
+"Press X to burst forward",
+"▼ Press B!",
+"Starting a dungeon lets you try one random set effect. Defeat a zone lord to unlock that zone's effect (🌟 Sets button)",
+"{text1} Set effect 『{text2}』 unlocked! Wear 2+ pieces of its set gear, then put it in a slot (🌟 Sets button)",
+"{text1} {text2} (defense) also unlocked! Level it up with 🔷 Guard Stones in town, then put it in a slot (🌟 Sets button)",
+"Spend {number1} stat points (✨ Stats button)",
+"Open the pet window (🐾 Pets button)"
 ]

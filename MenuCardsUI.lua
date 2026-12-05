@@ -117,7 +117,7 @@ function MenuCards.Init(env)
 		end
 		makeLabel({ Size = UDim2.new(1, -250, 0, 18), Position = UDim2.new(0, 68, 0, 8), Text = nameText, RichText = true, TextSize = 14, Font = Enum.Font.GothamBlack,
 			TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = false, TextTruncate = Enum.TextTruncate.AtEnd, TextTransparency = textTr, ZIndex = 3 }, row)
-		makeLabel({ Size = UDim2.new(1, -160, 0, 15), Position = UDim2.new(0, 68, 0, 26), Text = entry.Desc, TextSize = 12, TextColor3 = Color3.fromRGB(184, 188, 214),
+		makeLabel({ Size = UDim2.new(1, -160, 0, 15), Position = UDim2.new(0, 68, 0, 26), Text = (function(t) local ok, H = pcall(function() return require(game:GetService("ReplicatedStorage"):FindFirstChild("InputHints")) end) return (ok and type(H) == "table") and H.Safe(t) or t end)(entry.Desc), TextSize = 12, TextColor3 = Color3.fromRGB(184, 188, 214),
 			TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = false, TextTruncate = Enum.TextTruncate.AtEnd, TextTransparency = textTr, ZIndex = 3 }, row)
 
 		-- 진행 막대 + 숫자
