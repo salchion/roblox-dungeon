@@ -167,10 +167,39 @@ local function layout()
 		row.Track.Visible, row.Name.Visible, row.Value.Visible = on, on, on
 	end
 	meter.Size = UDim2.new(0, WIDTH, 0, collapsed and HEAD_H or (HEAD_H + 6 + shownRows * ROW_H))
+	-- (12-05 폰) 펼쳤을 때 오른쪽 아래 스킬 호(MobileLayoutClient 가 UiArcTop 으로 알려 준다) 위쪽 칸과 겹치지 않게 미터를 위로 올리고,
+	--   그래도 모자라면 보이는 줄 수를 줄인다. 위쪽 오른쪽 랭킹 작은 창(약 56px) 아래로는 내려가지 않는다
+	if not COMPACT then
+		local arcTop = gui.Parent and gui.Parent:GetAttribute("UiArcTop")
+		local camera = workspace.CurrentCamera
+		if arcTop and camera and not collapsed then
+			local vpY = camera.ViewportSize.Y
+			local scaleObj = gui:FindFirstChild("MobileScale") -- (MobileLayoutClient 가 폰에서 붙이는 크기 배율)
+			local sc = scaleObj and scaleObj.Scale or 1
+			local rowsFit = shownRows
+			local function height(n) return (HEAD_H + 6 + n * ROW_H) * sc end
+			while rowsFit > 0 and 60 + height(rowsFit) > arcTop - 8 do rowsFit -= 1 end
+			if rowsFit < shownRows then
+				for i, row in ipairs(rows) do
+					local on = i <= rowsFit
+					row.Track.Visible, row.Name.Visible, row.Value.Visible = on, on, on
+				end
+				meter.Size = UDim2.new(0, WIDTH, 0, HEAD_H + 6 + rowsFit * ROW_H)
+			end
+			local top = math.max(60, math.min(0.38 * vpY, arcTop - 8 - height(rowsFit)))
+			meter.Position = UDim2.new(1, -16, top / vpY, 0)
+		else
+			meter.Position = UDim2.new(1, -16, 0.38, 0)
+		end
+	end
 end
 header.Activated:Connect(function()
 	collapsed = not collapsed
 	layout()
+end)
+task.defer(function() -- (12-05) 폰 스킬 호 위치가 바뀌면 다시 맞춘다
+	local pg = gui.Parent
+	if pg then pg:GetAttributeChangedSignal("UiArcTop"):Connect(function() layout() end) end
 end)
 
 local meterToken = 0

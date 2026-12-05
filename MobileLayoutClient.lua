@@ -726,10 +726,23 @@ local function layoutPhoneSkills(viewport)
 		end
 	end
 
-	local slotPx = 62 * ds
+	-- (12-05) 작은 폰(ds 0.55)에서는 칸이 34px 라 손가락(권장 44px)에 작았다: 화면에 보이는 칸을 최소 40px 로 키운다 (칸마다 UIScale, 위치 계산은 키운 크기로)
+	local slotPx = math.max(62 * ds, 40)
+	local grow = slotPx / (62 * ds)
 	local items = {}
 	for _, slot in ipairs(slots) do table.insert(items, slot) end
 	table.insert(items, auto)
+	for _, item in ipairs(items) do
+		local sc = item:FindFirstChild("PhoneSlotScale")
+		if grow > 1.001 then
+			sc = sc or Instance.new("UIScale")
+			sc.Name = "PhoneSlotScale"
+			if sc.Scale ~= grow then sc.Scale = grow end
+			sc.Parent = item
+		elseif sc then
+			sc:Destroy()
+		end
+	end
 	-- (12-04) 칸은 네모라서 원 기준 간격(slotPx + 8)으로는 45도 근처에서 모서리끼리 겹쳤고, 호가 점프 버튼 오른쪽(약 40도)까지 돌아
 	--   마지막 칸(자동 공격)이 화면 오른쪽 끝에 밀려 점프 버튼과 겹쳤다 (640x360: 겹친 넓이 126px², 896x414: 194px²).
 	--   호를 195도(왼쪽 아래) ~ 90도(바로 위)로 고정하고, 칸 대각선(√2) 기준 간격과 점프 버튼 네모 모서리를 피하는 반지름 중 큰 값을 쓴다.
@@ -738,6 +751,7 @@ local function layoutPhoneSkills(viewport)
 	local radius = math.max((slotPx * 1.4142 + 6) / (2 * math.sin(math.rad(step / 2))), (jr + slotPx / 2) * 1.4142 + 6)
 	local angle = ARC_START -- 왼쪽 약간 아래에서 시작해 위쪽으로 (점프 버튼의 왼쪽 위를 감싼다)
 	local firstPx, firstPy
+	local arcTop = math.huge
 	for _, item in ipairs(items) do
 		local rad = math.rad(angle)
 		local px = math.clamp(cx + radius * math.cos(rad), slotPx / 2 + 4, viewport.X - slotPx / 2 - 4)
@@ -745,8 +759,10 @@ local function layoutPhoneSkills(viewport)
 		local pos = UDim2.new(0, (px - slotPx / 2 - origin.X) / ds, 0, (py - slotPx / 2 - origin.Y) / ds)
 		if item == auto then set(item, "Position", pos) else set(item, "Position", pos) end
 		if not firstPx then firstPx, firstPy = px, py end
+		arcTop = math.min(arcTop, py - slotPx / 2)
 		angle -= step
 	end
+	if playerGui:GetAttribute("UiArcTop") ~= math.floor(arcTop) then playerGui:SetAttribute("UiArcTop", math.floor(arcTop)) end -- (12-05) DPS 미터가 펼칠 때 이 위로 비켜 선다
 	-- 세트 효과 게이지: 호의 맨 왼쪽 칸(대시) 바로 왼쪽에 한 줄로. 화면 왼쪽 밖으로 나가지 않게 자른다
 	if gauges and firstPx then
 		local gw = gauges.AbsoluteSize.X > 0 and gauges.AbsoluteSize.X or 132 * ds
