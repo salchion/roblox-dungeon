@@ -925,6 +925,13 @@
       "overwrite": true
     },
     {
+      "path": "DungeonResultUI.lua",
+      "parent": "StarterPlayer/StarterPlayerScripts",
+      "name": "DungeonResultUI",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
       "path": "PartyUI.lua",
       "parent": "StarterPlayer/StarterPlayerScripts",
       "name": "PartyUI",
