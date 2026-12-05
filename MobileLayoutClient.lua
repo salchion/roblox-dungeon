@@ -172,7 +172,7 @@ local function fitModal(f, vw, vh, k)
 	-- (12-05 4차 감사) 메뉴 창(860x630)은 화면 높이 0.55 자리에 놓여서, 높이만 재던 아래 맞춤으로는 폰 640x360 · 740x360 · 667x375 에서
 	--   아래가 5~11px 화면 밖으로 나가고, 568x320 에서는 위가 Roblox 상단바 밑으로 들어갔다. 메뉴 창만: 원래 자리에서 상단바 + 8 / 아래 8 안에
 	--   들어가면 예전 그대로 두고, 넘칠 때만 줄여서 상단바 아래 영역 가운데에 둔다. (k = 이 화면 좌표 1 이 실제 몇 px 인지의 역수)
-	if k and f.Name == "MenuPanel" then
+	if k and (f.Name == "MenuPanel" or f.Name == "ShopPanel") then -- (12-05 4차: 상점 창도 같은 규칙. 568x320 위끝 상단바 겹침, 640x360 · 740x360 아래 2px)
 		local tl, br = game:GetService("GuiService"):GetGuiInset()
 		local topV, botV, pad = tl.Y * k, br.Y * k, 8 * k
 		local rec = saved[f]
