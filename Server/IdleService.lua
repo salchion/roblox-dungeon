@@ -25,6 +25,7 @@ local Idle = {}
 
 local dummyCenter = nil
 local remainder = setmetatable({}, { __mode = "k" })   -- [player] = 아직 지급하지 못한 소수점 골드
+local joinGrantPending = setmetatable({}, { __mode = "k" }) -- (12-05 4차) 접속 보상을 주기 전(3초)에는 아래 루프가 마지막 접속 시각을 덮어쓰지 않는다
 local pending = setmetatable({}, { __mode = "k" })     -- [player] = { Gold, Since } 3초 모아서 한 번에 글자로 보여준다
 
 -- 방치 배율 (영구 + VIP + 부스터)
@@ -107,7 +108,7 @@ function Idle.Init(center)
 				end
 				if seenTick % 15 == 0 then -- 마지막으로 접속해 있던 시각 (오프라인 적립 계산용, 저장됨)
 					local rift = Meta.GetRift(player)
-					if rift then rift.IdleSeen = os.time() end
+					if rift and not joinGrantPending[player] then rift.IdleSeen = os.time() end
 				end
 			end
 		end
@@ -119,14 +120,18 @@ function Idle.OnJoin(player)
 	local rift = Meta.GetRift(player)
 	if not rift then return end
 	local last = rift.IdleSeen or 0
-	rift.IdleSeen = os.time()
-	if last <= 0 then return end
+	-- (12-05 4차 감사) 마지막 접속 시각은 골드를 실제로 준 순간에 새로 적는다. 예전엔 접속하자마자 적고 골드는 3초 뒤에 줘서,
+	--   그 3초 안에 나가면 "골드 없이 시각만" 저장돼 쌓인 방치 골드가 사라졌다 (골드와 시각이 같은 저장에 함께 들어가야 두 번 받지도 잃지도 않는다)
+	if last <= 0 then rift.IdleSeen = os.time() return end
 	local away = os.time() - last
-	if away < 90 or (player:GetAttribute("Level") or 1) < 2 then return end
+	if away < 90 or (player:GetAttribute("Level") or 1) < 2 then rift.IdleSeen = os.time() return end
 	local capped = away > capSeconds(player)
 	local seconds = math.min(away, capSeconds(player))
+	joinGrantPending[player] = true
 	task.delay(3, function() -- 장비 / 훈련 능력치가 다 반영된 뒤에 계산한다
-		if not player.Parent then return end
+		joinGrantPending[player] = nil
+		if not player.Parent then return end -- (나갔으면 시각을 그대로 둬서 다음 접속에 다시 계산된다)
+		rift.IdleSeen = os.time()
 		-- 방치 부스터: 자리를 비운 시간 중 부스터가 켜져 있던 구간만 x2 (접속 순간에 이미 끝났어도 그 구간은 인정한다)
 		local baseMult = 1 + (player:GetAttribute("IdleMultBonus") or 0)
 		local perSecondBase = Idle.OfflineRate(player) -- 초당 오프라인 골드 (방치 배율 제외)
