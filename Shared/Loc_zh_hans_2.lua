@@ -1068,6 +1068,8 @@ return {
 		["Open the pet window (🐾 Pets button)"] = "打开宠物窗口（🐾宠物按钮）",
 		["✨ Stats button: tap + on a stat"] = "✨ 属性按钮：点属性旁的 +",
 		["D-pad ▼ → ✨ Stats: select + on a stat"] = "十字键 ▼ → ✨ 属性：选属性旁的 +",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (🌟)   3. It fires on its own in combat"] = "1. 击败区域领主 → 解锁其效果   2. 穿戴套装2件以上并放入槽位（🌟）   3. 战斗中自动触发",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (L2)   3. It fires on its own in combat"] = "1. 击败区域领主 → 解锁其效果   2. 穿戴套装2件以上并放入槽位（L2）   3. 战斗中自动触发",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 每日任务\n通关{number1}个地下城 ✅ 点击领取！\n成功升级{number2}次 ✅ 点击领取！\n花费{number3}属性点（T键/属性按钮）✅点击领取！\n打开宠物窗口（按P键/成长>宠物）✅点击领取！" },
@@ -1140,6 +1142,7 @@ return {
 		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 今天有{number1}个免费入场机会 · 🗝 有{number2}把钥匙！\n挑战北门的地牢" },
 		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "已发现独特效果 {number1} / {number2}  ·  神话装备可附带一个(约 {number3}% 几率)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 背包已满：分解了{number1}件较差的装备（精华+{number2}，{number3} G）" },
+		{ "⚠ This lord hits for {number1}% of your HP — add a defense effect or HP training", "⚠ 该领主的一击相当于你HP的{number1}% — 加一个防御效果或提升HP" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "技能大师称号『技能大师』\n使用技能 {number1} 次\n{number2} / {number3} 奖励：🎫 {number4}" },
 		{ "(your record: depth {number1} · the dungeon theme is random, odds are the same)", "(你的记录:深度 {number1} · 地下城主题随机,几率相同)" },
 		{ "Each depth up: monster HP +{number1}% · damage +{number2}% · gold +{number3}% · better chest odds", "每深一层：怪物生命+{number1}% · 伤害+{number2}% · 金币+{number3}% · 宝箱概率更好" },
@@ -1210,10 +1213,5 @@ return {
 		{ "♻ [Common] Leather Cap auto-salvaged (Essence +{number1} {number2} G)", "♻ [普通] 皮帽自动回收（精华 +{number1} {number2} 颗）" },
 		{ "Cleared up to depth {number1}  ·  You can enter up to depth {number2}", "已通关至深度{number1}  ·  最高可进入深度{number2}" },
 		{ "Reach weapon upgrade level {number1} (about the 10th weapon)", "武器强化等级达到 {number1}(约第 10 把武器)" },
-		{ "Reach weapon upgrade level {number1} (about the 50th weapon)", "武器强化等级达到 {number1}(约第 50 把武器)" },
-		{ "Era {number1}  ·  Your weapon look and bullet color changed!", "时代 {number1}  ·  武器外观和子弹颜色已改变!" },
-		{ "🗿 Colossus defeated! Gear + 🎫 +{number1} + {number2} G (time bonus x{number3})", "🗿 巨像已击败!装备 + 🎫 +{number1} + {number2} 金币(时间加成 x{number3})" },
-		{ "Depth {number1} sweep: gold, tickets and boss chest received", "深度{number1}扫荡完成：已获得金币、票券和首领宝箱" },
-		{ "Your level is too low. (This dungeon requires Lv.{number1}+)", "等级不足。（此地牢需要Lv.{number1}以上）" },
 	},
 }

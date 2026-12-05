@@ -1166,6 +1166,8 @@ return {
 		["Open the pet window (🐾 Pets button)"] = "Abra a janela de pets (botão 🐾 Pets)",
 		["✨ Stats button: tap + on a stat"] = "Botão ✨ Atributos: toque + em um atributo",
 		["D-pad ▼ → ✨ Stats: select + on a stat"] = "Direcional ▼ → ✨ Atributos: escolha + em um atributo",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (🌟)   3. It fires on its own in combat"] = "1. Derrote o senhor de uma zona → o efeito é desbloqueado   2. Equipe 2+ peças e coloque num espaço (🌟)   3. Ele dispara sozinho em combate",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (L2)   3. It fires on its own in combat"] = "1. Derrote o senhor de uma zona → o efeito é desbloqueado   2. Equipe 2+ peças e coloque num espaço (L2)   3. Ele dispara sozinho em combate",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Missões Diárias\nLimpe {number1} masmorras ✅ toque para reivindicar!\nTenha sucesso em atualizar {number2} vezes ✅ toque para reivindicar!\nGaste {number3} pontos de estatística (tecla T / botão de estatísticas) ✅ toque para reivindicar!\nAbra a janela de animais de estimação (tecla P / Crescimento > Animal de estimação) ✅ toque para reivindicar!" },
@@ -1217,7 +1219,5 @@ return {
 		{ "Boss Hunter   Title 『Boss Hunter』\nDefeat {number1} bosses in one Boss Rush run\n{number2} / {number3}   Reward: 🎫 {number4}", "Título do Caçador de Chefes 『Caçador de Chefes』\nDerrote {number1} chefes em uma partida de Corrida de Chefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "Unbreakable   Title 『Unbreakable』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Título Inquebrável 『Inquebrável』\nSobreviva por {number1} segundos no Ataque do Chefe\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "Reduces training / breakthrough wait time by {number1} min (the skip bar fills instantly)", "Reduz o tempo de espera de treinamento/avanço em {number1} minutos (a barra de pulo é preenchida instantaneamente)" },
-		{ "🌟 A golden FEVER portal opened where the Colossus fell! Step in within {number1} seconds!", "🌟 Um portal dourado de FEBRE abriu onde o Colosso caiu! Entre em {number1} segundos!" },
-		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Título do Sobrevivente 『Sobrevivente』\nSobreviva por {number1} segundos no Ataque do Chefe\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 	},
 }

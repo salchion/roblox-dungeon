@@ -4,6 +4,8 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🌟 A golden FEVER portal opened where the Colossus fell! Step in within {number1} seconds!", "🌟 Um portal dourado de FEBRE abriu onde o Colosso caiu! Entre em {number1} segundos!" },
+		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Título do Sobrevivente 『Sobrevivente』\nSobreviva por {number1} segundos no Ataque do Chefe\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "First Dungeon   Title 『Dungeon Newbie』\nClear {number1} dungeon(s)\n{number2} / {number3}   Reward: {number4} G + 🎫 {number5}", "Primeira Masmorra - Título 『Iniciante em Masmorras』\nLimpe {number1} masmorras\n{number2} / {number3} Recompensa: {number4} G + 🎫 {number5}" },
 		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Caçador Dourado - Título 『Caçador Sortudo』\nDerrote {number1} Goblins Dourados\n{number2} / {number3} Recompensa: {number4} G" },
 		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 Você ainda tem {number1} G! Melhore sua arma na bigorna da cidade para ficar muito mais forte" },
@@ -23,6 +25,7 @@ return {
 		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 {number1} entradas grátis hoje · 🗝 {number2} chaves!\nDesafie a masmorra no portão norte" },
 		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "Efeitos únicos encontrados {number1} / {number2}  ·  Equipamentos míticos podem ter um (cerca de {number3}% de chance)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 Bolsa cheia: {number1} equipamento(s) inferior(es) desmontado(s) (Essência +{number2}, {number3} G)" },
+		{ "⚠ This lord hits for {number1}% of your HP — add a defense effect or HP training", "⚠ Este senhor causa {number1}% do seu HP — adicione um efeito de defesa ou melhore seu HP" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "Título de Mestre de Habilidades\nUse habilidades {number1} vezes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "(your record: depth {number1} · the dungeon theme is random, odds are the same)", "(seu recorde: profundidade {number1} · o tema da masmorra é aleatório, as chances são as mesmas)" },
 		{ "Each depth up: monster HP +{number1}% · damage +{number2}% · gold +{number3}% · better chest odds", "A cada profundidade: PV dos monstros +{number1}% · dano +{number2}% · ouro +{number3}% · melhores chances de baú" },

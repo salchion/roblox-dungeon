@@ -4,6 +4,8 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Time's up! The boss escaped — you got {number1}% of the clear gold (no chest, tickets or depth record)", "¡Se acabó el tiempo! El jefe escapó — recibes el {number1}% del oro de victoria (sin cofre, tickets ni récord de profundidad)" },
+		{ "Zone {number1} · Meadow\n🌾 Adventure Begins · Rec. ⚡{number2}\nDanger ☠\n🌾 New set from here: Meadow's Guard Set", "Zona {number1} · Pradera\n🌾 La aventura comienza · Rec. ⚡{number2}\nPeligro ☠\n🌾 Nuevo conjunto desde aquí: Conjunto de guardia del prado" },
 		{ "Limit Breaker   Title 『Limit Breaker』\nDefeat {number1} bosses in one Boss Rush run\n{number2} / {number3}   Reward: 🎫 {number4}", "Título \"Rompedor de límites\"\nDerrota a {number1} jefes en una partida de carrera de jefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "Deadeye: an enemy must be within {number1} range to lock on! (Camps are safe zones with no enemies", "Ojo muerto: ¡debe haber un enemigo a {number1} de distancia para fijarlo! (Los campamentos son zonas seguras sin enemigos" },
 		{ "🎖 Lv.{number1}  {number2} / {number3} XP\n💰 {number4} G   🎫 {number5}\n🔑{number6} (Free today {number7}/{number8})\n⚡ Power {number9}\n⚔ Sniper Rifle · Rusty Era +{number10}\n📍 Dungeon", "🎖 Nivel {number1} {number2} / {number3} XP\n💰 {number4} G 🎫 {number5}\n🔑{number6} (Gratis hoy {number7}/{number8})\n⚡ Poder {number9}\n⚔ Rifle de francotirador · Era oxidada +{number10}\n📍 Mazmorra" },
@@ -33,6 +35,7 @@ return {
 		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 {number1} entradas gratuitas hoy · 🗝 {number2} llaves!\nDesafía la mazmorra en la puerta del norte" },
 		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "Efectos únicos encontrados {number1} / {number2}  ·  El equipo mítico puede llevar uno (aprox. {number3}% de probabilidad)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 Bolsa llena: se desguazaron {number1} equipos peores (Esencia +{number2}, {number3} G)" },
+		{ "⚠ This lord hits for {number1}% of your HP — add a defense effect or HP training", "⚠ Este señor hace un {number1}% de tu HP — añade un efecto de defensa o mejora tu HP" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "Título de Maestro de Habilidades\nUsa habilidades {number1} veces\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "(your record: depth {number1} · the dungeon theme is random, odds are the same)", "(tu récord: profundidad {number1} · el tema de la mazmorra es aleatorio, las probabilidades son las mismas)" },
 		{ "Each depth up: monster HP +{number1}% · damage +{number2}% · gold +{number3}% · better chest odds", "Por cada profundidad: PV de monstruos +{number1} % · daño +{number2} % · oro +{number3} % · mejores probabilidades de cofre" },
@@ -1051,9 +1054,5 @@ return {
 		{ "{text1} {text2} Set", "{text1} Set {text2}" },
 		{ "[{text1}] {text2}", "[{text1}] {text2}" },
 		{ "{text1} — {text2}", "{text1} — {text2}" },
-		{ "🔓 Zone {number1} gate opened! Reward 💰{number2} G · 🎫{number3}  — {text4} · New set from here: {text5} {text6} Set", "🔓 ¡La puerta de la zona {number1} se abrió! Recompensa 💰{number2} G · 🎫{number3}  — {text4} · nuevo set desde aquí: {text5} set {text6}" },
-		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 Recompensa semanal del Señor Final: {text1} mítico · set {text2} · ★ {text3}!" },
-		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "Set {text1} equipado ({number1} pieza(s) cambiada(s)) → {text2} {text3} en la ranura {number2}" },
-		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} Efecto de prueba de esta mazmorra: [{text2}] (Nv.3) — {text3}" },
 	},
 }

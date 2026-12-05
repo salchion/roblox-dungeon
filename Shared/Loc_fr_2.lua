@@ -1188,6 +1188,8 @@ return {
 		["Open the pet window (🐾 Pets button)"] = "Ouvre la fenêtre des familiers (bouton 🐾 Familiers)",
 		["✨ Stats button: tap + on a stat"] = "Bouton ✨ Stats : touche + sur une stat",
 		["D-pad ▼ → ✨ Stats: select + on a stat"] = "Croix ▼ → ✨ Stats : choisis + sur une stat",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (🌟)   3. It fires on its own in combat"] = "1. Bats le seigneur d'une zone → son effet se débloque   2. Porte 2+ pièces de set et place-le dans un emplacement (🌟)   3. Il se déclenche seul en combat",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (L2)   3. It fires on its own in combat"] = "1. Bats le seigneur d'une zone → son effet se débloque   2. Porte 2+ pièces de set et place-le dans un emplacement (L2)   3. Il se déclenche seul en combat",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Quêtes quotidiennes\nTerminez {number1} donjon(s) ✅ appuyez pour réclamer !\nRéussissez {number2} améliorations ✅, appuyez pour réclamer !\nUtilisez {number3} points de statistiques (touche T / bouton Statistiques) ✅ cliquez pour réclamer !\nOuvrez la fenêtre des animaux de compagnie (touche P / Croissance > Animaux de compagnie) ✅ appuyez pour réclamer !" },
@@ -1219,7 +1221,5 @@ return {
 		{ "Zone {number1} · Abyss\n🌀 Gate of the Abyss · Rec. ⚡{number2}\nDanger ☠☠☠☠☠☠☠☠\n🌀 New set from here: Abyss Dominion Set", "Zone {number1} · Abysse\n🌀 Porte de l'abysse · Rec. ⚡{number2}\nDanger ☠☠☠☠☠☠☠☠\n🌀 Nouveau set à partir d'ici : Set de domination des abysses" },
 		{ "⚠ The {number1}-hour cap was reached, so {number2} hours' worth couldn't be saved. You can raise the cap in the Shop", "⚠ Le plafond de {number1} heures a été atteint, {number2} heures n'ont donc pas pu être sauvegardées. Vous pouvez relever le plafond en boutique" },
 		{ "💰 Not enough gold. ({number1} needed) Earn gold from field hunting, dungeons, the Boss Rush, or idle income", "💰 Pas assez d'or. ({number1} requis) Gagnez de l'or via la chasse, les donjons, le Boss Rush ou les revenus passifs" },
-		{ "Zone {number1} · Forest\n🏰 Forest Castle Gate · Rec. ⚡{number2}\nDanger ☠☠\n🌲 New set from here: Forest's Blessing Set", "Zone {number1} · Forêt\n🏰 Porte du château de la forêt · Recommandé ⚡{number2}\nDanger ☠☠\n🌲 Nouveau set à partir d'ici : Ensemble de bénédiction de la forêt" },
-		{ "Zone {number1} · Snowfield\n❄ Ice Palace Gate · Rec. ⚡{number2}\nDanger ☠☠☠☠☠\n❄ New set from here: Frost's Breath Set", "Zone {number1} · Champ de neige\n❄ Porte du palais de glace · Recommandé ⚡{number2}\nDanger ☠☠☠☠☠\n❄ Nouveau ensemble à partir d'ici : Ensemble du souffle glacial" },
 	},
 }

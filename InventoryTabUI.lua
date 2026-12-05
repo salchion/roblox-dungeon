@@ -12,7 +12,7 @@ local Remotes = require(ReplicatedStorage:WaitForChild("Remotes"))
 local Kit = require(ReplicatedStorage:WaitForChild("ClientKit"))
 local okIcon, Icon = pcall(function() return require(ReplicatedStorage:WaitForChild("IconTable", 5)) end) -- (12-02) 손그림 아이콘 표: 없거나 깨지면 이모지 그대로
 if not okIcon or type(Icon) ~= "table" then Icon = nil end
-local okHints, Hints = pcall(function() return require(ReplicatedStorage:FindFirstChild("InputHints")) end) -- (Y) 힌트를 폰 / 패드 키 표시로
+local okHints, Hints = pcall(function() return require(ReplicatedStorage:WaitForChild("InputHints", 5)) end) -- (Y) 힌트를 폰 / 패드 키 표시로
 if not okHints or type(Hints) ~= "table" then Hints = nil end
 
 local InventoryTab = {}

@@ -1336,13 +1336,13 @@ return {
 		["Open the pet window (🐾 Pets button)"] = "ペット画面を開く（🐾ペットボタン）",
 		["✨ Stats button: tap + on a stat"] = "✨ ステータスボタン：ステータスの + をタップ",
 		["D-pad ▼ → ✨ Stats: select + on a stat"] = "十字キー ▼ → ✨ ステータス：ステータスの + を選ぶ",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (🌟)   3. It fires on its own in combat"] = "1. エリアの君主を倒す → 効果が解放   2. セット2部位以上をつけて枠に入れる（🌟）   3. 戦闘中に自動で発動",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (L2)   3. It fires on its own in combat"] = "1. エリアの君主を倒す → 効果が解放   2. セット2部位以上をつけて枠に入れる（L2）   3. 戦闘中に自動で発動",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 デイリークエスト\n{number1}のダンジョンをクリア ✅ タップして獲得しよう！\n{number2}回のアップグレードに成功 ✅ タップして受け取る！\n{number3}ステータスポイント（Tキー/ステータスボタン）を消費 ✅ タップして獲得！\nペットウィンドウを開く（Pキー/成長>ペット）✅タップして受け取る！" },
 		{ "Flame Temple\n\n🔥 Charges and explosions! Charging enemies are tough and fast, and the Flame Lord rains down meteors and shockwaves (advanced)\n\nSurvive {number1}s + Boss\nRecommended Power {number2}", "炎の神殿\n\n🔥 チャージと爆発！チャージする敵は強く速く、炎の領主は隕石と衝撃波を降らせます（上級）\n\n{number1}秒以上+ボスを生き残る\n推奨パワー {number2}" },
 		{ "💡 Set gear drops in field zones at a set rate. Wear {number1}-{number2} pieces of the same zone's set and effects you unlocked with gold get boosted to Lv.{number3}-{number4} Preview effects in the J key Codex", "💡 フィールドゾーンでのギアドロップを一定のレートで設定する. 同じゾーンのセットアイテム{number1}-{number2}個と、ゴールドでアンロックした効果を装備すると、Jキーのコーデックスでプレビューされる効果がレベル{number3}-{number4}にアップグレードされます" },
 		{ ": if no Legendary or better drops in {number1} pulls, the {number2}th pull is a guaranteed Legendary. If no Mythic drops in {number3} pulls, the {number4}th pull is a guaranteed Mythic. The counts are saved.", ": {number1}回以内に伝説以上が出なければ{number2}回目は伝説確定。{number3}回以内に神話が出なければ{number4}回目は神話確定。回数は保存されます。" },
-		{ "💡 Every player faces the same bosses, so gear and level decide your score. Dash through shots for NEAR MISS, and aim at the yellow weak-spot orb (x{number1} damage).", "💡 すべてのプレイヤーは同じボスと対峙するため、装備とレベルがスコアを決定します。弾をすり抜け「ニアミス」を達成し、黄色の弱点オーブ（x{number1}ダメージ）を狙いましょう。" },
-		{ "A new dungeon theme can now appear (Ice Fortress, Level {number1}+). Pick a depth: deeper means better drop odds and tougher bosses. A marker now points to the gate.", "新しいダンジョンテーマ（アイスフォートレス、レベル{number1}以上）が登場します。深さを選択してください：深いほどドロップ率が上がり、ボスは強くなります。マーカーがゲートを指し示します。" },
 	},
 }

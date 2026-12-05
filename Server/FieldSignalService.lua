@@ -88,7 +88,7 @@ function FieldSignalService.HitPct(player, zone, kind) return Signal.HitPct(zone
 function FieldSignalService.LordWarn(player, zone)
 	local hit = Signal.HitPct(zone, "Lord", player)
 	if hit and hit >= Signal.HitTiers[2] then
-		return string.format("⚠ This lord hits for %d%% of your HP — add a defense effect (Y) or HP training", math.floor(hit + 0.5)), "🛡"
+		return string.format("⚠ This lord hits for %d%% of your HP — add a defense effect or HP training", math.floor(hit + 0.5)), "🛡"
 	end
 	local sec = Signal.KillSec(zone, "Lord", player)
 	if sec and sec >= Signal.Times.Lord[3] then

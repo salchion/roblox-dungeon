@@ -2,6 +2,8 @@
 -- 자동 생성 파일: Tools/build_loc.py 가 Tools/loc_table.csv (+ 우리 사전) 에서 만든다. 직접 고치지 않는다.
 return {
 	exact = {
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (🌟)   3. It fires on its own in combat"] = "1. 구역 군주를 잡으면 → 효과가 열림   2. 세트 2부위 이상 끼고 칸에 넣기 (🌟)   3. 전투 중 알아서 발동",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (L2)   3. It fires on its own in combat"] = "1. 구역 군주를 잡으면 → 효과가 열림   2. 세트 2부위 이상 끼고 칸에 넣기 (L2)   3. 전투 중 알아서 발동",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 일일 퀘스트\n{number1}개의 던전을 클리어하세요 ✅ 탭하여 보상을 받으세요!\n{number2}번 업그레이드 성공 ✅ 탭하여 획득하세요!\n{number3} 스탯 포인트 사용 (T 키 / 스탯 버튼) ✅ 탭하여 획득하세요!\n펫 창 열기 (P 키 / 성장 > 펫) ✅ 클릭하여 획득하세요!" },
@@ -81,6 +83,7 @@ return {
 		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 오늘 무료 입장권 {number1}장 · 🗝 키 {number2}개!\n북문에서 던전에 도전하세요" },
 		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "발견한 유니크 효과 {number1} / {number2}  ·  신화 장비에 하나 붙을 수 있어요 (약 {number3}% 확률)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 가방이 가득 차서, 다른 장비보다 약한 장비 {number1}개를 분해했어요 (에센스 +{number2}, {number3} G)" },
+		{ "⚠ This lord hits for {number1}% of your HP — add a defense effect or HP training", "⚠ 이 군주는 한 방에 체력의 {number1}% — 방어 효과나 체력 훈련을 더하세요" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "스킬 마스터 타이틀 『스킬 마스터』\n스킬을 {number1}번 사용하세요\n{number2} / {number3} 보상: 🎫 {number4}" },
 		{ "(your record: depth {number1} · the dungeon theme is random, odds are the same)", "(내 기록: 깊이 {number1} · 던전 테마는 무작위, 확률은 같아요)" },
 		{ "Each depth up: monster HP +{number1}% · damage +{number2}% · gold +{number3}% · better chest odds", "깊이 한 칸마다: 몬스터 체력 +{number1}% · 피해 +{number2}% · 골드 +{number3}% · 상자 확률 상승" },
@@ -903,9 +906,5 @@ return {
 		{ "🚪 Open Zone {number1} Gate\nDefeat Zone {number2} monsters {number3} / {number4} · Reward {text5} G + Ticket", "🚪 {number1}구역 문 열기\n{number2}구역 몬스터 {number3} / {number4} 처치 · 보상 {text5} G + 티켓" },
 		{ "🛡 {text1}   <font color='#888888'>Empty (roll with Boss Tickets)</font>", "🛡 {text1}   <font color='#888888'>비어 있음 (보스 티켓으로 뽑기)</font>" },
 		{ "⚠ A World Boss is stirring in Zone {number1} · {text2}... it rises in {number3} seconds!", "⚠ {number1}구역 · {text2}에서 월드 보스가 깨어나고 있어요... {number3}초 뒤 등장!" },
-		{ "▶ <b>{number1} more</b> to unlock <font color='#9ad7ff'><b>{text2}</b></font>!", "▶ <b>{number1}</b> 남음 — <font color='#9ad7ff'><b>{text2}</b></font> 해금!" },
-		{ "You can raise {text1} to Lv.{number1} with {number2} Guard Stones (🔷 button on the gem)", "수호석 {number2}개로 {text1}을(를) Lv.{number1}로 올릴 수 있어요 (보석의 🔷 버튼)" },
-		{ "🔒 The gate is closed! Defeat Zone {number1} monsters {number2}/{number3} + the zone Lord{text4}", "🔒 문이 닫혀 있어요! {number1}구역 몬스터 {number2}/{number3} + 구역 군주{text4} 처치 필요" },
-		{ "⏳ Pet level-up started! ({text1}) — use Time Skip to finish sooner", "⏳ 펫 레벨업 시작! ({text1}) — 시간 단축으로 더 빨리 끝낼 수 있어요" },
 	},
 }

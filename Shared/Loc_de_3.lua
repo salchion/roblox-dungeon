@@ -4,6 +4,9 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 Du hast noch {number1} G! Verbessere deine Waffe am Amboss in der Stadt, um viel stärker zu werden" },
+		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Set-Effekt von Zone {number1} · Test Lv.3 — nur in diesem Dungeon. Achte im Kampf darauf!" },
+		{ "Golden Thief   Title 『Golden Thief』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: 🎫 {number4}", "Goldener Dieb Titel 『Goldener Dieb』\nBesiege {number1} goldene Goblins\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 		{ "✨ Stat points +{number1}! {number2} unspent (press T to raise move speed / range / double shot)", "✨ Statuspunkte +{number1}! {number2} unverteilt (drücke T, um Lauftempo / Reichweite / Doppelschuss zu erhöhen)" },
 		{ "Abyss Conqueror   Title 『Abyss Conqueror』\nClear field zone {number1}\n{number2} / {number3}   Reward: 🎫 {number4}", "Abgrund-Eroberer Titel 『Abgrund-Eroberer』\nFeldzone {number1} löschen\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 		{ "Sets obtained {number1} / {number2}  ·  Monsters / lord of that zone drop them at a set rate", "Erhaltene Sets {number1} / {number2}  ·  Monster / Lord dieser Zone lassen sie mit einer bestimmten Rate fallen" },
@@ -18,6 +21,7 @@ return {
 		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 {number1} kostenlose Einträge heute · 🗝 {number2} Schlüssel!\nFordere den Kerker am Nordtor heraus" },
 		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "Gefundene einzigartige Effekte {number1} / {number2}  ·  Mythische Ausrüstung kann einen tragen (ca. {number3}% Chance)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 Tasche voll: {number1} schwächere Ausrüstung zerlegt (Essenz +{number2}, {number3} G)" },
+		{ "⚠ This lord hits for {number1}% of your HP — add a defense effect or HP training", "⚠ Dieser Lord trifft für {number1}% deiner HP — füge einen Verteidigungseffekt hinzu oder verbessere deine HP" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "Fähigkeitsmeister-Titel 『Fähigkeitsmeister』\nVerwende Fähigkeiten {number1} Mal\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 		{ "(your record: depth {number1} · the dungeon theme is random, odds are the same)", "(dein Rekord: Tiefe {number1} · das Dungeon-Thema ist zufällig, die Chancen sind gleich)" },
 		{ "Each depth up: monster HP +{number1}% · damage +{number2}% · gold +{number3}% · better chest odds", "Pro Tiefe: Monster-LP +{number1} % · Schaden +{number2} % · Gold +{number3} % · bessere Truhenchancen" },

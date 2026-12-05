@@ -1128,6 +1128,8 @@ return {
 		["Open the pet window (🐾 Pets button)"] = "Öffne das Haustierfenster (🐾 Haustier-Taste)",
 		["✨ Stats button: tap + on a stat"] = "✨ Werte-Taste: tippe bei einem Wert auf +",
 		["D-pad ▼ → ✨ Stats: select + on a stat"] = "Steuerkreuz ▼ → ✨ Werte: wähle + bei einem Wert",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (🌟)   3. It fires on its own in combat"] = "1. Besiege den Herrscher einer Zone → Effekt freigeschaltet   2. Trage 2+ Set-Teile und lege ihn in einen Slot (🌟)   3. Er löst im Kampf von selbst aus",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (L2)   3. It fires on its own in combat"] = "1. Besiege den Herrscher einer Zone → Effekt freigeschaltet   2. Trage 2+ Set-Teile und lege ihn in einen Slot (L2)   3. Er löst im Kampf von selbst aus",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Tägliche Missionen\n{number1} Dungeons abschließen ✅ Tippen, um zu beanspruchen!\nErfolgreich {number2}-mal aufwerten ✅ Tippen, um zu beanspruchen!\nGib {number3} Statistikpunkte aus (T-Taste / Statistik-Button) ✅ Tippe, um sie zu erhalten!\nÖffne das Haustierfenster (P-Taste / Wachstum > Haustier) ✅ Tippe, um es zu beanspruchen!" },
@@ -1183,8 +1185,5 @@ return {
 		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Überlebender-Titel 『Überlebender』\nÜberlebe {number1} Sekunden im Boss Rush\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 		{ "First Dungeon   Title 『Dungeon Newbie』\nClear {number1} dungeon(s)\n{number2} / {number3}   Reward: {number4} G + 🎫 {number5}", "Erster Dungeon-Titel: 『Dungeon-Anfänger』\n{number1} Dungeons abschließen\n{number2} / {number3} Belohnung: {number4} G + 🎫 {number5}" },
 		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Goldener Jäger Titel 『Glücklicher Jäger』\nBesiege {number1} goldene Goblins\n{number2} / {number3} Belohnung: {number4} G" },
-		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 Du hast noch {number1} G! Verbessere deine Waffe am Amboss in der Stadt, um viel stärker zu werden" },
-		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Set-Effekt von Zone {number1} · Test Lv.3 — nur in diesem Dungeon. Achte im Kampf darauf!" },
-		{ "Golden Thief   Title 『Golden Thief』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: 🎫 {number4}", "Goldener Dieb Titel 『Goldener Dieb』\nBesiege {number1} goldene Goblins\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 	},
 }

@@ -1193,6 +1193,8 @@ return {
 		["Open the pet window (🐾 Pets button)"] = "Abre la ventana de mascotas (botón 🐾 Mascotas)",
 		["✨ Stats button: tap + on a stat"] = "Botón ✨ Estadísticas: toca + en una estadística",
 		["D-pad ▼ → ✨ Stats: select + on a stat"] = "Cruceta ▼ → ✨ Estadísticas: elige + en una estadística",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (🌟)   3. It fires on its own in combat"] = "1. Derrota al señor de una zona → se desbloquea su efecto   2. Equipa 2+ piezas y ponlo en una ranura (🌟)   3. Se dispara solo en combate",
+		["1. Defeat a zone's Lord → its effect unlocks   2. Wear 2+ set pieces and put it in a slot (L2)   3. It fires on its own in combat"] = "1. Derrota al señor de una zona → se desbloquea su efecto   2. Equipa 2+ piezas y ponlo en una ranura (L2)   3. Se dispara solo en combate",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Misiones diarias\nCompleta {number1} mazmorras ✅ ¡toca para reclamar!\n¡Ten éxito al mejorar {number2} veces ✅ toca para reclamar!\nGasta {number3} puntos de estadísticas (tecla T / botón de estadísticas) ✅ ¡toca para reclamar!\nAbre la ventana de mascotas (tecla P / Crecimiento > Mascota) ✅ ¡toca para reclamar!" },
@@ -1234,7 +1236,5 @@ return {
 		{ "🚧 Stuck at level {number1}! Go to Menu (B) → Skills & Growth tab (Passives · Training) to break through.", "🚧 ¡Estancado en el nivel {number1}! Ve al menú (B) → pestaña Habilidades y crecimiento (pasivas · entrenamiento) para superarlo." },
 		{ "⏰ Time's up! The boss escaped — you got {number1}% of the clear gold (no chest, tickets or depth record)", "⏰ ¡Se acabó el tiempo! El jefe escapó — recibes el {number1}% del oro de victoria (sin cofre, tickets ni récord de profundidad)" },
 		{ "💰 Not enough Gold. ({number1} needed) Earn Gold from field hunting / dungeons / Boss Rush / idle income", "💰 Oro insuficiente. (se necesitan {number1}) Oro de caza / mazmorras / Boss Rush / ingresos pasivos" },
-		{ "Time's up! The boss escaped — you got {number1}% of the clear gold (no chest, tickets or depth record)", "¡Se acabó el tiempo! El jefe escapó — recibes el {number1}% del oro de victoria (sin cofre, tickets ni récord de profundidad)" },
-		{ "Zone {number1} · Meadow\n🌾 Adventure Begins · Rec. ⚡{number2}\nDanger ☠\n🌾 New set from here: Meadow's Guard Set", "Zona {number1} · Pradera\n🌾 La aventura comienza · Rec. ⚡{number2}\nPeligro ☠\n🌾 Nuevo conjunto desde aquí: Conjunto de guardia del prado" },
 	},
 }

@@ -4,6 +4,13 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🔫 Best with {text1}: set damage +40% and {text2}", "🔫 Idéal avec {text1} : dégâts de set +40 % et {text2}" },
+		{ "(Recommended power {text1} · Your power {text2})", "(Puissance recommandée {text1} · Votre puissance {text2})" },
+		{ "{text1} · {text2} · Monsters left {number3} · Keep going!", "{text1} · {text2} · Monstres restants {number3} · Continuez !" },
+		{ "🌈 {text1} hit the Mythic pity: [Mythic] {text2}!", "🌈 {text1} a atteint la garantie Mythique : [Mythique] {text2} !" },
+		{ "🏅 Achievement unlocked! Reward: {text1}{text2}", "🏅 Succès débloqué ! Récompense : {text1}{text2}" },
+		{ "Upgrade cost {text1} G · You have {text2} G", "Coût d'amélioration {text1} or · Vous avez {text2} or" },
+		{ "📢 {text1}'s weapon evolved into [{text2}]!", "📢 L'arme de {text1} a évolué en [{text2}] !" },
 		{ "✨ {number1}-piece set complete! {text2} {text3} Lv.{number4}", "✨ Set de {number1} pièces complet ! {text2} {text3} niv.{number4}" },
 		{ "{text1} {text2} Tier · {number3} bosses defeated", "{text1} palier {text2} · {number3} boss vaincus" },
 		{ "⏱ {text1} survived  ×  💥 {text2} damage", "⏱ {text1} survécu  ×  💥 {text2} dégâts" },

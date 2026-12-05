@@ -4,6 +4,10 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "▶ <b>{number1} more</b> to unlock <font color='#9ad7ff'><b>{text2}</b></font>!", "▶ <b>{number1}</b> 남음 — <font color='#9ad7ff'><b>{text2}</b></font> 해금!" },
+		{ "You can raise {text1} to Lv.{number1} with {number2} Guard Stones (🔷 button on the gem)", "수호석 {number2}개로 {text1}을(를) Lv.{number1}로 올릴 수 있어요 (보석의 🔷 버튼)" },
+		{ "🔒 The gate is closed! Defeat Zone {number1} monsters {number2}/{number3} + the zone Lord{text4}", "🔒 문이 닫혀 있어요! {number1}구역 몬스터 {number2}/{number3} + 구역 군주{text4} 처치 필요" },
+		{ "⏳ Pet level-up started! ({text1}) — use Time Skip to finish sooner", "⏳ 펫 레벨업 시작! ({text1}) — 시간 단축으로 더 빨리 끝낼 수 있어요" },
 		{ "Recommended ⚡{text1}  ·  Aim at the yellow orb for 3x damage!", "권장 ⚡{text1}  ·  노란 구슬을 노리면 피해 3배!" },
 		{ "You have no {text1} gear. Get one from the field or the gacha", "{text1} 장비가 없어요. 필드나 뽑기에서 얻으세요" },
 		{ "<font color='#ffd966'><b>📋 Daily Quests</b></font> {number1}/{number2}{text3}", "<font color='#ffd966'><b>📋 일일 퀘스트</b></font> {number1}/{number2}{text3}" },

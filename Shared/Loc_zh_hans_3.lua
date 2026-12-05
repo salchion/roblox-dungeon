@@ -4,6 +4,11 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Reach weapon upgrade level {number1} (about the 50th weapon)", "武器强化等级达到 {number1}(约第 50 把武器)" },
+		{ "Era {number1}  ·  Your weapon look and bullet color changed!", "时代 {number1}  ·  武器外观和子弹颜色已改变!" },
+		{ "🗿 Colossus defeated! Gear + 🎫 +{number1} + {number2} G (time bonus x{number3})", "🗿 巨像已击败!装备 + 🎫 +{number1} + {number2} 金币(时间加成 x{number3})" },
+		{ "Depth {number1} sweep: gold, tickets and boss chest received", "深度{number1}扫荡完成：已获得金币、票券和首领宝箱" },
+		{ "Your level is too low. (This dungeon requires Lv.{number1}+)", "等级不足。（此地牢需要Lv.{number1}以上）" },
 		{ "🏆 First clear of Zone {number1}! Gold +{number2} · Tickets +{number3} · Keys +{number4}", "🏆 首次通关{number1}区域！金币+{number2} · 抽奖券+{number3} · 钥匙+{number4}" },
 		{ "You can pin up to {number1} effects. Unpin another one first", "最多可固定{number1}个效果，请先取消另一个" },
 		{ "Shot_Cannon  <font color='#{number1}aa{number2}c{number3}'>Mortar shot</font>", "炮击<font color='#{number1}aa{number2}c{number3}'>迫击炮射击</font>" },

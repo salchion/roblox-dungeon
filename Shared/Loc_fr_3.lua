@@ -4,6 +4,8 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Zone {number1} · Forest\n🏰 Forest Castle Gate · Rec. ⚡{number2}\nDanger ☠☠\n🌲 New set from here: Forest's Blessing Set", "Zone {number1} · Forêt\n🏰 Porte du château de la forêt · Recommandé ⚡{number2}\nDanger ☠☠\n🌲 Nouveau set à partir d'ici : Ensemble de bénédiction de la forêt" },
+		{ "Zone {number1} · Snowfield\n❄ Ice Palace Gate · Rec. ⚡{number2}\nDanger ☠☠☠☠☠\n❄ New set from here: Frost's Breath Set", "Zone {number1} · Champ de neige\n❄ Porte du palais de glace · Recommandé ⚡{number2}\nDanger ☠☠☠☠☠\n❄ Nouveau ensemble à partir d'ici : Ensemble du souffle glacial" },
 		{ "enemies below {number1}% HP are executed · bosses take up to +{number2}% damage (all your damage) as their HP drops", "les ennemis sous {number1} % de PV sont exécutés · les boss subissent jusqu'à +{number2} % de dégâts (tous vos dégâts) à mesure que leurs PV baissent" },
 		{ "Zone {number1} · Desert\n🏜 Desert Temple Entrance · Rec. ⚡{number2}\nDanger ☠☠☠☠\n🏜 New set from here: Desert Sun Set", "Zone {number1} · Désert\n🏜 Entrée du temple du désert · Recommandé ⚡{number2}\nDanger ☠☠☠☠\n🏜 Nouvelle collection à partir d'ici : Ensemble du soleil du désert" },
 		{ "🏔 Hunting Field\n{number1} Meadow · {number2} Forest\n{number3} Wasteland · {number4} Desert\n{number5} Snowfield · {number6} Volcano\n{number7} Darklands · {number8} Abyss", "🏔 Champ de chasse\n{number1} Prairie · {number2} Forêt\n{number3} Terres désolées · {number4} Désert\n{number5} Champ de neige · {number6} Volcan\n{number7} Terres sombres · {number8} Abysse" },
@@ -43,6 +45,7 @@ return {
 		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 {number1} entrées gratuites aujourd'hui · 🗝 {number2} clés !\nDéfiez le donjon à la porte du nord" },
 		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "Effets uniques trouvés {number1} / {number2}  ·  L'équipement mythique peut en porter un (environ {number3} % de chance)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 Sac plein : {number1} équipement(s) moins bon(s) recyclé(s) (Essence +{number2}, {number3} G)" },
+		{ "⚠ This lord hits for {number1}% of your HP — add a defense effect or HP training", "⚠ Ce seigneur inflige {number1}% de tes HP — ajoute un effet de défense ou améliore tes HP" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre de maître des compétences\nUtiliser les compétences {number1} fois\n{number2} / {number3} Récompense : 🎫 {number4}" },
 		{ "(your record: depth {number1} · the dungeon theme is random, odds are the same)", "(votre record : profondeur {number1} · le thème du donjon est aléatoire, les probabilités sont les mêmes)" },
 		{ "Each depth up: monster HP +{number1}% · damage +{number2}% · gold +{number3}% · better chest odds", "Par profondeur : PV des monstres +{number1} % · dégâts +{number2} % · or +{number3} % · meilleures chances de coffre" },
@@ -1012,12 +1015,5 @@ return {
 		{ "🎁 Weekly Boss Rush chest: Mythic {text1} with ★ {text2}!", "🎁 Coffre hebdomadaire du Boss Rush : {text1} mythique avec ★ {text2} !" },
 		{ "🔓 {text1} unlocked! ({text2}) Pick it in the Weapons tab", "🔓 {text1} débloqué ! ({text2}) Choisissez-le dans l'onglet Armes" },
 		{ "📢 {text1} took down {number2} bosses in the Boss Rush! ({text3})", "📢 {text1} a vaincu {number2} boss dans le Boss Rush ! ({text3})" },
-		{ "🔫 Best with {text1}: set damage +40% and {text2}", "🔫 Idéal avec {text1} : dégâts de set +40 % et {text2}" },
-		{ "(Recommended power {text1} · Your power {text2})", "(Puissance recommandée {text1} · Votre puissance {text2})" },
-		{ "{text1} · {text2} · Monsters left {number3} · Keep going!", "{text1} · {text2} · Monstres restants {number3} · Continuez !" },
-		{ "🌈 {text1} hit the Mythic pity: [Mythic] {text2}!", "🌈 {text1} a atteint la garantie Mythique : [Mythique] {text2} !" },
-		{ "🏅 Achievement unlocked! Reward: {text1}{text2}", "🏅 Succès débloqué ! Récompense : {text1}{text2}" },
-		{ "Upgrade cost {text1} G · You have {text2} G", "Coût d'amélioration {text1} or · Vous avez {text2} or" },
-		{ "📢 {text1}'s weapon evolved into [{text2}]!", "📢 L'arme de {text1} a évolué en [{text2}] !" },
 	},
 }

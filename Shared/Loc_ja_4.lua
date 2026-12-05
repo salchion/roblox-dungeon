@@ -4,6 +4,16 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "♻ {text1} (auto-salvage +{number2} Essence)", "♻ {text1}(自動分解 エッセンス+{number2})" },
+		{ "✨ {number1}-piece set complete! {text2} Lv.{number3}", "✨ {number1}ピースセット完成！{text2} Lv.{number3}" },
+		{ "📢 {text1} defeated the Final Lord!", "📢 {text1}がファイナルロードを倒した！" },
+		{ "👑 Lord of {text1} (Zone {number2}) · Rec. ⚡{number3}", "👑 {text1}のロード(ゾーン{number2}) · 推奨 ⚡{number3}" },
+		{ "🔀 Choose a path for <b>{text1}</b>", "🔀 <b>{text1}</b>の道を選ぼう" },
+		{ "{number1} pulls done! Best rarity: {text2}", "{number1}回の抽選完了！最高レア度: {text2}" },
+		{ "🛡 Empty gear slot: <b>{text1}</b>", "🛡 空きの装備枠：<b>{text1}</b>" },
+		{ "Active {number1} / {number2} slots   (💰 {text3} G)", "有効 {number1} / {number2} スロット   (💰 {text3} G)" },
+		{ "You are already holding {text1}.", "すでに{text1}を持っています。" },
+		{ "⛺ Moved to Zone {number1} · {text2} Camp!", "⛺ ゾーン{number1} · {text2}のキャンプに移動しました！" },
 		{ "Loading the world...  ·  {text1}", "世界を読み込み中...  ·  {text1}" },
 		{ "{number1}-piece set complete! {text2} Lv.{number3}", "{number1}セット完成！{text2} Lv.{number3}" },
 		{ "🆕 New weapon: {text1} - press {number2}!", "🆕 新しい武器: {text1} - {number2}キーを押そう！" },

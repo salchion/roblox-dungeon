@@ -4,6 +4,8 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "💡 Every player faces the same bosses, so gear and level decide your score. Dash through shots for NEAR MISS, and aim at the yellow weak-spot orb (x{number1} damage).", "💡 すべてのプレイヤーは同じボスと対峙するため、装備とレベルがスコアを決定します。弾をすり抜け「ニアミス」を達成し、黄色の弱点オーブ（x{number1}ダメージ）を狙いましょう。" },
+		{ "A new dungeon theme can now appear (Ice Fortress, Level {number1}+). Pick a depth: deeper means better drop odds and tougher bosses. A marker now points to the gate.", "新しいダンジョンテーマ（アイスフォートレス、レベル{number1}以上）が登場します。深さを選択してください：深いほどドロップ率が上がり、ボスは強くなります。マーカーがゲートを指し示します。" },
 		{ "Aim at the yellow orb circling the boss with your mouse and click it to expose a weak spot: x{number1} damage taken for {number2}s! + Dead Eye gauge (auto-attack won't work)", "マウスでボスを囲む黄色いオーブを狙い、クリックして弱点を露出させます：{number2}秒間、x{number1}のダメージを受けます！+ デッドアイゲージ（自動攻撃は機能しません）" },
 		{ "A boss arrives every {number1}~{number2}s, and they pile up if you don't take them down. Score = seconds survived x damage dealt. The run ends when you fall (max {number3} min).", "{number1}~{number2}秒ごとにボスが出現し、倒さないと積み重なります。スコアは「生存した秒数×与えたダメージ」です。落下するとランが終了します（最大{number3}分）。" },
 		{ "Good to know for the field: press Q to burst forward in your moving direction ({number1} in a row, recharges every {number2}s). Narrowly dodge enemy shots for a bonus!", "フィールドで役立つ情報：Qキーを押すと、移動方向に前方に突進します（{number1}回連続、{number2}秒ごとに再充電）。敵の弾をわずかに避けるとボーナスを獲得できます！" },
@@ -68,6 +70,7 @@ return {
 		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 今日は無料入場券{number1}枚 · 🗝 キー{number2}個！\n北の門にあるダンジョンに挑戦しよう" },
 		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "発見したユニーク効果 {number1} / {number2}  ·  ミシック装備に1つ付くことがあります(確率約{number3}%)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 バッグが満杯：他の装備に劣る装備{number1}個を分解（エッセンス+{number2}、{number3} G）" },
+		{ "⚠ This lord hits for {number1}% of your HP — add a defense effect or HP training", "⚠ このロードの一撃はHPの{number1}% — 防御効果かHP強化を足そう" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "スキルマスター　タイトル『スキルマスター』\nスキルを{number1}回使用する\n{number2} / {number3}　報酬：🎫 {number4}" },
 		{ "(your record: depth {number1} · the dungeon theme is random, odds are the same)", "(あなたの記録: 深度{number1} · ダンジョンのテーマはランダム、確率は同じ)" },
 		{ "Each depth up: monster HP +{number1}% · damage +{number2}% · gold +{number3}% · better chest odds", "深さが1つ上がるごとに：モンスターHP+{number1}%・ダメージ+{number2}%・ゴールド+{number3}%・宝箱の確率アップ" },
@@ -877,15 +880,5 @@ return {
 		{ "✅ Mission complete! Reward: {text1}", "✅ ミッション完了！報酬: {text1}" },
 		{ "{text1}  ·  keys 1-5 switch weapons", "{text1}  ·  1-5キーで武器切替" },
 		{ "Lv.{number1} now · next gold level {text2} G", "現在 Lv.{number1} · 次のゴールド段階 {text2} G" },
-		{ "♻ {text1} (auto-salvage +{number2} Essence)", "♻ {text1}(自動分解 エッセンス+{number2})" },
-		{ "✨ {number1}-piece set complete! {text2} Lv.{number3}", "✨ {number1}ピースセット完成！{text2} Lv.{number3}" },
-		{ "📢 {text1} defeated the Final Lord!", "📢 {text1}がファイナルロードを倒した！" },
-		{ "👑 Lord of {text1} (Zone {number2}) · Rec. ⚡{number3}", "👑 {text1}のロード(ゾーン{number2}) · 推奨 ⚡{number3}" },
-		{ "🔀 Choose a path for <b>{text1}</b>", "🔀 <b>{text1}</b>の道を選ぼう" },
-		{ "{number1} pulls done! Best rarity: {text2}", "{number1}回の抽選完了！最高レア度: {text2}" },
-		{ "🛡 Empty gear slot: <b>{text1}</b>", "🛡 空きの装備枠：<b>{text1}</b>" },
-		{ "Active {number1} / {number2} slots   (💰 {text3} G)", "有効 {number1} / {number2} スロット   (💰 {text3} G)" },
-		{ "You are already holding {text1}.", "すでに{text1}を持っています。" },
-		{ "⛺ Moved to Zone {number1} · {text2} Camp!", "⛺ ゾーン{number1} · {text2}のキャンプに移動しました！" },
 	},
 }
