@@ -35,6 +35,14 @@ local function fitPanel()
 	panel.Position = UDim2.new(0.5, 0, 0.5, (tl.Y - br.Y) / 2)
 	panelScale.Scale = math.clamp(math.min(viewport.X / 540, viewport.Y / 560, (viewport.Y - tl.Y - br.Y - 16) / 520), 0.55, math.max(1, game:GetService("Players").LocalPlayer:GetAttribute("UiMul") or 1))
 end
+-- (12-05 3차) 최소 배율 0.55 에서도 높이가 넘치는 작은 화면(568x320): 배율은 그대로, 창 높이만 줄인다 (목록은 스크롤)
+local fitScaleOnly = fitPanel
+fitPanel = function()
+	fitScaleOnly()
+	local view = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+	local tl, br = game:GetService("GuiService"):GetGuiInset()
+	panel.Size = UDim2.new(0, 500, 0, math.min(520, (view.Y - tl.Y - br.Y - 16) / math.max(0.01, panelScale.Scale)))
+end
 fitPanel()
 if workspace.CurrentCamera then workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fitPanel) end
 game:GetService("Players").LocalPlayer:GetAttributeChangedSignal("UiMul"):Connect(fitPanel)

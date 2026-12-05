@@ -103,6 +103,8 @@ local function fitPanel()
 	local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
 	local fit = math.clamp(math.min((view.X - 20) / PANEL_W, (view.Y - tl.Y - br.Y - 16) / PANEL_H), 0.45, 1)
 	panel.Position = UDim2.new(0.5, 0, 0.5, (tl.Y - br.Y) / 2 / screenScale)
+	-- (12-05 3차) 최소 배율 0.45 에서 몇 px 넘칠 때: 맨 아래 줄(잠긴 효과, 590 까지) 아래 빈칸 안에서만 창 높이를 줄인다 (592 아래로는 안 줄인다)
+	panel.Size = UDim2.new(0, PANEL_W, 0, math.clamp((view.Y - tl.Y - br.Y - 16) / fit, 592, PANEL_H))
 	local mul = math.max(1, screenScale) -- (PC: 화면 배율만큼 크게 = 예전과 같다 / 폰: 화면 배율로 나눈다)
 	panelScale.Scale = fit * mul / screenScale
 end
