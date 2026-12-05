@@ -761,6 +761,8 @@ Remotes.Meta.OnServerEvent:Connect(function(player, action, arg)
 			Remotes.Meta:FireClient(player, "Codex", state.Codex)
 		end
 	elseif action == "PetPeek" then -- 펫 창을 열어 봤다 (첫날 퀘스트 "펫 구경")
+		if os.clock() - (player:GetAttribute("PetPeekAt") or -100) < 10 then return end -- (12-05 보안) 클라가 보내는 신호: 10초에 한 번만 센다
+		player:SetAttribute("PetPeekAt", os.clock())
 		local okQ, Quest = pcall(function() return require(script.Parent:WaitForChild("QuestService")) end)
 		if okQ then Quest.Add(player, "PetPeek", 1) end
 	elseif action == "SkillUp" then

@@ -33,7 +33,7 @@ end
 
 function Guard.Note(humanoid, source, amount, label)
 	local player = humanoid and humanoid.Parent and Players:GetPlayerFromCharacter(humanoid.Parent)
-	if not player or not amount or amount <= 0 then return end
+	if not player or not amount or amount < 0.5 then return end -- (12-05) 0.5 미만은 반올림하면 0 이라 기록하지 않는다 (사망 기록의 "0 피해" 줄 / 피격 표시 깜빡임 방지)
 	local list = recent[player] or {}
 	recent[player] = list
 	local left = humanoid.MaxHealth > 0 and math.max(0, humanoid.Health - amount) / humanoid.MaxHealth or 0
@@ -46,7 +46,7 @@ function Guard.RecentOf(player) return recent[player] or {} end
 --   같은 0.2초에 라벨이 여러 개면 피해가 큰 쪽 라벨을 쓴다. 0 피해는 보내지 않는다.
 local hurtBuf = setmetatable({}, { __mode = "k" })
 local function pushHurt(player, label, from, amount)
-	if not label or not from or not amount or amount <= 0 then return end
+	if not label or not from or not amount or amount < 0.5 then return end
 	if typeof(from) == "Instance" and from:IsA("BasePart") then from = from.Position end
 	if typeof(from) ~= "Vector3" then return end
 	local buf = hurtBuf[player]

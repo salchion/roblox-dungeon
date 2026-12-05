@@ -422,6 +422,9 @@ end
 -- 클라이언트가 시점을 10% 돌릴 때마다 한 번씩 알려온다
 Remotes.Tutorial.OnServerEvent:Connect(function(player, action)
 	if action ~= "Look" then return end
+	-- (12-05 보안) 클라가 보내는 진행 신호: 0.15초에 한 번까지만 센다 (정상 화면은 30도 돌 때마다 보낸다)
+	if os.clock() - (player:GetAttribute("LookAt") or 0) < 0.15 then return end
+	player:SetAttribute("LookAt", os.clock())
 	local state = states[player]
 	local step = state and Steps[state.Step]
 	if step and step.Look then

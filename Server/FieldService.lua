@@ -1311,13 +1311,14 @@ function Field.Shoot(player, origin, direction)
 		if data.Invincible then damage, isCrit = 1, false end -- 최후의 군주: 맞는 느낌만 (피해는 1)
 		if data.Doom then data.DoomHits = (data.DoomHits or 0) + 1 end -- (몇 번 맞으면 군주가 "스쳤다"고 반응한다)
 		-- 약점 구슬: 탄이 지나간 선이 구슬에 닿으면 3배 치명타 + 데드아이 게이지
-		if data.WeakPart and data.WeakPart.Parent and not data.WeakHidden and not data.Invincible and player:GetAttribute("ShotManual") == true then -- 직접 조준한 탄만
+		if data.WeakPart and data.WeakPart.Parent and not data.WeakHidden and not data.Invincible and player:GetAttribute("ShotManual") == true and os.clock() - (player:GetAttribute("WeakHitAt") or 0) >= 0.25 then -- (12-05 보안: 클라가 manual 을 주장해도 약점 판정은 서버가 탄 궤적으로 하고, 초당 4번까지만) -- 직접 조준한 탄만
 			local ab = result.Position - origin
 			local t = math.clamp((data.WeakPart.Position - origin):Dot(ab) / math.max(ab:Dot(ab), 0.001), 0, 1)
 			if weakDirect or (origin + ab * t - data.WeakPart.Position).Magnitude <= data.WeakPart.Size.X * 0.8 then
 				-- 약점 명중: 이 공격만 세지는 게 아니라 약점이 "노출"되어 4초 동안 보스가 받는 모든 피해가 x3
 				player:SetAttribute("UltCharge", math.min(Config.Skills.Ult.Cost, (player:GetAttribute("UltCharge") or 0) + 6))
 				player:SetAttribute("WeakHitTick", (player:GetAttribute("WeakHitTick") or 0) + 1)
+				player:SetAttribute("WeakHitAt", os.clock())
 				Effects.Burst(data.WeakPart.Position, Color3.fromRGB(255, 235, 80), 24)
 				Effects.ExposeBoss(result.Instance, data, Config.WeakExposeSeconds)
 				Break.WeakHit(result.Instance, data) -- (보스 그로기 게이지)

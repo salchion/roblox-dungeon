@@ -2045,13 +2045,14 @@ function Dungeon.Shoot(player, origin, direction)
 
 		local damage, isCrit = Dungeon.ComputeDamage(player)
 		local hitPosition = result.Position
-		if data.WeakPart and data.WeakPart.Parent and not data.WeakHidden and player:GetAttribute("ShotManual") == true then -- 탄이 지나간 선이 약점 구슬에 닿으면 약점 노출 (직접 조준한 탄만)
+		if data.WeakPart and data.WeakPart.Parent and not data.WeakHidden and player:GetAttribute("ShotManual") == true and os.clock() - (player:GetAttribute("WeakHitAt") or 0) >= 0.25 then -- (12-05 보안: 클라가 manual 을 주장해도 약점 판정은 서버가 탄 궤적으로 하고, 초당 4번까지만) -- 탄이 지나간 선이 약점 구슬에 닿으면 약점 노출 (직접 조준한 탄만)
 			local ab = result.Position - origin
 			local t = math.clamp((data.WeakPart.Position - origin):Dot(ab) / math.max(ab:Dot(ab), 0.001), 0, 1)
 			if weakDirect or (origin + ab * t - data.WeakPart.Position).Magnitude <= data.WeakPart.Size.X * 0.8 then
 				-- 이 공격만 세지는 게 아니라 약점이 노출되어 4초간 보스가 받는 모든 피해가 x3 (damageMonster 가 적용)
 				player:SetAttribute("UltCharge", math.min(Config.Skills.Ult.Cost, (player:GetAttribute("UltCharge") or 0) + 6 * (1 + (player:GetAttribute("RunUltRate") or 0))))
 				player:SetAttribute("WeakHitTick", (player:GetAttribute("WeakHitTick") or 0) + 1)
+				player:SetAttribute("WeakHitAt", os.clock())
 				Effects.Burst(data.WeakPart.Position, Color3.fromRGB(255, 235, 80), 24)
 				Effects.ExposeBoss(part, data, Config.WeakExposeSeconds)
 				Break.WeakHit(part, data) -- (보스 그로기 게이지)

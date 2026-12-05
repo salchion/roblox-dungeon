@@ -138,7 +138,7 @@ end
 
 function Party.Decline(player, inviterUserId)
 	local inviter = Players:GetPlayerByUserId(inviterUserId)
-	if inviter and invites[player] then
+	if inviter and invites[player] and invites[player][inviter] then -- (12-05) 실제로 초대받은 사람만 거절 알림을 보낼 수 있다 (가짜 "거절" 알림 방지)
 		invites[player][inviter] = nil
 		notify(inviter, player.DisplayName .. " declined your invite.")
 	end

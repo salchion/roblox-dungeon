@@ -79,11 +79,13 @@ function Idle.Init(center)
 					player:SetAttribute("IdleActive", isActive)
 				end
 				local rate = Idle.Rate(player)
-				player:SetAttribute("IdleRate", math.floor(rate * 10) / 10)
-				player:SetAttribute("IdleMultTotal", Idle.Multiplier(player))
+				-- (12-05) 값이 바뀔 때만 쓴다 (매초 모든 플레이어에게 같은 값을 4개씩 다시 쓰던 것)
+				local function setIf(name, value) if player:GetAttribute(name) ~= value then player:SetAttribute(name, value) end end
+				setIf("IdleRate", math.floor(rate * 10) / 10)
+				setIf("IdleMultTotal", Idle.Multiplier(player))
 				local capHours = capSeconds(player) / 3600
-				player:SetAttribute("IdleCapHours", capHours) -- 자리를 비웠을 때 쌓이는 최대 시간
-				player:SetAttribute("IdleFullGold", math.floor(capSeconds(player) * Idle.OfflineRate(player) * Idle.Multiplier(player))) -- 한도까지 가득 찼을 때 받는 골드
+				setIf("IdleCapHours", capHours) -- 자리를 비웠을 때 쌓이는 최대 시간
+				setIf("IdleFullGold", math.floor(capSeconds(player) * Idle.OfflineRate(player) * Idle.Multiplier(player))) -- 한도까지 가득 찼을 때 받는 골드
 				if isActive then
 					player:SetAttribute("IdleSeconds", (player:GetAttribute("IdleSeconds") or 0) + 1) -- 게이지: 이번 접속에서 방치한 시간 / 받은 골드
 					local owed = (remainder[player] or 0) + rate
