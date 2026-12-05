@@ -1268,8 +1268,6 @@ local function refreshInfo()
 	local xpText = maxed and "MAX" or blocked and "Breakthrough needed!" or string.format("%d / %d XP", xp, xpNeeded)
 
 	local keys = (player:GetAttribute("Keys") or 0) -- 쉬움 열쇠
-	local keyCap = Config.Keys.Max + (player:GetAttribute("KeyCapBonus") or 0)
-	local keyNext = player:GetAttribute("KeyNext") or 0
 	local keyText = string.format("Free today %d/%d", player:GetAttribute("DungeonFree") or 0, Config.Keys.FreeDaily)
 
 	infoLabel.Text = string.format(
@@ -1573,16 +1571,6 @@ lockHighlight.OutlineColor = Color3.fromRGB(255, 220, 80)
 lockHighlight.OutlineTransparency = 0
 lockHighlight.Enabled = false
 lockHighlight.Parent = workspace
-
-local function targetName(target)
-	if not target then return "Finding target..." end
-	if target.Kind == "Dummy" then
-		local index = tonumber(string.sub(target.Instance.Name, 6))
-		local info = index and Config.Dummy.List[index]
-		return info and info.Name or "Training Dummy"
-	end
-	return "Monster"
-end
 
 local function updateLockVisual()
 	autoLabel.Visible = false
@@ -3054,17 +3042,6 @@ RunService.RenderStepped:Connect(function(dt)
 end)
 
 do
-local function playUiSound(id, volume, pitch)
-	if not id or id == 0 then return end
-	local sound = Instance.new("Sound")
-	sound.SoundId = "rbxassetid://" .. id
-	sound.Volume = volume
-	sound.PlaybackSpeed = pitch
-	sound.Parent = game:GetService("SoundService")
-	sound:Play()
-	game:GetService("Debris"):AddItem(sound, 3)
-end
-
 local lastHitSfx = 0
 Remotes.Hit.OnClientEvent:Connect(function(isCrit, killed)
 	hitMarker = killed and 0.3 or 0.18
