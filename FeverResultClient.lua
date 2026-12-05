@@ -41,7 +41,9 @@ local function show(result)
 		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 240, 170)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(200, 130, 30)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 240, 170)),
 	}) }, stroke)
 	local scale = new("UIScale", { Scale = 0.5 }, card)
-	TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+	local fitScale = math.min(1, (viewport.Y - 16) / 330, (viewport.X - 16) / 420) -- (12-05) 320 높이 폰에서 카드(330)가 위아래로 넘쳤다: 화면에 맞춰 줄인다
+	TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = fitScale }):Play()
 
 	label({ Size = UDim2.new(1, 0, 0, 50), Position = UDim2.fromOffset(0, 14), Text = "🌟 FEVER TIME!", TextSize = 34, TextColor3 = GOLD }, card)
 	label({ Size = UDim2.new(1, 0, 0, 20), Position = UDim2.fromOffset(0, 62), Text = "Gold earned", TextSize = 14, TextColor3 = Color3.fromRGB(240, 220, 170), Font = Enum.Font.GothamBold }, card)

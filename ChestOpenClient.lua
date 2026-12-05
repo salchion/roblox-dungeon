@@ -27,7 +27,8 @@ local hint = makeLabel({ Size = UDim2.new(1, 0, 0, 20), AnchorPoint = Vector2.ne
 
 local function fit()
 	local size = Workspace.CurrentCamera and Workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
-	scale.Scale = math.clamp(math.min(size.X / 640, size.Y / 380), 0.5, 1.2)
+	-- (12-05) 세로 기준 380 -> 440: 아래 [닫기 / 로비로] 버튼이 무대(320) 밖 +209 까지 내려가서, 360 높이 폰에서 18px(320 높이는 16px) 화면 밖으로 잘렸다
+	scale.Scale = math.clamp(math.min(size.X / 640, size.Y / 440), 0.5, 1.2)
 end
 fit()
 

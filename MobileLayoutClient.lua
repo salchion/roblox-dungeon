@@ -180,10 +180,15 @@ local function fitModal(f, vw, vh)
 	if m < 1 then set(f, "Position", UDim2.new(0.5, 0, 0.5, 0)) end
 end
 
-local function scanModals(vw, vh)
+local function scanModals(vw, vh, realW, realH)
 	for _, g in ipairs(playerGui:GetChildren()) do
 		-- 목록에 없는 화면(도감 / 확률표 / 운영자 창 ...)도 자동으로 맞춘다: 화면 전체에 UIScale 이 이미 있으면(스스로 맞추는 화면) 건드리지 않는다
 		if g:IsA("ScreenGui") and (THEIRS[g.Name] or OWN[g.Name] or (g.Name ~= "TouchGui" and not g:FindFirstChildOfClass("UIScale"))) then
+			-- (12-05) 화면 전체 배율(UIScale)이 없는 화면은 실제 픽셀로 맞춘다. 예전엔 모든 화면을 "실제 / 0.55" 가상 크기로 재서
+			--   배율이 없는 창(높이 300~650)은 360 높이 폰에서 줄어들지 않고 위아래가 화면 밖으로 나갔다
+			local gs = g:FindFirstChildOfClass("UIScale")
+			local vw, vh = vw, vh
+			if not gs and realW then vw, vh = realW, realH end
 			for _, child in ipairs(g:GetChildren()) do
 				if isModal(child) then
 					fitModal(child, vw, vh)
@@ -837,7 +842,7 @@ function update0()
 		if PHONE_PC then -- 폰: 큰 창이 화면 밖으로 나가지 않게 맞추고, 스킬은 점프 버튼 주변으로
 			local hudScale = playerGui:FindFirstChild("HUD") and playerGui.HUD:FindFirstChildOfClass("UIScale")
 			local ds = hudScale and hudScale.Scale or desktopScale(viewport)
-			scanModals(viewport.X / ds, viewport.Y / ds)
+			scanModals(viewport.X / ds, viewport.Y / ds, viewport.X, viewport.Y)
 			layoutPhoneSkills(viewport)
 		end
 	end
