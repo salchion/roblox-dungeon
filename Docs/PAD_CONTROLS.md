@@ -16,7 +16,8 @@ DevForum 피드백(@PennyMcDev: 키보드 전용 조작)에 맞춰 콘솔 · 게
 | 블레이드 블룸 | F | **ButtonY** | Y | △ |
 | 데드아이 (궁극기) | V | **ButtonB** | B | ○ |
 | 응급 치료 | C | **ButtonL1** | LB | L1 |
-| 메뉴 열기 / 닫기 | I · B | **DPadUp** · **ButtonSelect** | ↑ · View | ↑ · Share |
+| 메뉴 열기 / 닫기 | I · B | **DPadUp** | ↑ | ↑ |
+| 도움말 / 설정 열기 / 닫기 | H | **ButtonSelect** | View | Share |
 | 스탯 창 | T | **DPadDown** | ↓ | ↓ |
 | 무기 이전 / 다음 | 1 ~ 0 | **DPadLeft / DPadRight** | ← / → | ← / → |
 | 세트 효과 창 | Y | **ButtonL2** | LT | L2 |
@@ -25,7 +26,7 @@ DevForum 피드백(@PennyMcDev: 키보드 전용 조작)에 맞춰 콘솔 · 게
 
 * **ButtonA(점프) · 스틱(이동 · 카메라) · ButtonStart(Roblox 메뉴)** 는 건드리지 않는다.
 * **큰 창이 열려 있으면** 패드 조작은 Roblox 화면 고르기(십자키 · 스틱 + ButtonA)로 넘긴다 — 창 안 버튼을 패드로 고를 수 있다.
-  단 **메뉴(DPadUp · ButtonSelect)는 창이 열려 있어도 받는다**: 같은 버튼으로 창을 닫을 수 있어야 하기 때문.
+  단 **메뉴(DPadUp)와 도움말(ButtonSelect)은 창이 열려 있어도 받는다**: 같은 버튼으로 창을 닫을 수 있어야 하기 때문.
 * 마우스가 없는 화면(콘솔)에서는 **화면 가운데에 조준점**이 그려진다 (어디로 쏘는지 보이게).
 * 마우스가 같이 있는 PC 에서는 R2 사격도 마우스 자리(십자선)로 나간다.
 * 상점 · 뽑기 · 던전 깊이 창 · 결과 카드 같은 화면은 원래 버튼(GuiButton)이라 콘솔의 화면 고르기로 그대로 쓸 수 있다.

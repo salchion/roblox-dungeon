@@ -16,7 +16,7 @@ end
 -- 키 모양 칸에 쓰는 짧은 글자
 local CAP = {
 	touch = { R = "AUTO", Q = "💨", C = "💚", F = "🌸", V = "🎯", Y = "🌟", T = "✨", P = "🐾", H = "⚙" },
-	pad = { R = "RB", Q = "X", C = "LB", F = "Y", V = "B", Y = "L2", T = "▼", P = "L3" }, -- (H 도움말은 패드 버튼이 없다: Start 는 Roblox 메뉴, Select 는 게임 메뉴. 패드에서는 H 안내를 띄우지 않는다)
+	pad = { R = "RB", Q = "X", C = "LB", F = "Y", V = "B", Y = "L2", T = "▼", P = "L3", H = "Select" }, -- (12-05: H 도움말 = Select 버튼, 메뉴는 ▲)
 }
 function Hints.Cap(key)
 	local map = CAP[Hints.Mode()]

@@ -3638,6 +3638,6 @@ end
 
 -- (12-04) 게임패드 / 콘솔 조작 (배치표 = Shared/PadBind.lua · Docs/PAD_CONTROLS.md)
 require(ReplicatedStorage:WaitForChild("PadBind")).Attach({
-	Settings = settings, Attack = attack, ToggleAuto = toggleAuto, Dash = slide, UseSkill = useSkill, Menu = toggleMenu,
+	Settings = settings, Attack = attack, ToggleAuto = toggleAuto, Dash = slide, UseSkill = useSkill, Menu = toggleMenu, Help = function() toggleHelp() end,
 })
 end

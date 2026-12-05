@@ -63,7 +63,9 @@ function PadBind.Attach(api)
 	PadBind.Bind("PadDeadeye", Enum.KeyCode.ButtonB, function() api.UseSkill("Ult") end)  -- 데드아이 (V)
 	PadBind.Bind("PadHeal", Enum.KeyCode.ButtonL1, function() api.UseSkill("Heal") end)   -- 응급 치료 (C)
 	-- 메뉴는 창이 열려 있어도 받는다 (콘솔에서 같은 버튼으로 닫을 수 있어야 한다)
-	PadBind.Bind("PadMenu", { Enum.KeyCode.DPadUp, Enum.KeyCode.ButtonSelect }, api.Menu, nil, { AllowModal = true })
+	PadBind.Bind("PadMenu", Enum.KeyCode.DPadUp, api.Menu, nil, { AllowModal = true })
+	-- (12-05) 도움말 / 설정 창(H): Select 버튼. 예전엔 Select 도 메뉴였는데 패드로 설정 창을 열 방법이 없었다. 열린 창 위에서도 같은 버튼으로 닫힌다
+	if api.Help then PadBind.Bind("PadHelp", Enum.KeyCode.ButtonSelect, api.Help, nil, { AllowModal = true }) end
 end
 
 return PadBind
