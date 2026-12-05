@@ -205,7 +205,10 @@ local function refresh()
 		titleLabel.Text = string.format("<font color='#ffd966'>🎯 Mission %d/%d</font>", current.Index, current.Total)
 		stepLabel.Visible = false
 	end
-	descLabel.Text = current.Text
+	do -- (12-05) 미션 글의 PC 키 안내도 입력 방식에 맞게 (InputHints)
+		local okH, Hints = pcall(function() return require(ReplicatedStorage:FindFirstChild("InputHints")) end)
+		descLabel.Text = (okH and type(Hints) == "table") and Hints.Text(current.Text) or current.Text
+	end
 	local ratio = math.clamp(current.Progress / current.Goal, 0, 1)
 	TweenService:Create(barFill, TweenInfo.new(0.25), { Size = UDim2.new(ratio, 0, 1, 0) }):Play()
 	barText.Text = string.format("%d / %d", current.Progress, current.Goal)
@@ -421,6 +424,14 @@ end
 local activePrompt = nil
 local function showPrompt(data)
 	if activePrompt then activePrompt:Destroy() end
+	do -- (12-05) 터치 / 패드면 PC 키 안내를 그 입력 방식의 버튼 안내로 바꾼다 (InputHints)
+		local okH, Hints = pcall(function() return require(ReplicatedStorage:FindFirstChild("InputHints")) end)
+		if okH and type(Hints) == "table" and type(data) == "table" then
+			data = table.clone(data)
+			if type(data.Key) == "string" and #data.Key == 1 then data.Key = Hints.Cap(data.Key) end
+			data.Title, data.Text = Hints.Text(data.Title), Hints.Text(data.Text)
+		end
+	end
 	-- 안내 카드는 항상 화면 왼쪽 아래 측면에 둔다: 가운데(캐릭터 / 몬스터 / 조준점)를 가리지 않고, 위쪽 배너 / 아래 스킬 바와도 겹치지 않는다
 	local sideBase = (player:GetAttribute("Zone") == "Dungeon") and 210 or 112 -- 던전에서는 왼쪽 아래 특성 패널 위
 	player:SetAttribute("SidePromptUp", true)
@@ -438,7 +449,8 @@ local function showPrompt(data)
 	create("UIStroke", { Color = Color3.fromRGB(190, 168, 110), Thickness = 1.5, Transparency = 0.2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, card)
 	local keycap = create("Frame", { Size = UDim2.new(0, 46, 0, 46), Position = UDim2.new(0, 12, 0, 12), BackgroundColor3 = Color3.fromRGB(232, 232, 240), BorderSizePixel = 0, ZIndex = 71 }, card)
 	rounded(keycap, 9)
-	label({ Size = UDim2.new(1, 0, 1, 0), Text = data.Key or "?", TextSize = 24, Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(30, 34, 50), TextStrokeTransparency = 1, ZIndex = 72 }, keycap)
+	label({ Size = UDim2.new(1, 0, 1, 0), Text = data.Key or "?", TextSize = ((utf8.len(data.Key or "") or 1) > 2) and 14 or 24, -- (AUTO / Start 처럼 긴 패드·터치 글자는 작게)
+		 Font = Enum.Font.GothamBlack, TextColor3 = Color3.fromRGB(30, 34, 50), TextStrokeTransparency = 1, ZIndex = 72 }, keycap)
 	label({ Size = UDim2.new(1, -82, 0, 20), Position = UDim2.new(0, 68, 0, 8), Text = data.Title or "", TextSize = 14, Font = Enum.Font.GothamBlack,
 		TextColor3 = Color3.fromRGB(235, 210, 140), TextXAlignment = Enum.TextXAlignment.Left, TextStrokeTransparency = 1, ZIndex = 71 }, card)
 	label({ Size = UDim2.new(1, -82, 0, 58), Position = UDim2.new(0, 68, 0, 28), Text = data.Text or "", TextSize = 11, Font = Enum.Font.GothamMedium, TextWrapped = true, TextColor3 = Color3.fromRGB(205, 210, 228),

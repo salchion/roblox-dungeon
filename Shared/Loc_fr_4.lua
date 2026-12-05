@@ -4,6 +4,12 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "Set {text1} équipé ({number1} pièce(s) changée(s)) → {text2} {text3} dans l'emplacement {number2}" },
+		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} Effet d'épreuve pour ce donjon : [{text2}] (niv.3) — {text3}" },
+		{ "Depth {number1} (total {text2}, Unique {text3}, keys {number4}): {text5}", "Profondeur {number1} (total {text2}, unique {text3}, clés {number4}) : {text5}" },
+		{ "{text1} Set synergy activated! 『{text2}』 - {text3}", "Synergie de set {text1} activée ! 『{text2}』 - {text3}" },
+		{ "🐾 Pet Lv.{number1}! New ability {text2} {text3} — {text4}", "🐾 Familier niv.{number1} ! Nouvelle capacité {text2} {text3} — {text4}" },
+		{ "{text1} Dungeon mutation: {text2} — {text3}", "{text1} Mutation du donjon : {text2} — {text3}" },
 		{ "▶ Next feature: Lv.{number1} {text2} {text3}{text4}", "▶ Prochaine fonctionnalité : niv.{number1} {text2} {text3}{text4}" },
 		{ "{text1} {text2} complete! Lv.{number3} ({text4})", "{text1} {text2} terminé ! Niv.{number3} ({text4})" },
 		{ "{text1} 『{text2}』 {text3} done! (Lv.{number4})", "{text1} 『{text2}』 {text3} terminé ! (niv.{number4})" },

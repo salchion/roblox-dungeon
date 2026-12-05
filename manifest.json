@@ -456,6 +456,13 @@
       "overwrite": true
     },
     {
+      "path": "Shared/InputHints.lua",
+      "parent": "ReplicatedStorage",
+      "name": "InputHints",
+      "class": "ModuleScript",
+      "overwrite": true
+    },
+    {
       "path": "Shared/IconTable.lua",
       "parent": "ReplicatedStorage",
       "name": "IconTable",

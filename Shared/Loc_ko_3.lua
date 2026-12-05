@@ -4,6 +4,9 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "A new dungeon theme can now appear (Ice Fortress, Level {number1}+). Pick a depth: deeper means better drop odds and tougher bosses. A marker now points to the gate.", "새로운 던전 테마가 나타날 수 있어요 (얼음 요새, 레벨 {number1}+). 깊이를 골라요: 더 깊을수록 더 좋은 드롭 확률과 더 강한 보스를 만날 수 있어요. 이제 마커가 게이트를 가리켜요." },
+		{ "Aim at the yellow orb circling the boss with your mouse and click it to expose a weak spot: x{number1} damage taken for {number2}s! + Dead Eye gauge (auto-attack won't work)", "마우스로 보스를 둘러싼 노란색 구슬을 조준하고 클릭하여 약점을 노출시키세요: {number2}초 동안 {number1}배의 피해를 입힙니다! + 데드 아이 게이지 (자동 공격 불가)" },
+		{ "Monster HP <font color='#ff8c7a'><b>x{number1}</b></font> · ATK <font color='#ff8c7a'><b>x{number2}</b></font>   |   Reward <font color='#8cff9c'><b>x{number3}</b></font>   (Lv.{number4}~)", "몬스터 체력 <font color='#ff8c7a'><b>x{number1}</b></font> · 공격력 <font color='#ff8c7a'><b>x{number2}</b></font>   |   보상 <font color='#8cff9c'><b>x{number3}</b></font>   (Lv.{number4}~)" },
 		{ "A boss arrives every {number1}~{number2}s, and they pile up if you don't take them down. Score = seconds survived x damage dealt. The run ends when you fall (max {number3} min).", "{number1}~{number2}초마다 보스가 등장하며, 처치하지 않으면 계속 쌓입니다. 점수 = 생존한 시간 × 입힌 피해량입니다. 플레이어가 쓰러지면 라운드가 종료됩니다 (최대 {number3}분)." },
 		{ "Good to know for the field: press Q to burst forward in your moving direction ({number1} in a row, recharges every {number2}s). Narrowly dodge enemy shots for a bonus!", "필드에서 유용해요: Q를 누르면 이동 방향으로 돌진해요 ({number1}회 연속 사용 가능, {number2}초마다 재충전). 적의 공격을 간발의 차로 피하면 보너스를 받아요!" },
 		{ "Double Shot: each time you shoot, there's a chance the same shot fires again {number1}s later (same power). With the max {number2} points, about {number3}%.", "더블 샷: 발사할 때마다 {number1}초 후에 동일한 샷이 다시 발사될 확률이 있습니다(동일한 힘). 최대 {number2} 포인트 시 약 {number3}%입니다." },
@@ -914,14 +917,5 @@ return {
 		{ "Defeat Zone {number1} monsters {number2} / {number3} · Reward {text4} G + Ticket", "{number1}구역 몬스터 {number2} / {number3} 처치 · 보상 {text4} G + 티켓" },
 		{ "🎒 {text1}  ▲ Better than your current gear! (I → Bag)", "🎒 {text1}  ▲ 지금 장비보다 좋아요! (I → 가방)" },
 		{ "{text1}  ▲ +{number2}% better than your current gear! (I → Bag", "{text1}  ▲ 지금 장비보다 +{number2}% 좋아요! (I → 가방" },
-		{ "[{text1}] Starts in {number2}s! Survive the incoming monsters", "[{text1}] {number2}초 뒤 시작! 몰려오는 몬스터에서 살아남으세요" },
-		{ "⏱ Skip gauge {text1}  (shared with training · pets)", "⏱ 단축 게이지 {text1}  (훈련·펫과 공유)" },
-		{ "{text1} can now appear (Lv {number2}+). Deeper = better loot", "{text1} 등장 가능 (Lv {number2}+). 깊을수록 좋은 보상" },
-		{ "Runs left today  <font color='#{text1}'>{number2} / {number3}</font>", "오늘 남은 도전  <font color='#{text1}'>{number2} / {number3}</font>" },
-		{ "Crit damage +{text1}%p per point (base 2x)  (max {number2})", "치명타 피해 포인트당 +{text1}%p (기본 2배)  (최대 {number2})" },
-		{ "{text1}  ▲ Better than your current gear! (I → Bag", "{text1}  ▲ 지금 장비보다 좋아요! (I → 가방" },
-		{ "▲ A better <b>{text1}</b> is in your bag (Score +{number2})", "▲ 가방에 더 좋은 <b>{text1}</b>이(가) 있어요 (점수 +{number2})" },
-		{ "Set you're wearing Lv.{number1} · next gold level {text2} G", "끼고 있는 세트 Lv.{number1} · 다음 골드 단계 {text2} G" },
-		{ "📍 {text1}   <font color='#8fd8ff'>🎟 Free {number2}/{number3}</font>", "📍 {text1}   <font color='#8fd8ff'>🎟 무료 {number2}/{number3}</font>" },
 	},
 }

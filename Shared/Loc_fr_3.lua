@@ -4,6 +4,9 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Limit Breaker   Title 『Limit Breaker』\nDefeat {number1} bosses in one Boss Rush run\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre « Briseur de limites »\nVainquez {number1} boss lors d'une course de boss\n{number2} / {number3} Récompense : 🎫 {number4}" },
+		{ "Deadeye: an enemy must be within {number1} range to lock on! (Camps are safe zones with no enemies", "Œil de mort : un ennemi doit être à portée {number1} pour le verrouiller ! (Les camps sont des zones sûres sans ennemis" },
+		{ "🎖 Lv.{number1}  {number2} / {number3} XP\n💰 {number4} G   🎫 {number5}\n🔑{number6} (Free today {number7}/{number8})\n⚡ Power {number9}\n⚔ Sniper Rifle · Rusty Era +{number10}\n📍 Dungeon", "🎖 Niveau {number1} {number2} / {number3} EXP\n💰 {number4} G 🎫 {number5}\n🔑{number6} (Gratuit aujourd'hui {number7}/{number8})\n⚡ Puissance {number9}\n⚔ Fusil de sniper · Ère rouillée +{number10}\n📍 Donjon" },
 		{ "🌱 Beginner's Boon: +{number1}% damage and -{number2}% damage taken until you clear Zone {number3} (it fades by Lv {number4})", "🌱 Avantage pour débutants : +{number1}% de dégâts et -{number2}% de dégâts subis jusqu'à ce que vous ayez terminé la zone {number3} (il disparaît au niveau {number4})" },
 		{ "🐾 Pet Lv.{number1}! New ability 🧲 Auto-Loot — Loot within a {number2} radius gets pulled in automatically", "🐾 Animal de compagnie niveau {number1} ! Nouvelle capacité 🧲 Butin automatique - Le butin situé dans un rayon de {number2} est récupéré automatiquement" },
 		{ "Boss Hunter   Title 『Boss Hunter』\nDefeat {number1} bosses in one Boss Rush run\n{number2} / {number3}   Reward: 🎫 {number4}", "Titre du chasseur de boss\nVainquez {number1} boss lors d'une course de boss\n{number2} / {number3} Récompense : 🎫 {number4}" },
@@ -1042,11 +1045,5 @@ return {
 		{ "[{text1}] {text2}", "[{text1}] {text2}" },
 		{ "{text1} — {text2}", "{text1} — {text2}" },
 		{ "👑 Weekly Final Lord reward: Mythic {text1} · {text2} Set · ★ {text3}!", "👑 Récompense hebdomadaire du Seigneur final : {text1} mythique · set {text2} · ★ {text3} !" },
-		{ "{text1} set equipped ({number1} slot(s) changed) → {text2} {text3} in slot {number2}", "Set {text1} équipé ({number1} pièce(s) changée(s)) → {text2} {text3} dans l'emplacement {number2}" },
-		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} Effet d'épreuve pour ce donjon : [{text2}] (niv.3) — {text3}" },
-		{ "Depth {number1} (total {text2}, Unique {text3}, keys {number4}): {text5}", "Profondeur {number1} (total {text2}, unique {text3}, clés {number4}) : {text5}" },
-		{ "{text1} Set synergy activated! 『{text2}』 - {text3}", "Synergie de set {text1} activée ! 『{text2}』 - {text3}" },
-		{ "🐾 Pet Lv.{number1}! New ability {text2} {text3} — {text4}", "🐾 Familier niv.{number1} ! Nouvelle capacité {text2} {text3} — {text4}" },
-		{ "{text1} Dungeon mutation: {text2} — {text3}", "{text1} Mutation du donjon : {text2} — {text3}" },
 	},
 }

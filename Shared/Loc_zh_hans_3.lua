@@ -4,6 +4,13 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🥈 LeeGoAll_TV\n⚡ {number1} Lv.{number2}\nSniper Rifle · Arcane Era +{number3}", "🥈 李戈全电视\n⚡ {number1} 等级{number2}\n狙击步枪 · 秘法时代 +{number3}" },
+		{ "below 50% HP take {number1}% less · below 25% take {number2}% less", "生命低于50%减伤{number1}% · 低于25%减伤{number2}%" },
+		{ "Recommended: Depth {number1} (deepest you can clear in {number2}s)", "推荐：深度 {number1}（{number2}秒内能通关的最深处）" },
+		{ "Upgrade all the way to the last weapon (level {number1})", "将所有武器升级至最高等级（{number1}级）" },
+		{ "♻ [Rare] Chainmail auto-salvaged (Essence +{number1} {number2} G)", "♻ [稀有] 链甲自动回收（精华 +{number1} {number2} G）" },
+		{ "📍 Dungeon   <font color='#{number1}fd{number2}ff'>🎟 Free {number3}/{number4}</font>", "📍 地牢 <font color='#{number1}fd{number2}ff'>🎟 免费 {number3}/{number4}</font>" },
+		{ "🎯 Boss hunter  ·  ✔ 🔫 Spell Tome / Shotgun (+{number1}%)", "🎯 魔王猎手 · ✔ 🔫 魔法书/霰弹枪（+{number1}%）" },
 		{ "kill → explosion, radius {number1}, hits up to 8 enemies", "击杀 → 爆炸,范围 {number1},最多命中 8 个敌人" },
 		{ "🌟 Paragon point +{number1}! {number2} unspent (press T → Paragon)", "🌟 巅峰点数 +{number1}!还有 {number2} 点未使用(按 T → 巅峰)" },
 		{ "Defeat it before time runs out! Monsters left: {number1}", "在时间结束前击败它！剩余怪物：{number1}" },

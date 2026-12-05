@@ -4,6 +4,10 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 ¡Te quedan {number1} G! Mejora tu arma en el yunque de la ciudad para hacerte mucho más fuerte" },
+		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Efecto de set de la zona {number1} · Prueba Nv.3 — solo en esta mazmorra. ¡Fíjate en combate!" },
+		{ "Golden Thief   Title 『Golden Thief』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: 🎫 {number4}", "Título del ladrón dorado\nDerrota a {number1} duendes dorados\n{number2} / {number3} Recompensa: 🎫 {number4}" },
+		{ "✨ Stat points +{number1}! {number2} unspent (press T to raise move speed / range / double shot)", "✨ ¡Puntos de estadística +{number1}! {number2} sin gastar (pulsa T para subir velocidad de movimiento / alcance / disparo doble)" },
 		{ "Abyss Conqueror   Title 『Abyss Conqueror』\nClear field zone {number1}\n{number2} / {number3}   Reward: 🎫 {number4}", "Título de Conquistador del Abismo\nLimpiar la zona de campo {number1}\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "Sets obtained {number1} / {number2}  ·  Monsters / lord of that zone drop them at a set rate", "Sets obtenidos {number1} / {number2}  ·  Los monstruos / el señor de esa zona los sueltan con cierta probabilidad" },
 		{ "🔒 Defeat the Lord of Zone {number1} first — only then will the portal open for you.", "🔒 Derrota primero al señor de la zona {number1}: solo entonces se abrirá el portal para ti." },

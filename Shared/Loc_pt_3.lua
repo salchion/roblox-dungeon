@@ -4,6 +4,11 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Dummy Slayer   Title 『Dummy Slayer』\nHit the dummy {number1} times\n{number2} / {number3}   Reward: {number4} G", "Título \"Assassino de Bonecos\"\nAcerte o manequim {number1} vezes\n{number2} / {number3} Recompensa: {number4} G" },
+		{ "A golden FEVER portal opened where the Lord fell! Step in within {number1} seconds", "Um portal dourado de FEBRE abriu onde o Senhor caiu! Entre em {number1} segundos" },
+		{ "Points left {number1}  /  total {number2}  (Level {number3})  ·  +1 point every {number4} levels, next at Lv.{number5}", "Pontos restantes {number1}  /  total {number2}  (Nível {number3})  ·  +1 ponto a cada {number4} níveis, próximo no Nv.{number5}" },
+		{ "🎟 {number1} free entries today · 🗝 {number2} keys!\nChallenge the dungeon at the north gate", "🎟 {number1} entradas grátis hoje · 🗝 {number2} chaves!\nDesafie a masmorra no portão norte" },
+		{ "Unique effects found {number1} / {number2}  ·  Mythic gear can carry one (about {number3}% chance)", "Efeitos únicos encontrados {number1} / {number2}  ·  Equipamentos míticos podem ter um (cerca de {number3}% de chance)" },
 		{ "🎒 Bag full: dismantled {number1} gear that your other gear beats (Essence +{number2}, {number3} G)", "🎒 Bolsa cheia: {number1} equipamento(s) inferior(es) desmontado(s) (Essência +{number2}, {number3} G)" },
 		{ "Skill Master   Title 『Skill Master』\nUse skills {number1} times\n{number2} / {number3}   Reward: 🎫 {number4}", "Título de Mestre de Habilidades\nUse habilidades {number1} vezes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "(your record: depth {number1} · the dungeon theme is random, odds are the same)", "(seu recorde: profundidade {number1} · o tema da masmorra é aleatório, as chances são as mesmas)" },
