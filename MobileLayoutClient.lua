@@ -167,8 +167,31 @@ local function isModal(f)
 		and f.Size.Y.Offset >= 300 and math.abs(f.Position.X.Scale - 0.5) < 0.01 and f.Position.X.Offset == 0
 end
 
-local function fitModal(f, vw, vh)
+local function fitModal(f, vw, vh, k)
 	local own = f:FindFirstChild("FitScale")
+	-- (12-05 4차 감사) 메뉴 창(860x630)은 화면 높이 0.55 자리에 놓여서, 높이만 재던 아래 맞춤으로는 폰 640x360 · 740x360 · 667x375 에서
+	--   아래가 5~11px 화면 밖으로 나가고, 568x320 에서는 위가 Roblox 상단바 밑으로 들어갔다. 메뉴 창만: 원래 자리에서 상단바 + 8 / 아래 8 안에
+	--   들어가면 예전 그대로 두고, 넘칠 때만 줄여서 상단바 아래 영역 가운데에 둔다. (k = 이 화면 좌표 1 이 실제 몇 px 인지의 역수)
+	if k and f.Name == "MenuPanel" then
+		local tl, br = game:GetService("GuiService"):GetGuiInset()
+		local topV, botV, pad = tl.Y * k, br.Y * k, 8 * k
+		local rec = saved[f]
+		local orig = rec and rec.Position and rec.Position[1] or f.Position
+		local w, h = f.Size.X.Offset, f.Size.Y.Offset
+		local cy = orig.Y.Scale * vh + orig.Y.Offset
+		if cy - h / 2 >= topV + pad and cy + h / 2 <= vh - botV - pad and w <= vw - 12 then
+			if own then own.Scale = 1 end
+			if f.Position ~= orig then f.Position = orig end
+			return
+		end
+		if not own then
+			own = make("UIScale", { Name = "FitScale" }, f)
+			table.insert(fitScales, own)
+		end
+		own.Scale = math.min(1, (vh - topV - botV - 2 * pad) / h, (vw - 12) / w)
+		set(f, "Position", UDim2.new(0.5, 0, 0.5, (topV - botV) / 2))
+		return
+	end
 	if not own and f:FindFirstChildOfClass("UIScale") then return end -- 스스로 크기를 쓰는 창(튜토리얼 안내 등)은 건드리지 않는다
 	local m = math.min(1, (vh - 12) / f.Size.Y.Offset, (vw - 12) / f.Size.X.Offset)
 	if m >= 1 and not own then return end
@@ -189,9 +212,10 @@ local function scanModals(vw, vh, realW, realH)
 			local gs = g:FindFirstChildOfClass("UIScale")
 			local vw, vh = vw, vh
 			if not gs and realW then vw, vh = realW, realH end
+			local k = realH and realH > 0 and vh / realH or nil -- (메뉴 창 맞춤용: 실제 1px 이 이 화면 좌표로 얼마인지. 작은 화면 배치(realH 없음)에서는 쓰지 않는다)
 			for _, child in ipairs(g:GetChildren()) do
 				if isModal(child) then
-					fitModal(child, vw, vh)
+					fitModal(child, vw, vh, k)
 				elseif child.Name == "LobbyFrame" or child.Name == "DungeonFrame" then
 					for _, inner in ipairs(child:GetChildren()) do
 						if isModal(inner) then fitModal(inner, vw, vh) end
