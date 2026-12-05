@@ -1429,6 +1429,7 @@ return {
 		["aim at and shoot nearby enemies"] = "mira e atira nos inimigos próximos",
 		["Tap the"] = "Toque no botão",
 		["R Auto-Attack"] = "R Ataque automático",
+		["button"] = "botão",
 		["at the bottom right to fire automatically"] = "no canto inferior direito para atirar automaticamente",
 		["R — auto-aims at the nearest enemy (click an enemy to lock onto it)"] = "R — mira automaticamente no inimigo mais próximo (clique em um inimigo para travá-lo)",
 		["I — Character (Gear·Weapon·Info) · Growth (Training·Skills·Pets) · Quests (Achievements) · Ranking   |   🎁 Shop button is on the right of the screen"] = "I — Personagem (equipamento·arma·info) · Crescimento (treino·habilidades·pets) · Missões (conquistas) · Ranking   |   🎁 O botão da loja fica à direita da tela",
@@ -1619,7 +1620,6 @@ return {
 		["Keep succeeding within 8 seconds to keep stacking. (In Abyss challenges, your score goes up too)"] = "Continue tendo sucesso em até 8 segundos para continuar acumulando. (Nos desafios do abismo, sua pontuação também sobe)",
 		["Left"] = "Esquerda",
 		["Monster HP"] = "Vida dos monstros",
-		["· ATK"] = "· ATQ",
 	},
 	templates = {
 	},

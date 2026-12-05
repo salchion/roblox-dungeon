@@ -2,6 +2,7 @@
 -- 자동 생성 파일: Tools/build_loc.py 가 Tools/loc_table.csv (+ 우리 사전) 에서 만든다. 직접 고치지 않는다.
 return {
 	exact = {
+		["· ATK"] = "· ATQ",
 		["|   Reward"] = "|   Recompensa",
 		["Night"] = "Noite",
 		["Pickup"] = "Coletar",

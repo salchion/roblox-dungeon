@@ -1425,6 +1425,7 @@ return {
 		["needs a Key. Survive the set time and the boss appears. Random buffs (and penalties) pop up along the way, and you get gear from the boss chest"] = "del norte necesita una llave. Sobrevive el tiempo indicado y aparece el jefe. Por el camino surgen mejoras (y penalizaciones) aleatorias, y el cofre del jefe da equipo",
 		["4. Clearing Zone 2 unlocks Growth (training). Queue up training, and collect gear sets/uniques to boost your Power"] = "4. Completar la zona 2 desbloquea Crecimiento (entrenamiento). Pon en cola un entrenamiento y reúne sets/únicos de equipo para aumentar tu poder",
 		["5. Once the field is conquered, challenge the Final Lord, then the weekly"] = "5. Cuando conquistes el campo, desafía al Señor Final y después a la clasificación semanal",
+		["ranking"] = "clasificación",
 		["Recommended Power"] = "Poder recomendado",
 		["🎟 Free entries today"] = "🎟 Entradas gratis de hoy",
 		["· After that you need"] = "· Después necesitas",
@@ -1433,6 +1434,7 @@ return {
 		["aim at and shoot nearby enemies"] = "apunta y dispara a los enemigos cercanos",
 		["Tap the"] = "Toca el botón",
 		["R Auto-Attack"] = "R Ataque automático",
+		["button"] = "botón",
 		["at the bottom right to fire automatically"] = "en la parte inferior derecha para disparar automáticamente",
 		["R — auto-aims at the nearest enemy (click an enemy to lock onto it)"] = "R — apunta automáticamente al enemigo más cercano (haz clic en un enemigo para fijarlo)",
 		["I — Character (Gear·Weapon·Info) · Growth (Training·Skills·Pets) · Quests (Achievements) · Ranking   |   🎁 Shop button is on the right of the screen"] = "I — Personaje (equipo·arma·info) · Crecimiento (entrenamiento·habilidades·mascotas) · Misiones (logros) · Clasificación   |   🎁 El botón de tienda está a la derecha de la pantalla",
@@ -1602,7 +1604,6 @@ return {
 		["💀 Dungeon Failed"] = "💀 Mazmorra fallida",
 		["📅 Today's Daily Quests (changes every day)"] = "📅 Misiones diarias de hoy (cambian cada día)",
 		["📖 Stat Guide"] = "📖 Guía de estadísticas",
-		["📳 Screen Shake:"] = "📳 Vibración de pantalla:",
 	},
 	templates = {
 	},

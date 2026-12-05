@@ -2,6 +2,7 @@
 -- 자동 생성 파일: Tools/build_loc.py 가 Tools/loc_table.csv (+ 우리 사전) 에서 만든다. 직접 고치지 않는다.
 return {
 	exact = {
+		["1 Ticket"] = "1 ticket",
 		["🏅 Achievements — earn rewards and titles"] = "🏅 Succès — gagnez des récompenses et des titres",
 		["🏆 Dungeon Cleared!"] = "🏆 Donjon terminé !",
 		["🏆 Power Ranking"] = "🏆 Classement de puissance",

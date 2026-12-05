@@ -1397,6 +1397,7 @@ return {
 		["aim at and shoot nearby enemies"] = "vise et tire sur les ennemis proches",
 		["Tap the"] = "Touchez le bouton",
 		["R Auto-Attack"] = "R Attaque auto",
+		["button"] = "bouton",
 		["at the bottom right to fire automatically"] = "en bas à droite pour tirer automatiquement",
 		["R — auto-aims at the nearest enemy (click an enemy to lock onto it)"] = "R — vise automatiquement l'ennemi le plus proche (cliquez sur un ennemi pour le verrouiller)",
 		["I — Character (Gear·Weapon·Info) · Growth (Training·Skills·Pets) · Quests (Achievements) · Ranking   |   🎁 Shop button is on the right of the screen"] = "I — Personnage (équipement·arme·infos) · Croissance (entraînement·compétences·familiers) · Quêtes (succès) · Classement   |   🎁 Le bouton boutique est à droite de l'écran",
@@ -1553,7 +1554,6 @@ return {
 		["Needs 2+ Tickets (max 10)"] = "Nécessite 2+ tickets (max 10)",
 		["Uses all Tickets (max 10)"] = "Utilise tous les tickets (max 10)",
 		["🎰 Roll x1"] = "🎰 Tirer x1",
-		["1 Ticket"] = "1 ticket",
 	},
 	templates = {
 	},
