@@ -103,5 +103,5 @@
 - **펫**(`MetaService` + `PetModel` + `PetClient`, P 키): 골드로 기능을 열고 레벨업. 외형은 군주 처치 / 칭호로 열리는 꾸미기.
 - **휴식 구역**(`DummyService.BuildRest`)이 방치 수입 장소. 허수아비는 대미지 / DPS 연습용 (골드 없음).
 - **번역은 7개 언어**(ko · ja · de · fr · es · pt · zh-hans). CSV → `Loc_*` 모듈로 빌드하고 `LocalizeClient` 가 로케일에 맞춰 문장을 바꾼다. 문장을 새로 넣으면 번역표를 다시 뽑아 커밋한다.
-- `FieldService` / `PlayerClient` 는 Studio 스크립트 한도(200KB)에 가깝다. 새 코드는 새 파일로 넣는다 (`FieldEvents`, `MenuCardsUI`, `SkillTreeData`, `PartyUI`(로비 파티 · 초대 창, 12-05) 처럼).
+- `FieldService` / `PlayerClient` 는 Studio 스크립트 한도(200KB)에 가깝다. 새 코드는 새 파일로 넣는다 (`FieldEvents`, `MenuCardsUI`, `SkillTreeData`, `PartyUI`(로비 파티 · 초대 창, 12-05), `DungeonResultUI`(던전 결과 창, 12-05) 처럼).
 - 창 자동 맞춤(UIScale)은 세로를 `화면 높이 − GuiService:GetGuiInset() 상단바 − 아래 인셋 − 16`(위·아래 8)으로 계산하고, 창 가운데를 `(상단바 − 아래 인셋)/2` 만큼 내린다. 창이 배율이 걸린 화면(HUD 의 UIScale · MobileScale) 안에 있으면 그 내림 값을 바깥 배율로 나눈다 (12-05, 강화 · 뽑기 · 증강 · 상자 · 도감 · 던전 깊이 · 탑 · 확률표). 전역 HUD 배율과 스킬 호 배치는 이 규칙 대상이 아니다.
