@@ -365,6 +365,7 @@
 | 보스 러시 / 최후의 군주 | `Server/RiftService.lua`, `DoomScene.lua` |
 | 장비 / 뽑기 / 가방 | `Server/GearService.lua`, `InventoryService.lua`, `LootService.lua`, `InventoryTabUI.lua`, `Shared/GachaPanel.lua` |
 | 세트 효과 | `Server/AugService.lua`, `AugClient.lua` |
+| 파티 / 초대 | `Server/PartyService.lua`, `PartyUI.lua`(로비 파티 · 초대 창, 12-05 `PlayerClient` 에서 분리, `Init(env)`) |
 | 스킬 / 특성 / 펫 | `Server/SkillService.lua`, `MetaService.lua`, `Shared/TrainingTree.lua` |
 | 훈련 | `Server/GrowthService.lua`, `Shared/TrainingTree.lua` |
 | 레벨 / 스탯 / 패러건 | `Server/LevelService.lua`, `LevelStatService.lua` |
