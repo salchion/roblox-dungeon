@@ -34,13 +34,15 @@ local function place() -- (12-05) 상단바 높이만큼 가운데를 내린다 
 	local s = math.max(0.01, uiScale.Scale)
 	panel.Position = UDim2.new(0.5, 0, 0.5, oddsOffset / s)
 	-- (12-05 3차) 최소 배율 0.6 에서도 안 들어가는 작은 화면: 배율(글자)은 그대로, 창 높이 · 폭만 줄인다 (안쪽은 스크롤)
-	local view = workspace.CurrentCamera.ViewportSize
+	local camera = workspace.CurrentCamera -- (12-05 감사) 카메라가 잠깐 없을 때 모듈 전체가 멈추지 않게
+	if not camera then return end
+	local view = camera.ViewportSize
 	local tl, br = game:GetService("GuiService"):GetGuiInset()
 	panel.Size = UDim2.new(0, math.min(640, (view.X - 16) / s), 0, math.min(520, (view.Y - tl.Y - br.Y - 16) / s))
 end
 place()
 uiScale:GetPropertyChangedSignal("Scale"):Connect(place)
-workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(place)
+if workspace.CurrentCamera then workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(place) end
 create("UIStroke", { Color = Color3.fromRGB(120, 140, 230), Thickness = 2, Transparency = 0.25, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, panel)
 local title = makeLabel({ Size = UDim2.new(1, -110, 0, 40), Position = UDim2.new(0, 18, 0, 10), Text = "Drop Odds", Font = Enum.Font.GothamBlack, TextSize = 20,
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 11 }, panel)

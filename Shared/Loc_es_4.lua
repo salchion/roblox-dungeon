@@ -4,6 +4,10 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🐾 Pet Lv.{number1}! New ability {text2} {text3} — {text4}", "🐾 ¡Mascota Nv.{number1}! Nueva habilidad {text2} {text3} — {text4}" },
+		{ "{text1} Dungeon mutation: {text2} — {text3}", "{text1} Mutación de la mazmorra: {text2} — {text3}" },
+		{ "▶ Next feature: Lv.{number1} {text2} {text3}{text4}", "▶ Siguiente función: Nv.{number1} {text2} {text3}{text4}" },
+		{ "{text1} {text2} complete! Lv.{number3} ({text4})", "¡{text1} {text2} completado! Nv.{number3} ({text4})" },
 		{ "{text1} 『{text2}』 {text3} done! (Lv.{number4})", "¡{text1} 『{text2}』 {text3} completado! (Nv.{number4})" },
 		{ "⚗ Fused {number1} {text2} → {text3} {text4}!", "⚗ ¡{number1} {text2} fusionados → {text3} {text4}!" },
 		{ "⚗ Fused {number1} {text1} → {text2} {text3}!", "⚗ {number1} {text1} fusionados → ¡{text2} {text3}!" },

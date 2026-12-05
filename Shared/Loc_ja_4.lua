@@ -12,6 +12,7 @@ return {
 		{ "🗿 {text1} · World Boss (Zone {number2})", "🗿 {text1} · ワールドボス(ゾーン{number2})" },
 		{ "🐾 Unlock your pet! ({text1} G)", "🐾 ペットを解放しよう！（{text1} G）" },
 		{ "Slots {number1} / {number2}   (💰 {text3} G · 🔷 {number4})", "スロット {number1} / {number2}   (💰 {text3} G · 🔷 {number4})" },
+		{ "Invite already sent to {text1}", "{text1}にはもう招待を送っています" },
 		{ "👀 [{text1}] 5-second preview!", "👀 [{text1}] 5秒プレビュー！" },
 		{ "💤 Idle income  +{text1} G/sec", "💤 放置収入  +{text1} G/秒" },
 		{ "{text1} is already in a party", "{text1}はすでにパーティーに入っています" },

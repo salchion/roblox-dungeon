@@ -1126,6 +1126,8 @@ return {
 		["▼ Press B!"] = "▼ Drücke B!",
 		["Starting a dungeon lets you try one random set effect. Defeat a zone lord to unlock that zone's effect (🌟 Sets button)"] = "Ein Dungeonstart lässt dich einen zufälligen Set-Effekt testen. Besiege einen Zonenlord, um den Effekt dieser Zone freizuschalten (🌟 Sets-Taste)",
 		["Open the pet window (🐾 Pets button)"] = "Öffne das Haustierfenster (🐾 Haustier-Taste)",
+		["✨ Stats button: tap + on a stat"] = "✨ Werte-Taste: tippe bei einem Wert auf +",
+		["D-pad ▼ → ✨ Stats: select + on a stat"] = "Steuerkreuz ▼ → ✨ Werte: wähle + bei einem Wert",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Tägliche Missionen\n{number1} Dungeons abschließen ✅ Tippen, um zu beanspruchen!\nErfolgreich {number2}-mal aufwerten ✅ Tippen, um zu beanspruchen!\nGib {number3} Statistikpunkte aus (T-Taste / Statistik-Button) ✅ Tippe, um sie zu erhalten!\nÖffne das Haustierfenster (P-Taste / Wachstum > Haustier) ✅ Tippe, um es zu beanspruchen!" },
@@ -1184,6 +1186,5 @@ return {
 		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 Du hast noch {number1} G! Verbessere deine Waffe am Amboss in der Stadt, um viel stärker zu werden" },
 		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Set-Effekt von Zone {number1} · Test Lv.3 — nur in diesem Dungeon. Achte im Kampf darauf!" },
 		{ "Golden Thief   Title 『Golden Thief』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: 🎫 {number4}", "Goldener Dieb Titel 『Goldener Dieb』\nBesiege {number1} goldene Goblins\n{number2} / {number3} Belohnung: 🎫 {number4}" },
-		{ "✨ Stat points +{number1}! {number2} unspent (press T to raise move speed / range / double shot)", "✨ Statuspunkte +{number1}! {number2} unverteilt (drücke T, um Lauftempo / Reichweite / Doppelschuss zu erhöhen)" },
 	},
 }

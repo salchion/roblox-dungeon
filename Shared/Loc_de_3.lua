@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "✨ Stat points +{number1}! {number2} unspent (press T to raise move speed / range / double shot)", "✨ Statuspunkte +{number1}! {number2} unverteilt (drücke T, um Lauftempo / Reichweite / Doppelschuss zu erhöhen)" },
 		{ "Abyss Conqueror   Title 『Abyss Conqueror』\nClear field zone {number1}\n{number2} / {number3}   Reward: 🎫 {number4}", "Abgrund-Eroberer Titel 『Abgrund-Eroberer』\nFeldzone {number1} löschen\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 		{ "Sets obtained {number1} / {number2}  ·  Monsters / lord of that zone drop them at a set rate", "Erhaltene Sets {number1} / {number2}  ·  Monster / Lord dieser Zone lassen sie mit einer bestimmten Rate fallen" },
 		{ "🔒 Defeat the Lord of Zone {number1} first — only then will the portal open for you.", "🔒 Besiege zuerst den Lord von Zone {number1} – erst dann öffnet sich das Portal für dich." },
@@ -843,6 +844,7 @@ return {
 		{ "🗿 {text1} · World Boss (Zone {number2})", "🗿 {text1} · Weltboss (Zone {number2})" },
 		{ "🐾 Unlock your pet! ({text1} G)", "🐾 Schalte dein Haustier frei! ({text1} G)" },
 		{ "Slots {number1} / {number2}   (💰 {text3} G · 🔷 {number4})", "Plätze {number1} / {number2}   (💰 {text3} G · 🔷 {number4})" },
+		{ "Invite already sent to {text1}", "Einladung an {text1} wurde bereits gesendet" },
 		{ "👀 [{text1}] 5-second preview!", "👀 [{text1}] 5-Sekunden-Vorschau!" },
 		{ "💤 Idle income  +{text1} G/sec", "💤 Leerlauf-Einkommen  +{text1} G/Sek." },
 		{ "{text1} is already in a party", "{text1} ist bereits in einer Gruppe" },

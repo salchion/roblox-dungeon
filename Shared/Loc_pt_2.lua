@@ -1164,6 +1164,8 @@ return {
 		["▼ Press B!"] = "▼ Aperte B!",
 		["Starting a dungeon lets you try one random set effect. Defeat a zone lord to unlock that zone's effect (🌟 Sets button)"] = "Começar uma masmorra deixa você testar um efeito de conjunto aleatório. Derrote o lorde de uma zona para liberar o efeito dela (botão 🌟 Sets)",
 		["Open the pet window (🐾 Pets button)"] = "Abra a janela de pets (botão 🐾 Pets)",
+		["✨ Stats button: tap + on a stat"] = "Botão ✨ Atributos: toque + em um atributo",
+		["D-pad ▼ → ✨ Stats: select + on a stat"] = "Direcional ▼ → ✨ Atributos: escolha + em um atributo",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Missões Diárias\nLimpe {number1} masmorras ✅ toque para reivindicar!\nTenha sucesso em atualizar {number2} vezes ✅ toque para reivindicar!\nGaste {number3} pontos de estatística (tecla T / botão de estatísticas) ✅ toque para reivindicar!\nAbra a janela de animais de estimação (tecla P / Crescimento > Animal de estimação) ✅ toque para reivindicar!" },
@@ -1217,6 +1219,5 @@ return {
 		{ "Reduces training / breakthrough wait time by {number1} min (the skip bar fills instantly)", "Reduz o tempo de espera de treinamento/avanço em {number1} minutos (a barra de pulo é preenchida instantaneamente)" },
 		{ "🌟 A golden FEVER portal opened where the Colossus fell! Step in within {number1} seconds!", "🌟 Um portal dourado de FEBRE abriu onde o Colosso caiu! Entre em {number1} segundos!" },
 		{ "Survivor   Title 『Survivor』\nSurvive {number1} seconds in the Boss Rush\n{number2} / {number3}   Reward: 🎫 {number4}", "Título do Sobrevivente 『Sobrevivente』\nSobreviva por {number1} segundos no Ataque do Chefe\n{number2} / {number3} Recompensa: 🎫 {number4}" },
-		{ "First Dungeon   Title 『Dungeon Newbie』\nClear {number1} dungeon(s)\n{number2} / {number3}   Reward: {number4} G + 🎫 {number5}", "Primeira Masmorra - Título 『Iniciante em Masmorras』\nLimpe {number1} masmorras\n{number2} / {number3} Recompensa: {number4} G + 🎫 {number5}" },
 	},
 }

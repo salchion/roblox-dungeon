@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "First Dungeon   Title 『Dungeon Newbie』\nClear {number1} dungeon(s)\n{number2} / {number3}   Reward: {number4} G + 🎫 {number5}", "Primeira Masmorra - Título 『Iniciante em Masmorras』\nLimpe {number1} masmorras\n{number2} / {number3} Recompensa: {number4} G + 🎫 {number5}" },
 		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Caçador Dourado - Título 『Caçador Sortudo』\nDerrote {number1} Goblins Dourados\n{number2} / {number3} Recompensa: {number4} G" },
 		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 Você ainda tem {number1} G! Melhore sua arma na bigorna da cidade para ficar muito mais forte" },
 		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Efeito de conjunto da Zona {number1} · Teste Nv.3 — só nesta masmorra. Fique de olho no combate!" },
@@ -849,6 +850,7 @@ return {
 		{ "🗿 {text1} · World Boss (Zone {number2})", "🗿 {text1} · Chefe mundial (zona {number2})" },
 		{ "🐾 Unlock your pet! ({text1} G)", "🐾 Desbloqueie seu pet! ({text1} G)" },
 		{ "Slots {number1} / {number2}   (💰 {text3} G · 🔷 {number4})", "Espaços {number1} / {number2}   (💰 {text3} G · 🔷 {number4})" },
+		{ "Invite already sent to {text1}", "Convite já enviado para {text1}" },
 		{ "👀 [{text1}] 5-second preview!", "👀 [{text1}] Prévia de 5 segundos!" },
 		{ "💤 Idle income  +{text1} G/sec", "💤 Renda ociosa  +{text1} G/s" },
 		{ "{text1} is already in a party", "{text1} já está em um grupo" },

@@ -1334,6 +1334,8 @@ return {
 		["▼ Press B!"] = "▼ Bを押そう！",
 		["Starting a dungeon lets you try one random set effect. Defeat a zone lord to unlock that zone's effect (🌟 Sets button)"] = "ダンジョンを始めるとランダムなセット効果を1つ試せる。ゾーンの君主を倒すとそのゾーンの効果が解放される（🌟セットボタン）",
 		["Open the pet window (🐾 Pets button)"] = "ペット画面を開く（🐾ペットボタン）",
+		["✨ Stats button: tap + on a stat"] = "✨ ステータスボタン：ステータスの + をタップ",
+		["D-pad ▼ → ✨ Stats: select + on a stat"] = "十字キー ▼ → ✨ ステータス：ステータスの + を選ぶ",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 デイリークエスト\n{number1}のダンジョンをクリア ✅ タップして獲得しよう！\n{number2}回のアップグレードに成功 ✅ タップして受け取る！\n{number3}ステータスポイント（Tキー/ステータスボタン）を消費 ✅ タップして獲得！\nペットウィンドウを開く（Pキー/成長>ペット）✅タップして受け取る！" },

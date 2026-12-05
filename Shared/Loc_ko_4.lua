@@ -88,6 +88,7 @@ return {
 		{ "🗿 {text1} · World Boss (Zone {number2})", "🗿 {text1} · 월드 보스 ({number2}구역)" },
 		{ "🐾 Unlock your pet! ({text1} G)", "🐾 펫을 열어 보세요! ({text1} G)" },
 		{ "Slots {number1} / {number2}   (💰 {text3} G · 🔷 {number4})", "칸 {number1} / {number2}   (💰 {text3} G · 🔷 {number4})" },
+		{ "Invite already sent to {text1}", "{text1}에게 이미 초대를 보냈어요" },
 		{ "👀 [{text1}] 5-second preview!", "👀 [{text1}] 5초 미리보기!" },
 		{ "💤 Idle income  +{text1} G/sec", "💤 방치 수입  +{text1} G/초" },
 		{ "{text1} is already in a party", "{text1} 님은 이미 파티에 있어요" },

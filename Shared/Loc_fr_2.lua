@@ -1186,6 +1186,8 @@ return {
 		["▼ Press B!"] = "▼ Appuie sur B !",
 		["Starting a dungeon lets you try one random set effect. Defeat a zone lord to unlock that zone's effect (🌟 Sets button)"] = "Lancer un donjon te fait essayer un effet de set au hasard. Bats le seigneur d'une zone pour débloquer son effet (bouton 🌟 Sets)",
 		["Open the pet window (🐾 Pets button)"] = "Ouvre la fenêtre des familiers (bouton 🐾 Familiers)",
+		["✨ Stats button: tap + on a stat"] = "Bouton ✨ Stats : touche + sur une stat",
+		["D-pad ▼ → ✨ Stats: select + on a stat"] = "Croix ▼ → ✨ Stats : choisis + sur une stat",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Quêtes quotidiennes\nTerminez {number1} donjon(s) ✅ appuyez pour réclamer !\nRéussissez {number2} améliorations ✅, appuyez pour réclamer !\nUtilisez {number3} points de statistiques (touche T / bouton Statistiques) ✅ cliquez pour réclamer !\nOuvrez la fenêtre des animaux de compagnie (touche P / Croissance > Animaux de compagnie) ✅ appuyez pour réclamer !" },

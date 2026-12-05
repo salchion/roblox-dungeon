@@ -1438,6 +1438,8 @@ return {
 		["▼ Press B!"] = "▼ B 버튼!",
 		["Starting a dungeon lets you try one random set effect. Defeat a zone lord to unlock that zone's effect (🌟 Sets button)"] = "던전을 시작하면 무작위 세트 효과 하나를 체험할 수 있어요. 구역 군주를 쓰러뜨리면 그 구역 효과가 해금돼요 (🌟 세트 버튼)",
 		["Open the pet window (🐾 Pets button)"] = "펫 창 열기 (🐾 펫 버튼)",
+		["✨ Stats button: tap + on a stat"] = "✨ 스탯 버튼: 스탯의 + 누르기",
+		["D-pad ▼ → ✨ Stats: select + on a stat"] = "십자키 ▼ → ✨ 스탯: 스탯의 + 고르기",
 	},
 	templates = {
 	},

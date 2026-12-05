@@ -1191,6 +1191,8 @@ return {
 		["▼ Press B!"] = "▼ ¡Pulsa B!",
 		["Starting a dungeon lets you try one random set effect. Defeat a zone lord to unlock that zone's effect (🌟 Sets button)"] = "Al empezar una mazmorra pruebas un efecto de set al azar. Derrota al señor de una zona para desbloquear su efecto (botón 🌟 Sets)",
 		["Open the pet window (🐾 Pets button)"] = "Abre la ventana de mascotas (botón 🐾 Mascotas)",
+		["✨ Stats button: tap + on a stat"] = "Botón ✨ Estadísticas: toca + en una estadística",
+		["D-pad ▼ → ✨ Stats: select + on a stat"] = "Cruceta ▼ → ✨ Estadísticas: elige + en una estadística",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 Misiones diarias\nCompleta {number1} mazmorras ✅ ¡toca para reclamar!\n¡Ten éxito al mejorar {number2} veces ✅ toca para reclamar!\nGasta {number3} puntos de estadísticas (tecla T / botón de estadísticas) ✅ ¡toca para reclamar!\nAbre la ventana de mascotas (tecla P / Crecimiento > Mascota) ✅ ¡toca para reclamar!" },
@@ -1234,6 +1236,5 @@ return {
 		{ "💰 Not enough Gold. ({number1} needed) Earn Gold from field hunting / dungeons / Boss Rush / idle income", "💰 Oro insuficiente. (se necesitan {number1}) Oro de caza / mazmorras / Boss Rush / ingresos pasivos" },
 		{ "Time's up! The boss escaped — you got {number1}% of the clear gold (no chest, tickets or depth record)", "¡Se acabó el tiempo! El jefe escapó — recibes el {number1}% del oro de victoria (sin cofre, tickets ni récord de profundidad)" },
 		{ "Zone {number1} · Meadow\n🌾 Adventure Begins · Rec. ⚡{number2}\nDanger ☠\n🌾 New set from here: Meadow's Guard Set", "Zona {number1} · Pradera\n🌾 La aventura comienza · Rec. ⚡{number2}\nPeligro ☠\n🌾 Nuevo conjunto desde aquí: Conjunto de guardia del prado" },
-		{ "Limit Breaker   Title 『Limit Breaker』\nDefeat {number1} bosses in one Boss Rush run\n{number2} / {number3}   Reward: 🎫 {number4}", "Título \"Rompedor de límites\"\nDerrota a {number1} jefes en una partida de carrera de jefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 	},
 }

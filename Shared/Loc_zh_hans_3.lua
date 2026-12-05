@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "🏆 First clear of Zone {number1}! Gold +{number2} · Tickets +{number3} · Keys +{number4}", "🏆 首次通关{number1}区域！金币+{number2} · 抽奖券+{number3} · 钥匙+{number4}" },
 		{ "You can pin up to {number1} effects. Unpin another one first", "最多可固定{number1}个效果，请先取消另一个" },
 		{ "Shot_Cannon  <font color='#{number1}aa{number2}c{number3}'>Mortar shot</font>", "炮击<font color='#{number1}aa{number2}c{number3}'>迫击炮射击</font>" },
 		{ "🗿 Dungeon mutation: Giant — Monster HP x{number1} rewards x{number2}", "🗿 地下城突变：巨型怪物生命值 x{number1} 奖励 x{number2}" },
@@ -759,6 +760,7 @@ return {
 		{ "🗿 {text1} · World Boss (Zone {number2})", "🗿 {text1} · 世界首领(区域{number2})" },
 		{ "🐾 Unlock your pet! ({text1} G)", "🐾 解锁你的宠物！（{text1} G）" },
 		{ "Slots {number1} / {number2}   (💰 {text3} G · 🔷 {number4})", "栏位 {number1} / {number2}   (💰 {text3} G · 🔷 {number4})" },
+		{ "Invite already sent to {text1}", "已向{text1}发送过邀请" },
 		{ "👀 [{text1}] 5-second preview!", "👀 [{text1}] 5 秒预览!" },
 		{ "💤 Idle income  +{text1} G/sec", "💤 挂机收益  +{text1} 金币/秒" },
 		{ "{text1} is already in a party", "{text1}已经在队伍中了" },

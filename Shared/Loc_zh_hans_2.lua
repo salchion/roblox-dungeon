@@ -1066,6 +1066,8 @@ return {
 		["▼ Press B!"] = "▼ 按B！",
 		["Starting a dungeon lets you try one random set effect. Defeat a zone lord to unlock that zone's effect (🌟 Sets button)"] = "开始地下城可试用一个随机套装效果。击败区域领主即可解锁该区域效果（🌟套装按钮）",
 		["Open the pet window (🐾 Pets button)"] = "打开宠物窗口（🐾宠物按钮）",
+		["✨ Stats button: tap + on a stat"] = "✨ 属性按钮：点属性旁的 +",
+		["D-pad ▼ → ✨ Stats: select + on a stat"] = "十字键 ▼ → ✨ 属性：选属性旁的 +",
 	},
 	templates = {
 		{ "📋 Daily Quests\nClear {number1} dungeon(s)  ✅ tap to claim!\nSucceed at upgrading {number2} times  ✅ tap to claim!\nSpend {number3} stat points (T key / Stats button)  ✅ tap to claim!\nOpen the pet window (P key / Growth > Pet)  ✅ tap to claim!", "📋 每日任务\n通关{number1}个地下城 ✅ 点击领取！\n成功升级{number2}次 ✅ 点击领取！\n花费{number3}属性点（T键/属性按钮）✅点击领取！\n打开宠物窗口（按P键/成长>宠物）✅点击领取！" },
@@ -1213,6 +1215,5 @@ return {
 		{ "🗿 Colossus defeated! Gear + 🎫 +{number1} + {number2} G (time bonus x{number3})", "🗿 巨像已击败!装备 + 🎫 +{number1} + {number2} 金币(时间加成 x{number3})" },
 		{ "Depth {number1} sweep: gold, tickets and boss chest received", "深度{number1}扫荡完成：已获得金币、票券和首领宝箱" },
 		{ "Your level is too low. (This dungeon requires Lv.{number1}+)", "等级不足。（此地牢需要Lv.{number1}以上）" },
-		{ "🏆 First clear of Zone {number1}! Gold +{number2} · Tickets +{number3} · Keys +{number4}", "🏆 首次通关{number1}区域！金币+{number2} · 抽奖券+{number3} · 钥匙+{number4}" },
 	},
 }

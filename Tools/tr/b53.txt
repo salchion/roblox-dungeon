@@ -1,0 +1,3 @@
+3320¦{text1}にはもう招待を送っています¦Einladung an {text1} wurde bereits gesendet¦Invitation déjà envoyée à {text1}¦Ya enviaste una invitación a {text1}¦Convite já enviado para {text1}¦已向{text1}发送过邀请¦{text1}에게 이미 초대를 보냈어요
+3321¦✨ ステータスボタン：ステータスの + をタップ¦✨ Werte-Taste: tippe bei einem Wert auf +¦Bouton ✨ Stats : touche + sur une stat¦Botón ✨ Estadísticas: toca + en una estadística¦Botão ✨ Atributos: toque + em um atributo¦✨ 属性按钮：点属性旁的 +¦✨ 스탯 버튼: 스탯의 + 누르기
+3322¦十字キー ▼ → ✨ ステータス：ステータスの + を選ぶ¦Steuerkreuz ▼ → ✨ Werte: wähle + bei einem Wert¦Croix ▼ → ✨ Stats : choisis + sur une stat¦Cruceta ▼ → ✨ Estadísticas: elige + en una estadística¦Direcional ▼ → ✨ Atributos: escolha + em um atributo¦十字键 ▼ → ✨ 属性：选属性旁的 +¦십자키 ▼ → ✨ 스탯: 스탯의 + 고르기

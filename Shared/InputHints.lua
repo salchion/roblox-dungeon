@@ -38,6 +38,7 @@ local TEXT = {
 		["Tip · Press Q to dash. Narrowly dodging enemy shots gives a bonus."] = "Tip · Tap 💨 to dash. Narrowly dodging enemy shots gives a bonus.",
 		["Press Q to dash. Narrowly dodging enemy shots gives a bonus."] = "Tap 💨 to dash. Narrowly dodging enemy shots gives a bonus.",
 		["Press Q to burst forward"] = "Tap 💨 to burst forward",
+		["✨ Spend 2 stat points\nMenu (b) → ✨ Stats: tap + on a stat"] = "✨ Spend 2 stat points\n✨ Stats button: tap + on a stat", -- (12-05 감사) 다음 목표 카드: 터치엔 b 키가 없다
 	},
 	pad = {
 		["⚔ Defeat 5 monsters! (R = auto-attack)"] = "⚔ Defeat 5 monsters! (RB = auto-attack)",
@@ -53,6 +54,7 @@ local TEXT = {
 		["Press Q to dash. Narrowly dodging enemy shots gives a bonus."] = "Press X to dash. Narrowly dodging enemy shots gives a bonus.",
 		["Press Q to burst forward"] = "Press X to burst forward",
 		["▼ Press V!"] = "▼ Press B!",
+		["✨ Spend 2 stat points\nMenu (b) → ✨ Stats: tap + on a stat"] = "✨ Spend 2 stat points\nD-pad ▼ → ✨ Stats: select + on a stat", -- (12-05 감사) 패드의 B 는 창 닫기 / 데드아이, 스탯 창은 십자키 ▼
 	},
 }
 -- 문장 끝의 PC 키 괄호 (서버 알림 / 퀘스트 / 팁): 터치·패드 모두 메뉴 버튼 이름으로 바꾼다

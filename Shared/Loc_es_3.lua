@@ -4,6 +4,7 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Limit Breaker   Title 『Limit Breaker』\nDefeat {number1} bosses in one Boss Rush run\n{number2} / {number3}   Reward: 🎫 {number4}", "Título \"Rompedor de límites\"\nDerrota a {number1} jefes en una partida de carrera de jefes\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "Deadeye: an enemy must be within {number1} range to lock on! (Camps are safe zones with no enemies", "Ojo muerto: ¡debe haber un enemigo a {number1} de distancia para fijarlo! (Los campamentos son zonas seguras sin enemigos" },
 		{ "🎖 Lv.{number1}  {number2} / {number3} XP\n💰 {number4} G   🎫 {number5}\n🔑{number6} (Free today {number7}/{number8})\n⚡ Power {number9}\n⚔ Sniper Rifle · Rusty Era +{number10}\n📍 Dungeon", "🎖 Nivel {number1} {number2} / {number3} XP\n💰 {number4} G 🎫 {number5}\n🔑{number6} (Gratis hoy {number7}/{number8})\n⚡ Poder {number9}\n⚔ Rifle de francotirador · Era oxidada +{number10}\n📍 Mazmorra" },
 		{ "🌱 Beginner's Boon: +{number1}% damage and -{number2}% damage taken until you clear Zone {number3} (it fades by Lv {number4})", "🌱 Beneficio para principiantes: +{number1}% de daño y -{number2}% de daño recibido hasta que completes la Zona {number3} (desaparece al alcanzar el nivel {number4})" },
@@ -857,6 +858,7 @@ return {
 		{ "🗿 {text1} · World Boss (Zone {number2})", "🗿 {text1} · Jefe mundial (zona {number2})" },
 		{ "🐾 Unlock your pet! ({text1} G)", "🐾 ¡Desbloquea tu mascota! ({text1} G)" },
 		{ "Slots {number1} / {number2}   (💰 {text3} G · 🔷 {number4})", "Ranuras {number1} / {number2}   (💰 {text3} G · 🔷 {number4})" },
+		{ "Invite already sent to {text1}", "Ya enviaste una invitación a {text1}" },
 		{ "👀 [{text1}] 5-second preview!", "👀 [{text1}] ¡Vista previa de 5 segundos!" },
 		{ "💤 Idle income  +{text1} G/sec", "💤 Ingresos inactivos  +{text1} G/s" },
 		{ "{text1} is already in a party", "{text1} ya está en un grupo" },
@@ -1054,9 +1056,5 @@ return {
 		{ "{text1} Trial effect for this dungeon: [{text2}] (Lv.3) — {text3}", "{text1} Efecto de prueba de esta mazmorra: [{text2}] (Nv.3) — {text3}" },
 		{ "Depth {number1} (total {text2}, Unique {text3}, keys {number4}): {text5}", "Profundidad {number1} (total {text2}, único {text3}, llaves {number4}): {text5}" },
 		{ "{text1} Set synergy activated! 『{text2}』 - {text3}", "¡Sinergia de set {text1} activada! 『{text2}』 - {text3}" },
-		{ "🐾 Pet Lv.{number1}! New ability {text2} {text3} — {text4}", "🐾 ¡Mascota Nv.{number1}! Nueva habilidad {text2} {text3} — {text4}" },
-		{ "{text1} Dungeon mutation: {text2} — {text3}", "{text1} Mutación de la mazmorra: {text2} — {text3}" },
-		{ "▶ Next feature: Lv.{number1} {text2} {text3}{text4}", "▶ Siguiente función: Nv.{number1} {text2} {text3}{text4}" },
-		{ "{text1} {text2} complete! Lv.{number3} ({text4})", "¡{text1} {text2} completado! Nv.{number3} ({text4})" },
 	},
 }

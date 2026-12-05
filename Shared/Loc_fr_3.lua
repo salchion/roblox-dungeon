@@ -870,6 +870,7 @@ return {
 		{ "🗿 {text1} · World Boss (Zone {number2})", "🗿 {text1} · Boss mondial (zone {number2})" },
 		{ "🐾 Unlock your pet! ({text1} G)", "🐾 Débloque ton familier ! ({text1} G)" },
 		{ "Slots {number1} / {number2}   (💰 {text3} G · 🔷 {number4})", "Emplacements {number1} / {number2}   (💰 {text3} G · 🔷 {number4})" },
+		{ "Invite already sent to {text1}", "Invitation déjà envoyée à {text1}" },
 		{ "👀 [{text1}] 5-second preview!", "👀 [{text1}] Aperçu de 5 secondes !" },
 		{ "💤 Idle income  +{text1} G/sec", "💤 Revenu d'inactivité  +{text1} or/s" },
 		{ "{text1} is already in a party", "{text1} est déjà dans un groupe" },
