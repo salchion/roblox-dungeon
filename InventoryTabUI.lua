@@ -335,40 +335,13 @@ local function buildInventoryTab(state)
 	local MAIN_H, LEFT_W, RIGHT_W = 424, 208, 294 -- (다크 포지 시안 A: 208 + 308 + 294 + 간격 16 = 826. 가방 타일 52px 5열)
 	-- 다음에 할 일 한 줄: 무엇을 하면 좋은지 바로 알려 주고 버튼 하나로 한다 (화면이 복잡해서 뭘 해야 할지 몰랐다)
 	do
-		local tip, tipItem, tipColor -- (긴 문장 대신 짧은 배지 + [끼기] 하나)
-		local function slotName(key) return Config.GetGearSlot(key) and Config.GetGearSlot(key).Name or key end
-		-- (11-23) 배지도 상세 창 · [⚡ 최강 장착] 과 같은 기준 하나: 점수 비교가 아니라 그 장비를 끼면 실제로 오르는 ⚡ 전투력(서버 PowerPreview).
-		--   정확한 미리보기가 아직 없으면(로딩 중 · 상위 50 밖) 점수로 어림해 "더 강하다" 고 말하지 않는다. 그때는 서버가 계산한 state.Better 만 말한다.
-		local bestUp, bestGain = nil, 0
-		local setPick, setTier = nil, 0
+		-- (11-23) [⚡ 자동 장착] 옆 +N 은 상세 창과 같은 기준: 그 장비를 끼면 실제로 오르는 ⚡ 전투력(서버 PowerPreview). 정확한 값이 없으면(로딩 중 · 상위 50 밖) 세지 않는다
+		local bestGain = 0
 		for _, item in ipairs(bag) do
-			local current = equipped[item.Slot]
-			if not current then
-				if not tip then
-					tip = string.format("Empty %s slot", slotName(item.Slot))
-					tipItem, tipColor = item, Color3.fromRGB(255, 196, 90)
-				end
-			else
+			if equipped[item.Slot] then
 				local after, base, exact = powerIf(item)
-				local gain = after - base
-				if exact and gain > bestGain then bestUp, bestGain = item, gain end
-				if item.Set and Config.Sets[item.Set] and current.Set ~= item.Set and gain >= 0 then -- (세트 안내도 ⚡ 가 떨어지지 않을 때만: [⚡ 최강 장착] 과 모순 없이)
-					local afterPieces = (setCounts[item.Set] or 0) + 1
-					local tierNow = (afterPieces >= 3 and 3) or (afterPieces >= 2 and 2) or 0
-					if tierNow > 0 and tierNow > setTier then setPick, setTier = item, tierNow end
-				end
+				if exact and after - base > bestGain then bestGain = after - base end
 			end
-		end
-		if not tip and bestUp then
-			tip = string.format("▲ Stronger %s", slotName(bestUp.Slot))
-			tipItem, tipColor = bestUp, Color3.fromRGB(120, 255, 140)
-		elseif not tip and setPick then
-			local def = Config.Sets[setPick.Set]
-			tip = string.format("🧩 %s %d/3", def.Name, setTier)
-			tipItem, tipColor = setPick, def.Color
-		elseif not tip then -- 한 부위 교체로는 안 오르지만 서버가 더 좋은 조합을 찾았을 때: [⚡ 최강 장착] 이 초록이면 이 배지도 같이 말한다
-			tip = state.Better and "🌟 Better combo" or "✔ Currently worn"
-			tipColor = state.Better and Color3.fromRGB(255, 210, 100) or nil
 		end
 		-- 지금 빌드 띠: 세트 조합 이름 + 켜진 세트 + 전투력 + 추천 한 가지 (버튼 하나)
 		local ranked = {}
