@@ -439,7 +439,8 @@ do
 		if f then
 			f.Size = UDim2.fromScale(ratio, 1)
 			f.BackgroundColor3 = fill.BackgroundColor3
-			feet:FindFirstChild("HP", true).Text = text.Text
+			local hpLabel = feet:FindFirstChild("HP", true) -- (12-05) 없을 때 nil 오류 방지
+			if hpLabel then hpLabel.Text = text.Text end
 		end
 		-- 상태이상 칩 + 몸에 붙는 불꽃 (남은 시간을 같이 보여 준다)
 		if statusChips then
