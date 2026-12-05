@@ -169,7 +169,8 @@ end)
 -- 플레이어
 ------------------------------------------------------------
 local function onCharacterAdded(player, character)
-	local humanoid = character:WaitForChild("Humanoid")
+	local humanoid = character:WaitForChild("Humanoid", 15) -- (12-05) 시간 제한: 캐릭터가 바로 지워지면(퇴장 / 즉시 리스폰) 영원히 기다리는 스레드가 남았다
+	if not humanoid or not character.Parent then return end
 	task.spawn(function() -- 로블록스 기본 자연 회복(매초 최대 체력 1%) 끄기: 필드 / 던전에서 체력이 저절로 차서 긴장감이 없었다. 마을 회복은 아래 반복문이 한다
 		local regen = character:WaitForChild("Health", 5)
 		if regen and regen:IsA("Script") then regen:Destroy() end
@@ -270,7 +271,7 @@ local function onCharacterAdded(player, character)
 		end
 	end)
 
-	character:WaitForChild("Head")
+	if not character:WaitForChild("Head", 15) or not player.Parent then return end -- (12-05) 시간 제한 (위와 같은 이유)
 	Weapon.Refresh(player)
 	Meta.RefreshPetModel(player)
 	task.wait(0.2) -- 몸 부위가 다 붙은 뒤 장비 외형을 씌운다

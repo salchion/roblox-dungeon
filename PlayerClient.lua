@@ -1799,7 +1799,7 @@ local function slide()
 end
 
 player.CharacterAdded:Connect(function(character)
-	character:WaitForChild("Humanoid")
+	if not character:WaitForChild("Humanoid", 15) then return end -- (12-05) 시간 제한
 	applySpeed()
 	sliding = false
 end)
