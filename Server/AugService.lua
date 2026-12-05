@@ -268,6 +268,7 @@ Remotes.Aug.OnServerEvent:Connect(function(player, action, a, b)
 	if not rift then return end
 	if action == "PrefSet" then -- 🎯 던전 선호 세트 (0 = 없음 = 지금처럼 무작위)
 		local z = tonumber(a) and math.floor(a) or 0
+		if z ~= z then return end -- (12-05 감사) NaN 거부 (아래 범위 비교를 모두 통과해 저장됐다)
 		if z ~= 0 and (z < 1 or z > Config.Field.ZoneCount or z > (player:GetAttribute("ClearedZone") or 0)) then return end
 		rift.PrefSet = z
 		player:SetAttribute("AugPrefSet", z)
@@ -275,7 +276,7 @@ Remotes.Aug.OnServerEvent:Connect(function(player, action, a, b)
 	end
 	if action == "Slot" then -- 칸 a 에 효과 b 넣기 (b = 0 이면 비우기). 다른 칸에 있던 같은 효과는 그 칸에서 빠진다
 		local i, z = tonumber(a), tonumber(b)
-		if not i or not z then return end
+		if not i or not z or i ~= i or z ~= z then return end -- (12-05 감사) NaN 거부
 		i, z = math.floor(i), math.floor(z)
 		if i < 1 or i > S.Count or z < 0 or z > ZONES then return end
 		migrate(player, rift)

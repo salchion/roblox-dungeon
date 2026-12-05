@@ -708,7 +708,7 @@ end
 
 local function setPetColor(player, index)
 	local state = states[player]
-	if not state or not state.Pet.Unlocked or typeof(index) ~= "number" then return end
+	if not state or not state.Pet.Unlocked or typeof(index) ~= "number" or index ~= index then return end -- (12-05 감사) NaN 거부
 	state.Pet.Color = math.clamp(math.floor(index), 1, #Config.Pet.Colors)
 	Meta.RefreshPetModel(player)
 	Meta.Push(player)

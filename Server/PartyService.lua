@@ -94,6 +94,10 @@ function Party.Invite(inviter, target)
 	end
 
 	invites[target] = invites[target] or {}
+	if (invites[target][inviter] or 0) > os.clock() then -- (12-05 감사) 아직 안 끝난 초대가 있으면 다시 보내지 않는다 (상대 화면에 초대 창을 연달아 띄우는 것 방지)
+		notify(inviter, "Invite already sent to " .. target.DisplayName .. ".")
+		return
+	end
 	invites[target][inviter] = os.clock() + Config.Party.InviteTimeout
 	Remotes.Party:FireClient(target, "Invite", inviter.UserId, inviter.DisplayName)
 	notify(inviter, "Invite sent to " .. target.DisplayName .. ".")

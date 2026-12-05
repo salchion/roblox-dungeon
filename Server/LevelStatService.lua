@@ -177,7 +177,7 @@ Remotes.LevelStat.OnServerEvent:Connect(function(player, action, key, amount)
 		if action == "PReset" then
 			for _, k in ipairs(PG.Order) do paragon.Stats[k] = 0 end
 		elseif typeof(key) == "string" and PG[key] and table.find(PG.Order, key) then
-			amount = typeof(amount) == "number" and math.clamp(math.floor(amount), 1, 99) or 1
+			amount = (typeof(amount) == "number" and amount == amount) and math.clamp(math.floor(amount), 1, 99) or 1 -- (12-05 감사) NaN 이면 1
 			if action == "PAdd" then
 				local left = paragon.Earned - paragonSpent(paragon)
 				paragon.Stats[key] += math.min(amount, math.max(0, left), PG.Cap[key] - paragon.Stats[key])
@@ -207,7 +207,7 @@ Remotes.LevelStat.OnServerEvent:Connect(function(player, action, key, amount)
 	elseif action == "Reset" then
 		for _, k in ipairs(LS.Order) do stats[k] = 0 end
 	elseif (action == "Add" or action == "Sub") and typeof(key) == "string" and LS[key] and table.find(LS.Order, key) then
-		amount = typeof(amount) == "number" and math.clamp(math.floor(amount), 1, 99) or 1
+		amount = (typeof(amount) == "number" and amount == amount) and math.clamp(math.floor(amount), 1, 99) or 1 -- (12-05 감사) NaN 이면 1
 		if action == "Add" then
 			local left = totalPoints(player, rift) - spent(stats)
 			local gained = math.min(amount, math.max(0, left), LS.Cap[key] - stats[key]) -- 한 스탯의 한계를 넘지 않는다

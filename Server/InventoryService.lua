@@ -918,7 +918,7 @@ end
 
 function Inventory.SetAutoScrap(player, rarity)
 	local state = states[player]
-	if not state then return end
+	if not state or typeof(rarity) ~= "number" or rarity ~= rarity then return end -- (12-05 감사) NaN 은 clamp 를 그대로 통과해 저장값이 깨진다
 	state.AutoScrap = math.clamp(math.floor(rarity), 0, SMART)
 	Inventory.Push(player)
 end
