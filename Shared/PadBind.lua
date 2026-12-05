@@ -60,7 +60,14 @@ function PadBind.Attach(api)
 	PadBind.Bind("PadAuto", Enum.KeyCode.ButtonR1, api.ToggleAuto)                  -- 자동 공격 (R)
 	PadBind.Bind("PadDash", Enum.KeyCode.ButtonX, api.Dash)                        -- 대시 (Q)
 	PadBind.Bind("PadBloom", Enum.KeyCode.ButtonY, function() api.UseSkill("Spirit") end) -- 블레이드 블룸 (F)
-	PadBind.Bind("PadDeadeye", Enum.KeyCode.ButtonB, function() api.UseSkill("Ult") end)  -- 데드아이 (V)
+	-- 데드아이 (V). (12-05) 큰 창이 열려 있으면 B 는 "창 닫기"(콘솔 관례: B = 뒤로): 예전엔 창이 열리면 패드 입력을 막아 B 로 닫을 수 없었다
+	PadBind.Bind("PadDeadeye", Enum.KeyCode.ButtonB, function()
+		if player:GetAttribute("ModalOpen") == true then
+			if api.CloseWindows then api.CloseWindows() end
+		elseif player:GetAttribute("IntroPlaying") ~= true then
+			api.UseSkill("Ult")
+		end
+	end, nil, { AllowModal = true })
 	PadBind.Bind("PadHeal", Enum.KeyCode.ButtonL1, function() api.UseSkill("Heal") end)   -- 응급 치료 (C)
 	-- 메뉴는 창이 열려 있어도 받는다 (콘솔에서 같은 버튼으로 닫을 수 있어야 한다)
 	PadBind.Bind("PadMenu", Enum.KeyCode.DPadUp, api.Menu, nil, { AllowModal = true })

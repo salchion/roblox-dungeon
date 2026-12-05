@@ -18,6 +18,7 @@ DevForum 피드백(@PennyMcDev: 키보드 전용 조작)에 맞춰 콘솔 · 게
 | 응급 치료 | C | **ButtonL1** | LB | L1 |
 | 메뉴 열기 / 닫기 | I · B | **DPadUp** | ↑ | ↑ |
 | 도움말 / 설정 열기 / 닫기 | H | **ButtonSelect** | View | Share |
+| 열린 창 닫기 (창이 열려 있을 때만, 아니면 데드아이) | 창의 닫기 버튼 | **ButtonB** | B | ○ |
 | 스탯 창 | T | **DPadDown** | ↓ | ↓ |
 | 무기 이전 / 다음 | 1 ~ 0 | **DPadLeft / DPadRight** | ← / → | ← / → |
 | 세트 효과 창 | Y | **ButtonL2** | LT | L2 |

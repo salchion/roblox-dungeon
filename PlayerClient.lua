@@ -3443,5 +3443,19 @@ end
 -- (12-04) 게임패드 / 콘솔 조작 (배치표 = Shared/PadBind.lua · Docs/PAD_CONTROLS.md)
 require(ReplicatedStorage:WaitForChild("PadBind")).Attach({
 	Settings = settings, Attack = attack, ToggleAuto = toggleAuto, Dash = slide, UseSkill = useSkill, Menu = toggleMenu, Help = function() toggleHelp() end,
+	CloseWindows = function() -- (12-05 패드 B) 열린 큰 창을 모두 닫는다: 메뉴 / 강화 / 장비 / 워프 / 설정 + 다른 스크립트의 창 (MenuDock 의 닫기와 같은 방식)
+		for _, panel in ipairs({ menuPanel, enhancePanel, gearPanel, warpPanel, gui:FindFirstChild("HelpPanel") }) do
+			if panel and panel.Visible then panel.Visible = false end
+		end
+		for _, name in ipairs({ "PetGui", "ShopGui", "LevelStatGui", "CodexGui", "AugGui", "OddsGui", "TowerGui", "DepthGui" }) do
+			local g = playerGui:FindFirstChild(name)
+			if g then
+				for _, child in ipairs(g:GetChildren()) do
+					if child:IsA("Frame") and child.Visible and (child.Size.Y.Offset >= 300 or child.Size.Y.Scale >= 0.4) then child.Visible = false end
+				end
+			end
+		end
+		pcall(function() game:GetService("GuiService").SelectedObject = nil end) -- (닫힌 창 안의 버튼에 패드 선택이 남아 다음 입력을 먹지 않게)
+	end,
 })
 end
