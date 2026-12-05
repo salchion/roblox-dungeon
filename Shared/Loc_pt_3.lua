@@ -4,6 +4,10 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Golden Hunter   Title 『Lucky Hunter』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: {number4} G", "Caçador Dourado - Título 『Caçador Sortudo』\nDerrote {number1} Goblins Dourados\n{number2} / {number3} Recompensa: {number4} G" },
+		{ "💰 You have {number1} G left! Upgrade your weapon at the town anvil to get much stronger", "💰 Você ainda tem {number1} G! Melhore sua arma na bigorna da cidade para ficar muito mais forte" },
+		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Efeito de conjunto da Zona {number1} · Teste Nv.3 — só nesta masmorra. Fique de olho no combate!" },
+		{ "Golden Thief   Title 『Golden Thief』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: 🎫 {number4}", "Ladrão Dourado - Título 『Ladrão Dourado』\nDerrote {number1} Goblins Dourados\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "✨ Stat points +{number1}! {number2} unspent (press T to raise move speed / range / double shot)", "✨ Pontos de atributo +{number1}! {number2} não gastos (pressione T para aumentar velocidade de movimento / alcance / tiro duplo)" },
 		{ "Abyss Conqueror   Title 『Abyss Conqueror』\nClear field zone {number1}\n{number2} / {number3}   Reward: 🎫 {number4}", "Conquistador do Abismo - Título 『Conquistador do Abismo』\nLimpar zona de campo {number1}\n{number2} / {number3} Recompensa: 🎫 {number4}" },
 		{ "Sets obtained {number1} / {number2}  ·  Monsters / lord of that zone drop them at a set rate", "Conjuntos obtidos {number1} / {number2}  ·  Monstros / senhor dessa zona os soltam com certa taxa" },
@@ -632,6 +636,7 @@ return {
 		{ "Arcane Era +{number1}", "Era Arcano +{number1}" },
 		{ "Golden Era +{number1}", "Era Dourado +{number1}" },
 		{ "Frozen Era +{number1}", "Era Congelado +{number1}" },
+		{ "Dragon Era +{number1}", "Era do dragão +{number1}" },
 		{ "Mythic Era +{number1}", "Era Mítico +{number1}" },
 		{ "Recommended {number1}", "Recomendado {number1}" },
 		{ "Next: floor {number1}", "Próximo: andar {number1}" },
@@ -934,6 +939,7 @@ return {
 		{ "🚪 {text1} left", "🚪 {text1} saiu" },
 		{ "Arcane {text1}", "Arcano {text1}" },
 		{ "Desert {text1}", "Deserto {text1}" },
+		{ "Dragon {text1}", "Dragão {text1}" },
 		{ "Forest {text1}", "Floresta {text1}" },
 		{ "Frozen {text1}", "Congelado {text1}" },
 		{ "Golden {text1}", "Dourado {text1}" },

@@ -4,6 +4,9 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "Abyss Conqueror   Title 『Abyss Conqueror』\nClear field zone {number1}\n{number2} / {number3}   Reward: 🎫 {number4}", "Abgrund-Eroberer Titel 『Abgrund-Eroberer』\nFeldzone {number1} löschen\n{number2} / {number3} Belohnung: 🎫 {number4}" },
+		{ "Sets obtained {number1} / {number2}  ·  Monsters / lord of that zone drop them at a set rate", "Erhaltene Sets {number1} / {number2}  ·  Monster / Lord dieser Zone lassen sie mit einer bestimmten Rate fallen" },
+		{ "🔒 Defeat the Lord of Zone {number1} first — only then will the portal open for you.", "🔒 Besiege zuerst den Lord von Zone {number1} – erst dann öffnet sich das Portal für dich." },
 		{ "💰 A Golden Goblin appeared in Zone {number1} · Meadow! Catch it for a jackpot! ({number2}s)", "💰 Ein goldener Goblin ist in Zone {number1} · Wiese aufgetaucht! Fange ihn für einen Jackpot! ({number2}s)" },
 		{ "Allocate Stats\nSpend {number1} stat points (T key / Stats button)\n{number2} / {number3}   Reward: {number4} G", "Statistiken zuweisen\nGib {number1} Statistikpunkte aus (T-Taste / Statistik-Button)\n{number2} / {number3} Belohnung: {number4} G" },
 		{ "Skilled Warrior   Title 『Veteran』\nReach character level {number1}\n{number2} / {number3}   Reward: 🎫 {number4}", "Geschickter Krieger Titel 『Veteran』\nErreiche Charakterstufe {number1}\n{number2} / {number3} Belohnung: 🎫 {number4}" },
@@ -626,6 +629,7 @@ return {
 		{ "◆ XP Gain +{number1}%", "◆ EP-Gewinn +{number1}%" },
 		{ "Arcane Era +{number1}", "Arkan-Ära +{number1}" },
 		{ "Frozen Era +{number1}", "Gefroren-Ära +{number1}" },
+		{ "Dragon Era +{number1}", "Drachenzeitalter +{number1}" },
 		{ "Mythic Era +{number1}", "Mythisch-Ära +{number1}" },
 		{ "Recommended {number1}", "Empfohlen {number1}" },
 		{ "Next: floor {number1}", "Nächste: Etage {number1}" },
@@ -929,6 +933,7 @@ return {
 		{ "🚪 {text1} left", "🚪 {text1} hat verlassen" },
 		{ "Arcane {text1}", "Arkan {text1}" },
 		{ "Desert {text1}", "Wüste {text1}" },
+		{ "Dragon {text1}", "Drachen-{text1}" },
 		{ "Forest {text1}", "Wald {text1}" },
 		{ "Frozen {text1}", "Gefroren {text1}" },
 		{ "Meadow {text1}", "Wiese {text1}" },

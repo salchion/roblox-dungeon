@@ -614,7 +614,7 @@
 2646¦司令官 {text1}¦Kommandant {text1}¦Commandant {text1}¦Comandante {text1}¦Comandante {text1}¦指挥官 {text1}¦지휘관 {text1}
 2647¦ダーク {text1}¦Dunkel {text1}¦Ténèbres {text1}¦Oscuro {text1}¦Sombrio {text1}¦暗黑 {text1}¦어둠 {text1}
 2648¦砂漠 {text1}¦Wüste {text1}¦Désert {text1}¦Desierto {text1}¦Deserto {text1}¦沙漠 {text1}¦사막 {text1}
-2649¦¦¦¦¦¦¦용 {text1}
+2649¦ドラゴン {text1}¦Drachen-{text1}¦Dragon {text1}¦Dragón {text1}¦Dragão {text1}¦龙之{text1}¦용 {text1}
 2650¦森 {text1}¦Wald {text1}¦Forêt {text1}¦Bosque {text1}¦Floresta {text1}¦森林 {text1}¦숲 {text1}
 2651¦凍結 {text1}¦Gefroren {text1}¦Gelé {text1}¦Congelado {text1}¦Congelado {text1}¦冻结 {text1}¦빙결 {text1}
 2652¦巨大 {text1}¦Riese {text1}¦Géant {text1}¦Gigante {text1}¦Gigante {text1}¦巨型 {text1}¦거인 {text1}
@@ -653,7 +653,7 @@
 2685¦凍結時代 +{number1}¦Gefroren-Ära +{number1}¦Ère Gelé +{number1}¦Era Congelado +{number1}¦Era Congelado +{number1}¦冻结 时代 +{number1}¦빙결 시대 +{number1}
 2686¦雷時代 +{number1}¦Blitz-Ära +{number1}¦Ère Foudre +{number1}¦Era Rayo +{number1}¦Era Raio +{number1}¦闪电 时代 +{number1}¦번개 시대 +{number1}
 2687¦ダーク時代 +{number1}¦Dunkel-Ära +{number1}¦Ère Ténèbres +{number1}¦Era Oscuro +{number1}¦Era Sombrio +{number1}¦暗黑 时代 +{number1}¦어둠 시대 +{number1}
-2688¦¦¦¦¦¦¦용 시대 +{number1}
+2688¦ドラゴン時代 +{number1}¦Drachenzeitalter +{number1}¦Ère du dragon +{number1}¦Era del dragón +{number1}¦Era do dragão +{number1}¦龙之时代 +{number1}¦용 시대 +{number1}
 2689¦ミシック時代 +{number1}¦Mythisch-Ära +{number1}¦Ère Mythique +{number1}¦Era Mítico +{number1}¦Era Mítico +{number1}¦神话 时代 +{number1}¦신화 시대 +{number1}
 2690¦[コモン] {text1}¦[Gewöhnlich] {text1}¦[Commun] {text1}¦[Común] {text1}¦[Comum] {text1}¦[普通] {text1}¦[일반] {text1}
 2691¦[レア] {text1}¦[Selten] {text1}¦¦[Raro] {text1}¦[Raro] {text1}¦[稀有] {text1}¦[레어] {text1}

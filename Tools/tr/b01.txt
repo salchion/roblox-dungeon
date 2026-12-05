@@ -73,11 +73,11 @@
 202¦ゴールドで買えるポイントをすべて購入しました！¦Du hast alle mit Gold kaufbaren Punkte gekauft!¦Vous avez acheté tous les points disponibles avec de l'or !¦¡Compraste todos los puntos disponibles con oro!¦Você comprou todos os pontos disponíveis com ouro!¦你已买完所有可用金币购买的点数!
 203¦✨ ステータスポイント +{number1}！未使用 {number2}(Tキーで移動速度/射程/ダブルショットを上げられます)¦✨ Statuspunkte +{number1}! {number2} unverteilt (drücke T, um Lauftempo / Reichweite / Doppelschuss zu erhöhen)¦✨ Points de stats +{number1} ! {number2} non dépensés (appuyez sur T pour augmenter la vitesse / portée / tir double)¦✨ ¡Puntos de estadística +{number1}! {number2} sin gastar (pulsa T para subir velocidad de movimiento / alcance / disparo doble)¦✨ Pontos de atributo +{number1}! {number2} não gastos (pressione T para aumentar velocidade de movimento / alcance / tiro duplo)¦✨ 属性点 +{number1}!还有 {number2} 点未使用(按 T 提升移动速度/射程/双重射击)
 204¦💰 ステータスポイントを+1購入しました！({number1} / {number2})¦💰 +1 Statuspunkt gekauft! ({number1} / {number2})¦💰 +1 point de stats acheté ! ({number1} / {number2})¦💰 ¡Compraste +1 punto de estadística! ({number1} / {number2})¦💰 Comprou +1 ponto de atributo! ({number1} / {number2})¦💰 购买了 +1 属性点!({number1} / {number2})
-205¦¦¦¦¦¦
-206¦¦¦¦¦¦
+205¦石炭¦Kohle¦Charbon¦Carbón¦Carvão¦煤炭¦
+206¦木箱¦Kiste¦Caisse¦Caja¦Caixa¦木箱¦
 207¦鍛冶場¦Schmiede¦Forge¦Forja¦Forja¦铁匠铺
 208¦丘¦Hügel¦Colline¦Colina¦Colina¦山丘
-209¦¦¦¦¦¦
+209¦インゴット¦Barren¦Lingot¦Lingote¦Lingote¦锭¦
 210¦市場¦Markt¦Marché¦Mercado¦Mercado¦市场
 211¦広場¦Platz¦Place¦Plaza¦Praça¦广场
 212¦工房¦Werkstatt¦Atelier¦Taller¦Oficina¦工坊
@@ -125,24 +125,24 @@
 254¦🛍 購入完了:¦🛍 Kauf abgeschlossen:¦🛍 Achat terminé :¦🛍 Compra completada:¦🛍 Compra concluída:¦🛍 购买完成:
 255¦🧪 [Studioテスト付与]¦🧪 [Studio-Testgabe]¦🧪 [Don de test Studio]¦🧪 [Concesión de prueba de Studio]¦🧪 [Concessão de teste do Studio]¦🧪 [Studio 测试发放]
 256¦¦¦¦¦¦
-257¦¦¦¦¦¦
-258¦¦¦¦¦¦
-259¦¦¦¦¦¦
+257¦バースト¦Salve¦Rafale¦Ráfaga¦Rajada¦连发¦
+258¦突進¦Ansturm¦Charge¦Carga¦Investida¦冲锋¦
+259¦突進イノシシ¦Angriffseber¦Sanglier chargeur¦Jabalí embestidor¦Javali investidor¦冲锋野猪¦
 260¦色¦Farbe¦Couleur¦Color¦Cor¦颜色
-261¦¦¦¦¦¦
-262¦¦¦¦¦¦
-263¦¦¦¦¦¦
-264¦¦¦¦¦¦
+261¦爆発¦Explosion¦Explosion¦Explosión¦Explosão¦爆炸¦
+262¦扇形¦Fächer¦Éventail¦Abanico¦Leque¦扇形¦
+263¦重撃¦Schwer¦Lourd¦Pesado¦Pesado¦重击¦
+264¦浮遊¦Schweben¦Vol stationnaire¦Flotar¦Pairar¦悬浮¦
 265¦¦¦¦¦¦
-266¦¦¦¦¦¦
-267¦¦¦¦¦¦
-268¦¦¦¦¦¦
+266¦迫撃砲¦Mörser¦Mortier¦Mortero¦Morteiro¦迫击炮¦
+267¦ラッシュ¦Ansturm¦Ruée¦Embestida¦Investida¦突袭¦
+268¦盾の騎士¦Schildritter¦Chevalier au bouclier¦Caballero de escudo¦Cavaleiro do escudo¦盾牌骑士¦
 269¦¦¦¦¦¦
-270¦¦¦¦¦¦
-271¦¦¦¦¦¦
-272¦¦¦¦¦¦
+270¦叩きつけ¦Hieb¦Frappe¦Golpe¦Golpe¦重砸¦
+271¦唾吐き¦Spucken¦Crachat¦Escupitajo¦Cuspe¦喷吐¦
+272¦分裂¦Teilung¦Division¦División¦Divisão¦分裂¦
 273¦¦¦¦¦¦
-274¦¦¦¦¦¦
+274¦剣¦Schwert¦Épée¦Espada¦Espada¦剑¦
 275¦NEAR MISS！ x{number1}¦NEAR MISS! x{number1}¦NEAR MISS ! x{number1}¦¡NEAR MISS! x{number1}¦NEAR MISS! x{number1}¦NEAR MISS! x{number1}
 276¦があなたの招待を断りました。¦hat deine Einladung abgelehnt.¦a refusé votre invitation.¦rechazó tu invitación.¦recusou seu convite.¦拒绝了你的邀请。
 277¦はすでにパーティーに参加しています。¦ist bereits in einer Gruppe.¦est déjà dans un groupe.¦ya está en un grupo.¦já está em um grupo.¦已在队伍中。
@@ -156,5 +156,5 @@
 285¦ロビーにいるプレイヤーだけを招待できます。¦Du kannst nur Spieler einladen, die in der Lobby sind.¦Vous ne pouvez inviter que les joueurs qui sont dans le hall.¦Solo puedes invitar a jugadores que estén en el lobby.¦Você só pode convidar jogadores que estejam no lobby.¦只能邀请在大厅中的玩家。
 286¦ダンジョン内にいるパーティーメンバーはキックできません。¦Du kannst kein Gruppenmitglied rauswerfen, das in einem Dungeon ist.¦Vous ne pouvez pas exclure un membre du groupe qui est dans un donjon.¦No puedes expulsar a un miembro del grupo que está en una mazmorra.¦Você não pode expulsar um membro do grupo que está em uma masmorra.¦无法踢出正在地下城中的队员。
 287¦パーティーから追放されました。¦Du wurdest aus der Gruppe geworfen.¦Vous avez été exclu du groupe.¦Te expulsaron del grupo.¦Você foi expulso do grupo.¦你被踢出了队伍。
-288¦¦¦¦¦¦
-289¦¦¦¦¦¦
+288¦ドラゴン¦Drache¦Dragon¦Dragón¦Dragão¦龙¦
+289¦キツネ¦Fuchs¦Renard¦Zorro¦Raposa¦狐狸¦

@@ -2,6 +2,12 @@
 -- 자동 생성 파일: Tools/build_loc.py 가 Tools/loc_table.csv (+ 우리 사전) 에서 만든다. 직접 고치지 않는다.
 return {
 	exact = {
+		["💡 Every player faces the same bosses, so gear and level decide your score. Dash through shots for NEAR MISS, and aim at the yellow weak-spot orb (x3 damage)."] = "💡 Alle Spieler treffen dieselben Bosse, also entscheiden Ausrüstung und Stufe über deine Punktzahl. Dashe durch Schüsse für NEAR MISS und ziele auf die gelbe Schwachstellen-Kugel (x3 Schaden).",
+		["Activation"] = "Aktivierung",
+		["ROAAAR!"] = "ROOOAAR!",
+		["\"I will wait at the end of the 8th land\""] = "„Ich werde am Ende des 8. Landes warten“",
+		["...How dare you."] = "… Wie kannst du es wagen.",
+		["...Impossible. You... have surpassed me. The world is yours."] = "… Unmöglich. Du … hast mich übertroffen. Die Welt gehört dir.",
 		["...Listen. Beneath this world, a rift is opening. The seals I held are breaking. Bosses will come, one after another... Show me how long you can stand."] = "… Hör zu. Unter dieser Welt öffnet sich ein Riss. Die Siegel, die ich hielt, brechen. Die Bosse werden nacheinander kommen … Zeig mir, wie lange du standhältst.",
 		["...Not bad. But I am only getting started."] = "… Nicht schlecht. Aber ich fange gerade erst an.",
 		["...You defeated my servants. Impressive. Now I shall face you myself."] = "… Du hast meine Diener besiegt. Beeindruckend. Nun werde ich dir selbst gegenübertreten.",
@@ -152,6 +158,7 @@ return {
 		["Enhances"] = "Verbessert",
 		["Equipped"] = "Ausgerüstet",
 		["Gear upgrades are only available in the lobby."] = "Ausrüstungsverbesserungen sind nur in der Lobby möglich.",
+		["Volcano"] = "Vulkan",
 		["Rusty Tome"] = "Rostiges Buch",
 		["Steel Tome"] = "Stahl-Buch",
 		["Arcane Grimoire"] = "Arkanes Grimoire",
@@ -544,7 +551,6 @@ return {
 		["Arrows fly far and true: steady shots from a distance"] = "Pfeile fliegen weit und genau: stetige Schüsse aus der Ferne",
 		["Big shells that burst into a small explosion around the impact (radius 7)"] = "Große Granaten, die beim Einschlag klein explodieren (Radius 7)",
 		["Slow but each bolt is powerful"] = "Langsam, aber jeder Bolzen ist stark",
-		["Charging Boar"] = "Angriffseber",
 		["Every kill shortens all skill cooldowns by 0.4s"] = "Jeder Kill verkürzt alle Skill-Abklingzeiten um 0,4 s",
 		["Every 10 kills unleash a Slaughter Wave around you (300% damage)"] = "Alle 10 Kills entfesselst du eine Schlachtwelle um dich (300 % Schaden)",
 		["Kills sometimes drop a Lucky Star: Luck +150% for 5s · XP +30%"] = "Kills lassen manchmal einen Glücksstern fallen: Glück +150 % für 5 s · EP +30 %",
@@ -1105,10 +1111,7 @@ return {
 		["Press X to dash through bullets. Close shaves give a bonus!"] = "Drücke X, um durch Kugeln zu sprinten. Knappe Ausweichmanöver geben einen Bonus!",
 		["Surrounded? Press Y!"] = "Umzingelt? Drücke Y!",
 		["Bow"] = "Bogen",
-		["Mortar"] = "Mörser",
 		["Crossbow"] = "Armbrust",
-		["Bomb"] = "Bombe",
-		["Volcano"] = "Vulkan",
 		["Tap 💨 to dash! Narrowly dodge enemy bullets to stack attack power"] = "Tippe auf 💨 zum Sprinten! Knappe Ausweichmanöver stapeln Angriffskraft",
 		["Press X to dash! Narrowly dodge enemy bullets to stack attack power"] = "Drücke X zum Sprinten! Knappe Ausweichmanöver stapeln Angriffskraft",
 		["Tap AUTO to auto-aim at the nearest enemy"] = "Tippe auf AUTO, um automatisch auf den nächsten Gegner zu zielen",
@@ -1182,8 +1185,5 @@ return {
 		{ "Zone {number1} set effect · Trial Lv.3 — for this dungeon only. Watch for it in combat!", "Set-Effekt von Zone {number1} · Test Lv.3 — nur in diesem Dungeon. Achte im Kampf darauf!" },
 		{ "Golden Thief   Title 『Golden Thief』\nDefeat {number1} Golden Goblin(s)\n{number2} / {number3}   Reward: 🎫 {number4}", "Goldener Dieb Titel 『Goldener Dieb』\nBesiege {number1} goldene Goblins\n{number2} / {number3} Belohnung: 🎫 {number4}" },
 		{ "✨ Stat points +{number1}! {number2} unspent (press T to raise move speed / range / double shot)", "✨ Statuspunkte +{number1}! {number2} unverteilt (drücke T, um Lauftempo / Reichweite / Doppelschuss zu erhöhen)" },
-		{ "Abyss Conqueror   Title 『Abyss Conqueror』\nClear field zone {number1}\n{number2} / {number3}   Reward: 🎫 {number4}", "Abgrund-Eroberer Titel 『Abgrund-Eroberer』\nFeldzone {number1} löschen\n{number2} / {number3} Belohnung: 🎫 {number4}" },
-		{ "Sets obtained {number1} / {number2}  ·  Monsters / lord of that zone drop them at a set rate", "Erhaltene Sets {number1} / {number2}  ·  Monster / Lord dieser Zone lassen sie mit einer bestimmten Rate fallen" },
-		{ "🔒 Defeat the Lord of Zone {number1} first — only then will the portal open for you.", "🔒 Besiege zuerst den Lord von Zone {number1} – erst dann öffnet sich das Portal für dich." },
 	},
 }

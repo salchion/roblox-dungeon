@@ -4,6 +4,17 @@ return {
 	exact = {
 	},
 	templates = {
+		{ "✨ {number1}-piece set complete! {text2} {text3} Lv.{number4}", "✨ Set de {number1} pièces complet ! {text2} {text3} niv.{number4}" },
+		{ "{text1} {text2} Tier · {number3} bosses defeated", "{text1} palier {text2} · {number3} boss vaincus" },
+		{ "⏱ {text1} survived  ×  💥 {text2} damage", "⏱ {text1} survécu  ×  💥 {text2} dégâts" },
+		{ "▲ {number1} unspent (T)  ·  {text2} / {text3} XP", "▲ {number1} non dépensés (T)  ·  {text2} / {text3} XP" },
+		{ "+{number1} · next {text2} G · you have {text3} G", "+{number1} · prochain {text2} G · vous avez {text3} G" },
+		{ "{text1} New set from here: {text2} Set", "{text1} Nouveau set à partir d'ici : set {text2}" },
+		{ "(Recommended {text1} · Yours {text2})", "(Recommandé {text1} · Vous {text2})" },
+		{ "Open to earn the {text1} {text2} set!", "Ouvrez pour obtenir le set {text1} {text2} !" },
+		{ "{text1}  ·  next weapon: {text2} at +{number3}", "{text1}  ·  arme suivante : {text2} à +{number3}" },
+		{ "{text1} Set effect ON: 『{text2}』 Lv.{number3}", "{text1} Effet de set activé : 『{text2}』 Niv.{number3}" },
+		{ "{text1} {text2} set gear → open Gear", "{text1} Set {text2} → ouvrir l'équipement" },
 		{ "{text1} training started! ({text2})", "Entraînement {text1} commencé ! ({text2})" },
 		{ "⬆ Level Up  💰 {text1} G · ⏱ {text2}", "⬆ Niveau sup.  💰 {text1} G · ⏱ {text2}" },
 		{ "👹 Boss this run: {text1} — {text2}", "👹 Boss de cette partie : {text1} — {text2}" },

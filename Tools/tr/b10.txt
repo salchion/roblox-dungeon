@@ -33,7 +33,7 @@
 1712¦強化する¦Verbessert¦Améliore¦Mejora¦Melhora¦强化
 1713¦装備中¦Ausgerüstet¦Équipé¦Equipado¦Equipado¦已装备
 1714¦装備の強化はロビーでのみ行えます。¦Ausrüstungsverbesserungen sind nur in der Lobby möglich.¦Les améliorations d'équipement ne sont possibles que dans le hall.¦Las mejoras de equipo solo están disponibles en el lobby.¦As melhorias de equipamento só estão disponíveis no lobby.¦装备强化只能在大厅进行。
-1715¦¦¦¦¦¦
+1715¦火山¦Vulkan¦Volcan¦Volcán¦Vulcão¦火山¦
 1716¦ゾーン¦Zone¦Zone¦Zona¦Zona¦区域
 1717¦ゴールド¦Gold¦Or¦Oro¦Ouro¦金币
 1761¦錆びた魔導書¦Rostiges Buch¦Tome rouillé¦Tomo oxidado¦Tomo enferrujado¦生锈的魔导书

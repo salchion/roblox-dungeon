@@ -73,30 +73,30 @@
 72¦🧩 ゾーンのセット装備:¦🧩 Zonen-Set-Ausrüstung:¦🧩 Équipement de set de zone :¦🧩 Equipo de set de zona:¦🧩 Equipamento de conjunto da zona:¦🧩 区域套装装备:
 73¦1部位あたり({text1})¦pro Teil ({text1})¦par pièce ({text1})¦por pieza ({text1})¦por peça ({text1})¦每件({text1})
 74¦🧩 ゾーンのセット装備: フィールドゾーンのロードを倒すと解放¦🧩 Zonen-Set-Ausrüstung: Besiege einen Feld-Zonen-Lord zum Freischalten¦🧩 Équipement de set de zone : vainquez un seigneur de zone du terrain pour le débloquer¦🧩 Equipo de set de zona: derrota al señor de una zona del campo para desbloquearlo¦🧩 Equipamento de conjunto da zona: derrote um senhor de zona de campo para desbloquear¦🧩 区域套装装备:击败野外区域领主后解锁
-75¦¦¦¦¦¦
-76¦¦¦¦¦¦
-77¦¦¦¦¦¦
-78¦¦¦¦¦¦
-79¦¦¦¦¦¦
-80¦¦¦¦¦¦
-81¦¦¦¦¦¦
-82¦¦¦¦¦¦
-83¦¦¦¦¦¦
-84¦¦¦¦¦¦
-85¦¦¦¦¦¦
-86¦¦¦¦¦¦
-87¦¦¦¦¦¦
-88¦¦¦¦¦¦
-89¦¦¦¦¦¦
-90¦¦¦¦¦¦
-91¦¦¦¦¦¦
-92¦¦¦¦¦¦
-93¦¦¦¦¦¦
-94¦¦¦¦¦¦
-95¦¦¦¦¦¦
-96¦¦¦¦¦¦
-97¦¦¦¦¦¦
-98¦¦¦¦¦¦
+75¦ボール¦Kugel¦Boule¦Bola¦Bola¦弹球¦
+76¦ボルト¦Bolzen¦Carreau¦Virote¦Virote¦弩箭¦
+77¦爆弾¦Bombe¦Bombe¦Bomba¦Bomba¦炸弹¦
+78¦キャノン¦Kanone¦Canon¦Cañón¦Canhão¦加农炮¦
+79¦三日月¦Sichel¦Croissant¦Media luna¦Crescente¦新月¦
+80¦クリスタル¦Kristall¦Cristal¦Cristal¦Cristal¦水晶¦
+81¦ダーツ¦Pfeil¦Fléchette¦Dardo¦Dardo¦飞镖¦
+82¦炎¦Feuer¦Feu¦Fuego¦Fogo¦火焰¦
+83¦火炎放射器¦Flammenwerfer¦Lance-flammes¦Lanzallamas¦Lança-chamas¦火焰喷射器¦
+84¦光輪¦Heiligenschein¦Halo¦Halo¦Auréola¦光环¦
+85¦ミサイル¦Rakete¦Missile¦Misil¦Míssil¦导弹¦
+86¦ニードル¦Nadel¦Aiguille¦Aguja¦Agulha¦针¦
+87¦ピストル¦Pistole¦Pistolet¦Pistola¦Pistola¦手枪¦
+88¦レール¦Schiene¦Rail¦Riel¦Trilho¦轨道炮¦
+89¦リボルバー¦Revolver¦Revolver¦Revólver¦Revólver¦左轮手枪¦
+90¦ライフル¦Gewehr¦Fusil¦Rifle¦Rifle¦步枪¦
+91¦ロケット¦Rakete¦Roquette¦Cohete¦Foguete¦火箭¦
+92¦追尾弾¦Sucher¦Chercheur¦Buscador¦Buscador¦追踪弹¦
+93¦破片¦Splitter¦Éclat¦Fragmento¦Fragmento¦碎片¦
+94¦ドクロ¦Schädel¦Crâne¦Calavera¦Caveira¦骷髅¦
+95¦SMG¦MP¦SMG¦Subfusil¦Submetralhadora¦冲锋枪¦
+96¦スネーク¦Schlange¦Serpent¦Serpiente¦Serpente¦蛇¦
+97¦スナイパー¦Scharfschütze¦Sniper¦Francotirador¦Atirador¦狙击枪¦
+98¦槍¦Speer¦Lance¦Lanza¦Lança¦长矛¦
 99¦{number1}回の抽選完了！最高レア度: {text2}¦{number1} Ziehungen abgeschlossen! Beste Seltenheit: {text2}¦{number1} tirages effectués ! Meilleure rareté : {text2}¦¡{number1} tiradas hechas! Mejor rareza: {text2}¦{number1} sorteios feitos! Melhor raridade: {text2}¦已抽取 {number1} 次!最高稀有度:{text2}
 100¦強化{number1}回: 成功{number2} / 失敗{number3}  (ゴールド -{number4})¦{number1} Verbesserungen: {number2} Erfolg / {number3} Fehlschlag  (Gold -{number4})¦{number1} améliorations : {number2} réussies / {number3} échouées  (Or -{number4})¦{number1} mejoras: {number2} éxitos / {number3} fallos  (Oro -{number4})¦{number1} melhorias: {number2} sucessos / {number3} falhas  (Ouro -{number4})¦强化 {number1} 次:成功 {number2} / 失败 {number3}  (金币 -{number4})
 101¦オーラ¦Aura¦Aura¦Aura¦Aura¦光环
