@@ -115,6 +115,13 @@ function UI.Build(panel)
 	local selectedSlot, showLocked, preview, picked = 1, false, nil, nil -- (picked: 눌러서 고른 보석 = 위 소켓 중 넣을 칸을 고르는 중. 칸을 누를 때만 서버에 보낸다)
 	local refreshTargets, refreshInfo -- (아래에서 정의: 소켓 / 보석 / 빈 곳 버튼이 부른다) -- (preview: PC 마우스를 올린 보석 / 레벨 0 이라 못 넣는 보석의 설명을 설명 줄에. 누르면 바로 고른 칸에 들어간다)
 	local W = panel.Size.X.Offset > 0 and panel.Size.X.Offset or 1000
+	-- (12-05 4차) 좁은 세로 화면: AugClient 가 창 폭을 640~1000 으로 줄이면 소켓 간격 · 보석 칸 폭을 폭에 맞춘다 (W = 1000 이면 예전 좌표 그대로: 간격 300 · 칸 98 · 소켓 틀 260)
+	local function layoutFor(w)
+		local sp = math.min(300, w / 2 - 150)
+		return sp, math.min(98, math.floor((w - 130 - 56) / 8)), math.min(260, sp - 10) -- (간격, 보석 칸 폭(공격 8개 + 칸 사이 8 이 한 줄에), 소켓 틀 폭(옆 소켓 글자와 안 겹치게))
+	end
+	local SP, CELL_W, HOLDER_W = layoutFor(W)
+	local holders = {}
 
 	text({ Size = UDim2.new(0, 260, 0, 34), Position = UDim2.new(0, 20, 0, 10), Text = "🌟 Set Effects", TextSize = 22, Font = Enum.Font.GothamBlack, TextColor3 = CREAM, TextXAlignment = Enum.TextXAlignment.Left }, panel)
 	local resLabel = badge(panel, { Size = UDim2.new(0, 210, 0, 26), Position = UDim2.new(0, 196, 0, 14), Text = "", TextSize = 13, TextColor3 = Color3.fromRGB(143, 224, 255), BackgroundColor3 = Color3.fromRGB(16, 12, 22), Stroke = Color3.fromRGB(70, 60, 90) })
@@ -146,8 +153,9 @@ function UI.Build(panel)
 	local sockets = {}
 	local RING = 124
 	for i = 1, S.Count do
-		local cx = W / 2 + (i - 2) * 300
-		local holder = make("Frame", { Size = UDim2.new(0, 260, 0, 270), Position = UDim2.new(0, cx - 130, 0, 70), BackgroundTransparency = 1, ZIndex = 3 }, panel)
+		local cx = W / 2 + (i - 2) * SP
+		local holder = make("Frame", { Size = UDim2.new(0, HOLDER_W, 0, 270), Position = UDim2.new(0, cx - HOLDER_W / 2, 0, 70), BackgroundTransparency = 1, ZIndex = 3 }, panel)
+		holders[i] = holder
 		local glow = make("Frame", { Size = UDim2.new(0, RING + 26, 0, RING + 26), Position = UDim2.new(0.5, -(RING + 26) / 2, 0, -13), BackgroundTransparency = 0.6, BorderSizePixel = 0, ZIndex = 3 }, holder) -- (소켓 뒤 은은한 빛)
 		round(glow)
 		local ring, ringStroke, ringIcon = orb(holder, RING, { Position = UDim2.new(0.5, -RING / 2, 0, 0) })
@@ -228,6 +236,23 @@ function UI.Build(panel)
 		local empty = text({ Size = UDim2.new(0, 400, 0, 56), Text = "", TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Visible = false }, row)
 		rows[key] = { Row = row, Empty = empty }
 	end
+	-- 창 폭이 바뀌면(AugClient.fitPanel) 다시 배치한다: 소켓 틀 위치 · 폭, 이미 그려진 보석 칸 폭 (다음 새로 그리기도 CELL_W 를 쓴다)
+	function UI.Relayout()
+		local w = panel.Size.X.Offset > 0 and panel.Size.X.Offset or 1000
+		if w == W then return end
+		W = w
+		SP, CELL_W, HOLDER_W = layoutFor(W)
+		for i, holder in pairs(holders) do
+			local cx = W / 2 + (i - 2) * SP
+			holder.Size = UDim2.new(0, HOLDER_W, 0, 270)
+			holder.Position = UDim2.new(0, cx - HOLDER_W / 2, 0, 70)
+		end
+		for _, r in pairs(rows) do
+			for _, cell in ipairs(r.Row:GetChildren()) do
+				if cell:IsA("Frame") then cell.Size = UDim2.new(0, CELL_W, 0, 86) end
+			end
+		end
+	end
 	local lockRow = make("TextButton", { Size = UDim2.new(1, -40, 0, 26), Position = UDim2.new(0, 20, 0, 564), BackgroundTransparency = 1, Text = "", ZIndex = 4 }, panel)
 	make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, lockRow)
 	lockRow.Activated:Connect(function() showLocked = not showLocked UI.Refresh() end)
@@ -241,7 +266,7 @@ function UI.Build(panel)
 		local info = infoOf(z)
 		local level = attr("AugGearZ_" .. z) or 0
 		local def = isDefense(z)
-		local cell = make("Frame", { Size = UDim2.new(0, 98, 0, 86), BackgroundTransparency = 1, LayoutOrder = order, ZIndex = 4 }, parent)
+		local cell = make("Frame", { Size = UDim2.new(0, CELL_W, 0, 86), BackgroundTransparency = 1, LayoutOrder = order, ZIndex = 4 }, parent)
 		local o, stroke, icon, grad = orb(cell, 52, { Position = UDim2.new(0.5, -26, 0, 2) })
 		icon.Text = info.Icon
 		o.BackgroundColor3 = def and Color3.fromRGB(26, 52, 84) or Color3.fromRGB(96, 60, 30)

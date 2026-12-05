@@ -91,6 +91,7 @@ local panelScale = make("UIScale", { Scale = 1 }, panel) -- 작은 화면에서�
 -- (11-25 A-1) 폰은 MobileLayoutClient 가 AugGui 화면 전체에 MobileScale(가로 폰이면 0.55)을 한 번 더 건다.
 -- 그 위에서 창이 또 줄면 두 번 곱해져 0.3배까지 내려가 글씨를 못 읽었다: 화면 배율로 나눠서 "화면에 맞춘 크기"가 그대로 나오게 한다.
 local screenScale = 1
+local slotsApi = nil -- (아래 AugSlotsUI 가 만들어진 뒤 채운다: 창 폭이 바뀌면 안쪽을 다시 배치)
 local function readScreenScale()
 	local scale = gui:FindFirstChild("MobileScale")
 	screenScale = (scale and scale:IsA("UIScale") and scale.Scale > 0) and scale.Scale or 1
@@ -101,10 +102,13 @@ local function fitPanel()
 	readScreenScale()
 	local view = camera.ViewportSize
 	local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
-	local fit = math.clamp(math.min((view.X - 20) / PANEL_W, (view.Y - tl.Y - br.Y - 16) / PANEL_H), 0.45, 1)
+	-- (12-05 4차) 좁은 세로 화면(375 · 414 폭): 최소 배율 0.45 는 그대로 두고 창 폭 자체를 640~1000 으로 줄인다 (넓은 화면은 1000 그대로)
+	local pw = math.clamp(math.floor((view.X - 20) / 0.45), 640, PANEL_W)
+	local fit = math.clamp(math.min((view.X - 20) / pw, (view.Y - tl.Y - br.Y - 16) / PANEL_H), 0.45, 1)
 	panel.Position = UDim2.new(0.5, 0, 0.5, (tl.Y - br.Y) / 2 / screenScale)
 	-- (12-05 3차) 최소 배율 0.45 에서 몇 px 넘칠 때: 맨 아래 줄(잠긴 효과, 590 까지) 아래 빈칸 안에서만 창 높이를 줄인다 (592 아래로는 안 줄인다)
-	panel.Size = UDim2.new(0, PANEL_W, 0, math.clamp((view.Y - tl.Y - br.Y - 16) / fit, 592, PANEL_H))
+	panel.Size = UDim2.new(0, pw, 0, math.clamp((view.Y - tl.Y - br.Y - 16) / fit, 592, PANEL_H))
+	if slotsApi and slotsApi.Relayout then slotsApi.Relayout() end
 	local mul = math.max(1, screenScale) -- (PC: 화면 배율만큼 크게 = 예전과 같다 / 폰: 화면 배율로 나눈다)
 	panelScale.Scale = fit * mul / screenScale
 end
@@ -127,6 +131,8 @@ if not okSlots then -- (창 안쪽에서 오류가 나도 Y 키 / 나머지 세�
 	button({ Size = UDim2.new(0, 76, 0, 32), Position = UDim2.new(1, -92, 0, 12), BackgroundColor3 = Color3.fromRGB(58, 42, 18), Text = "Close", TextSize = 13 }, panel, function() panel.Visible = false end)
 	SlotsUI = { Refresh = function() end, Focus = function() end }
 end
+slotsApi = SlotsUI -- (12-05 4차) 이제부터 창 폭이 바뀌면 fitPanel 이 Relayout 을 부른다 (실패해서 빈 표로 바꾼 경우엔 Relayout 이 없어 건너뛴다)
+if SlotsUI.Relayout then SlotsUI.Relayout() end -- (만드는 사이에 폭이 바뀌었을 수 있다)
 
 panel:GetPropertyChangedSignal("Visible"):Connect(function()
 	if panel.Visible and not player:GetAttribute("HintDone_SetsOpened") then
