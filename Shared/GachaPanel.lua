@@ -22,7 +22,11 @@ function M.Init(deps)
 	local scale = create("UIScale", { Scale = 1 }, panel)
 	local function fit()
 		local camera = workspace.CurrentCamera
-		if camera then scale.Scale = math.clamp(math.min((camera.ViewportSize.X - 20) / W, (camera.ViewportSize.Y - 20) / H), 0.45, 1) end
+		if not camera then return end
+		local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
+		scale.Scale = math.clamp(math.min((camera.ViewportSize.X - 20) / W, (camera.ViewportSize.Y - tl.Y - br.Y - 16) / H), 0.45, 1)
+		local outer = gui:FindFirstChildOfClass("UIScale")
+		panel.Position = UDim2.new(0.5, 0, 0.5, (tl.Y - br.Y) / 2 / ((outer and outer.Scale > 0) and outer.Scale or 1))
 	end
 	fit()
 	if workspace.CurrentCamera then workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit) end

@@ -100,7 +100,9 @@ local function fitPanel()
 	if not camera then return end
 	readScreenScale()
 	local view = camera.ViewportSize
-	local fit = math.clamp(math.min((view.X - 20) / PANEL_W, (view.Y - 20) / PANEL_H), 0.45, 1)
+	local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
+	local fit = math.clamp(math.min((view.X - 20) / PANEL_W, (view.Y - tl.Y - br.Y - 16) / PANEL_H), 0.45, 1)
+	panel.Position = UDim2.new(0.5, 0, 0.5, (tl.Y - br.Y) / 2 / screenScale)
 	local mul = math.max(1, screenScale) -- (PC: 화면 배율만큼 크게 = 예전과 같다 / 폰: 화면 배율로 나눈다)
 	panelScale.Scale = fit * mul / screenScale
 end

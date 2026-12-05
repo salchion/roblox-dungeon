@@ -15,9 +15,12 @@ local player = Players.LocalPlayer
 
 local gui = create("ScreenGui", { Name = "OddsGui", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 80 }, player:WaitForChild("PlayerGui"))
 local uiScale = create("UIScale", {}, gui)
+local oddsOffset = 0
 local function fit()
 	local viewport = workspace.CurrentCamera.ViewportSize
-	uiScale.Scale = math.clamp(math.min(viewport.X / 900, viewport.Y / 640), 0.6, math.max(1, game:GetService("Players").LocalPlayer:GetAttribute("UiMul") or 1))
+	local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
+	oddsOffset = (tl.Y - br.Y) / 2
+	uiScale.Scale = math.clamp(math.min(viewport.X / 900, viewport.Y / 640, (viewport.Y - tl.Y - br.Y - 16) / 520), 0.6, math.max(1, game:GetService("Players").LocalPlayer:GetAttribute("UiMul") or 1))
 end
 fit()
 workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit)
@@ -27,6 +30,11 @@ local panel = makePanel({
 	Size = UDim2.new(0, 640, 0, 520), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 0),
 	BackgroundColor3 = Color3.fromRGB(22, 24, 38), BackgroundTransparency = 0.02, Visible = false, ZIndex = 10,
 }, gui)
+local function place() -- (12-05) 상단바 높이만큼 가운데를 내린다 (gui 전체 배율 안이라 배율로 나눈다)
+	panel.Position = UDim2.new(0.5, 0, 0.5, oddsOffset / math.max(0.01, uiScale.Scale))
+end
+place()
+uiScale:GetPropertyChangedSignal("Scale"):Connect(place)
 create("UIStroke", { Color = Color3.fromRGB(120, 140, 230), Thickness = 2, Transparency = 0.25, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, panel)
 local title = makeLabel({ Size = UDim2.new(1, -110, 0, 40), Position = UDim2.new(0, 18, 0, 10), Text = "Drop Odds", Font = Enum.Font.GothamBlack, TextSize = 20,
 	TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 11 }, panel)

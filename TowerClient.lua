@@ -27,7 +27,10 @@ make("UIStroke", { Color = Color3.fromRGB(190, 150, 255), Thickness = 2, Transpa
 local fit = make("UIScale", {}, panel)
 local function refit()
 	local size = gui.AbsoluteSize
-	if size.X > 0 then fit.Scale = math.min(1, (size.X - 24) / W, (size.Y - 24) / H) end
+	if size.X <= 0 then return end
+	local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
+	fit.Scale = math.min(1, (size.X - 24) / W, (size.Y - tl.Y - br.Y - 16) / H)
+	panel.Position = UDim2.new(0.5, 0, 0.5, (tl.Y - br.Y) / 2)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(refit)
 

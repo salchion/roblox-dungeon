@@ -270,7 +270,11 @@ E.RimGradient = create("UIGradient", {
 E.Scale = create("UIScale", { Scale = 1 }, enhancePanel)
 local function fitEnhance()
 	local camera = workspace.CurrentCamera
-	if camera then E.Scale.Scale = math.clamp((camera.ViewportSize.Y - 20) / PH, 0.45, 1) end
+	if not camera then return end
+	local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
+	E.Scale.Scale = math.clamp((camera.ViewportSize.Y - tl.Y - br.Y - 16) / PH, 0.45, 1)
+	local hud = enhancePanel.Parent and enhancePanel.Parent:FindFirstChildOfClass("UIScale") -- (HUD 전체 배율 안이라 위치는 그 배율로 나눈다)
+	enhancePanel.Position = UDim2.new(0.5, 0, 0.5, (tl.Y - br.Y) / 2 / ((hud and hud.Scale > 0) and hud.Scale or 1))
 end
 fitEnhance()
 if workspace.CurrentCamera then workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fitEnhance) end

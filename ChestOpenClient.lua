@@ -25,10 +25,14 @@ local stage = create("Frame", { Size = UDim2.new(0, 560, 0, 320), AnchorPoint = 
 local scale = create("UIScale", {}, stage)
 local hint = makeLabel({ Size = UDim2.new(1, 0, 0, 20), AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, 0), Text = "", Visible = false, TextSize = 12, TextColor3 = Color3.fromRGB(190, 195, 220), ZIndex = 32 }, stage)
 
+local centerY = 0
 local function fit()
 	local size = Workspace.CurrentCamera and Workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
 	-- (12-05) 세로 기준 380 -> 440: 아래 [닫기 / 로비로] 버튼이 무대(320) 밖 +209 까지 내려가서, 360 높이 폰에서 18px(320 높이는 16px) 화면 밖으로 잘렸다
-	scale.Scale = math.clamp(math.min(size.X / 640, size.Y / 440), 0.5, 1.2)
+	local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
+	scale.Scale = math.clamp(math.min(size.X / 640, (size.Y - tl.Y - br.Y - 16) / 440), 0.5, 1.2)
+	centerY = (tl.Y - br.Y) / 2
+	stage.Position = UDim2.new(0.5, 0, 0.5, centerY)
 end
 fit()
 
@@ -39,7 +43,7 @@ local function close()
 	summaryShown = false
 	gui.Enabled = false
 	dim.Visible = true
-	stage.Position = UDim2.new(0.5, 0, 0.5, 0)
+	stage.Position = UDim2.new(0.5, 0, 0.5, centerY)
 	player:SetAttribute("ChestOpening", nil)
 	for _, child in ipairs(stage:GetChildren()) do
 		if child:IsA("GuiObject") and child ~= hint then child:Destroy() end

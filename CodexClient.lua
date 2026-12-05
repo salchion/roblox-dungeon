@@ -31,7 +31,9 @@ rounded(panel, 14)
 local panelScale = create("UIScale", {}, panel)
 local function fitPanel()
 	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
-	panelScale.Scale = math.clamp(math.min(viewport.X / 540, viewport.Y / 560), 0.55, math.max(1, game:GetService("Players").LocalPlayer:GetAttribute("UiMul") or 1))
+	local tl, br = game:GetService("GuiService"):GetGuiInset() -- (12-05) 상단바(폰 약 36) · 아래 인셋 + 8 여유를 빼고 맞춘다, 위·아래 여백이 같게 가운데를 내린다
+	panel.Position = UDim2.new(0.5, 0, 0.5, (tl.Y - br.Y) / 2)
+	panelScale.Scale = math.clamp(math.min(viewport.X / 540, viewport.Y / 560, (viewport.Y - tl.Y - br.Y - 16) / 520), 0.55, math.max(1, game:GetService("Players").LocalPlayer:GetAttribute("UiMul") or 1))
 end
 fitPanel()
 if workspace.CurrentCamera then workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fitPanel) end
